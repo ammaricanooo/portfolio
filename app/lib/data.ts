@@ -202,3 +202,63 @@ export const ACTIVITIES = [
   },
 ];
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  title_en?: string;
+  title_id?: string;
+  issuer: string;
+  year: string;
+  /** Path relative to /public, e.g. "certificates/nama-sertifikat.pdf" (PDF or image) */
+  file: string;
+  credentialUrl?: string;
+}
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "01",
+    title: "Speaker — Entrepreneurship Seminar: Behind The Innovation",
+    title_en: "Speaker — Entrepreneurship Seminar: Behind The Innovation",
+    title_id: "Narasumber — Seminar Kewirausahaan: Behind The Innovation",
+    issuer: "Universitas Nusa Bangsa (FEB Manajemen)",
+    year: "2026",
+    file: "certificates/Narasumber.png",
+  },
+  {
+    id: "02",
+    title: "IoT Development Training — Smart IV Monitoring & Nurse Call",
+    title_en: "IoT Development Training — Smart IV Monitoring & Nurse Call",
+    title_id: "Pelatihan IoT — Smart IV Monitoring & Nurse Call System",
+    issuer: "INTEKNUS (Interaktif Teknologi Nusantara)",
+    year: "2026",
+    file: "certificates/KursusIOT.pdf",
+  },
+  {
+    id: "03",
+    title: "Internet of Things Participant — Micro Technology Education",
+    title_en: "Internet of Things Participant — Micro Technology Education",
+    title_id: "Peserta Internet of Things — Micro Technology Education",
+    issuer: "Himavo Micro IT · Sekolah Vokasi IPB University",
+    year: "2026",
+    file: "certificates/MTE.pdf",
+  },
+  {
+    id: "04",
+    title: "Roadshow FOSJABAR Jilid 6 Participant (Kota Bogor)",
+    title_en: "Roadshow FOSJABAR Jilid 6 Participant (Kota Bogor)",
+    title_id: "Peserta Roadshow FOSJABAR Jilid 6 Wilayah 2 (Kota Bogor)",
+    issuer: "Forum OSIS SMK Jawa Barat (FOSJABAR)",
+    year: "2025",
+    file: "certificates/FOSJABAR.png",
+  },
+  {
+    id: "05",
+    title: "CROWD IT 2025 Participant — Design Thinking Innovation",
+    title_en: "CROWD IT 2025 Participant — Design Thinking Innovation",
+    title_id: "Peserta CROWD IT 2025 — Design Thinking Innovation",
+    issuer: "Institut Bisnis dan Informatika Kesatuan (IBIK) Bogor",
+    year: "2025",
+    file: "certificates/CrowdIT.pdf",
+  },
+];
+

@@ -6,10 +6,9 @@ import gsap from "gsap";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import ScrollRevealText from "../../components/ScrollRevealText";
-import ExpandingCards from "../../components/ExpandingCards";
+import CertificatesSection from "../../components/CertificatesSection";
 import Arrow from "../../components/Arrow";
 import { scramble } from "../../lib/scramble";
-import { ACTIVITIES } from "../../lib/data";
 import { useLoader } from "../../lib/loaderContext";
 import { useClock } from "../../lib/useClock";
 import { useGsapReady } from "../../lib/useGsapReady";
@@ -48,11 +47,11 @@ function AccordionItem({
   }, [open]);
 
   return (
-    <div className="border-b border-zinc-200 dark:border-zinc-800">
+    <div className="group/item border-b border-zinc-200 dark:border-zinc-800">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between py-4 text-left text-xl font-medium uppercase transition-opacity hover:opacity-60 md:text-2xl cursor-pointer"
+        className="flex w-full items-center justify-between py-4 text-left text-xl font-medium uppercase transition-opacity duration-300 group-hover/tech:opacity-35 group-hover/item:opacity-100! md:text-2xl cursor-pointer"
       >
         <span>{label}</span>
         <div className="relative h-6 w-6 shrink-0">
@@ -76,9 +75,9 @@ function AccordionItem({
         ref={contentRef}
         style={{ height: 0, opacity: 0, overflow: "hidden" }}
       >
-        <ul className="pb-4 space-y-2">
+        <ul className="pb-4 space-y-2 transition-opacity duration-300 group-hover/tech:opacity-35 group-hover/item:opacity-100!">
           {items.map((item) => (
-            <li key={item} className="font-mono text-sm uppercase tracking-widest opacity-60">
+            <li key={item} className="font-mono text-sm uppercase tracking-widest opacity-60 transition-opacity duration-200 hover:opacity-100">
               {item}
             </li>
           ))}
@@ -201,33 +200,33 @@ export default function AboutPage() {
         }
       );
 
-      // Activities section (/00-3) — sequential
-      gsap.fromTo(".activities-label",
+      // Certificates section (/00-3) — sequential
+      gsap.fromTo(".certificates-label",
         { opacity: 0, y: 10 },
         {
           opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
-          scrollTrigger: { trigger: ".activities-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
+          scrollTrigger: { trigger: ".certificates-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
         }
       );
-      gsap.fromTo(".activities-heading",
+      gsap.fromTo(".certificates-heading",
         { opacity: 0, y: 20 },
         {
           opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.1,
-          scrollTrigger: { trigger: ".activities-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
+          scrollTrigger: { trigger: ".certificates-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
         }
       );
-      gsap.fromTo([".activities-sub", ".activities-badge"],
+      gsap.fromTo([".certificates-sub", ".certificates-badge"],
         { opacity: 0, y: 12 },
         {
           opacity: 1, y: 0, duration: 0.7, ease: "power3.out", delay: 0.2, stagger: 0.05,
-          scrollTrigger: { trigger: ".activities-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
+          scrollTrigger: { trigger: ".certificates-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
         }
       );
-      gsap.fromTo(".activities-gallery",
-        { opacity: 0 },
+      gsap.fromTo(".certificates-grid",
+        { opacity: 0, y: 16 },
         {
-          opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.3,
-          scrollTrigger: { trigger: ".activities-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
+          opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.25,
+          scrollTrigger: { trigger: ".certificates-section", start: isMobileDevice ? "top 80%" : "top 75%", once: true },
         }
       );
 
@@ -380,35 +379,41 @@ export default function AboutPage() {
             {dict.about.techHeading}
           </h3>
 
-          <div className="tech-accordion opacity-0">
+          <div className="tech-accordion group/tech opacity-0">
             {dict.about.techCategories.map((cat) => (
               <AccordionItem key={cat.label} label={cat.label} items={cat.items} />
             ))}
           </div>
         </section>
 
-        {/* ══ ACTIVITIES ══════════════════════════════════════════════════════ */}
-        <section className="activities-section border-t border-zinc-200 dark:border-zinc-800 px-6 pt-20 pb-0 md:px-16 md:pt-28 md:pb-0">
-          <p className="section-label activities-label opacity-0 mb-6 font-mono text-[10px] font-medium uppercase tracking-widest text-zinc-400 dark:text-zinc-600">
+        {/* ══ CERTIFICATES ══════════════════════════════════════════════════════ */}
+        <section className="certificates-section border-t border-zinc-200 dark:border-zinc-800 px-6 py-20 md:px-16 md:py-28">
+          <p className="section-label certificates-label opacity-0 mb-6 font-mono text-[10px] font-medium uppercase tracking-widest text-zinc-400 dark:text-zinc-600">
             /00-3
           </p>
 
           <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="activities-heading opacity-0 font-serif text-2xl uppercase leading-tight md:text-4xl">
-                {dict.about.activitiesHeading}
+              <h2 className="certificates-heading opacity-0 font-serif text-2xl uppercase leading-tight md:text-4xl">
+                {dict.about.certificatesHeading}
               </h2>
-              <p className="activities-sub opacity-0 mt-2 font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                {dict.about.activitiesSub}
+              <p className="certificates-sub opacity-0 mt-2 font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                {dict.about.certificatesSub}
               </p>
             </div>
-            <span className="activities-badge opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-              {dict.about.activitiesBadge}
+            <span className="certificates-badge opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+              {dict.about.certificatesBadge}
             </span>
           </div>
 
-          <div className="activities-gallery opacity-0">
-            <ExpandingCards items={ACTIVITIES} showHint={false} />
+          <div className="certificates-grid opacity-0">
+            <CertificatesSection
+              lang={lang}
+              emptyText={dict.about.certificatesEmpty}
+              openPdfLabel={dict.about.certificatesOpenPdf}
+              verifyLabel={dict.about.certificatesCredential}
+              closeLabel={dict.about.certificatesClose}
+            />
           </div>
         </section>
 
