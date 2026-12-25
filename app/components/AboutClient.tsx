@@ -407,7 +407,7 @@ export default function AboutClient({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 border-t border-zinc-200 dark:border-zinc-800 pt-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
                   {[
                     { label: lang === "id" ? "Peran" : "Role", value: lang === "id" ? profile.role_id : profile.role_en },
                     { label: lang === "id" ? "Lokasi" : "Location", value: profile.location },
@@ -416,11 +416,11 @@ export default function AboutClient({
                     { label: lang === "id" ? "Bahasa" : "Languages", value: "Bahasa Indonesia · English" },
                     { label: "Email", value: profile.email },
                   ].map((fact) => (
-                    <div key={fact.label} className="border-l border-zinc-200 dark:border-zinc-800 pl-3.5">
+                    <div key={fact.label} className="bg-zinc-50 dark:bg-black p-4 md:p-5">
                       <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         {fact.label}
                       </p>
-                      <p className="mt-1 text-xs md:text-sm font-medium break-words">{fact.value}</p>
+                      <p className="mt-1.5 text-xs md:text-sm font-medium break-words">{fact.value}</p>
                     </div>
                   ))}
                 </div>
