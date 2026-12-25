@@ -1,0 +1,270 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import Header from "../../../components/Header";
+import Footer from "../../../components/Footer";
+import TransitionLink from "../../../components/TransitionLink";
+import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
+import Arrow from "../../../components/Arrow";
+import { StructuredData } from "../../../components/JsonLd";
+import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
+import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const isId = lang === "id";
+  const project = await getProjectBySlug(slug);
+  if (!project) return {};
+
+  const desc = isId ? project.desc_id || project.desc : project.desc_en || project.desc;
+  const image = project.img?.trim()
+    ? project.img.startsWith("http")
+      ? project.img
+      : `${SITE_URL}/${project.img}`
+    : undefined;
+
+  return buildPageMetadata({
+    lang,
+    path: `/work/${project.slug}`,
+    title: project.title,
+    description: desc,
+    image,
+    imageAlt: project.title,
+    ogLabel: `Project · ${project.year}`,
+    ogSubtitle: project.tech,
+    tags: project.tech
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean),
+  });
+}
+
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}) {
+  const { lang, slug } = await params;
+  const isId = lang === "id";
+  const projects = await getProjects();
+  const idx = projects.findIndex((p) => p.slug === slug);
+  if (idx === -1) notFound();
+
+  const project = projects[idx];
+  const prevProject = idx > 0 ? projects[idx - 1] : null;
+  const nextProject = idx < projects.length - 1 ? projects[idx + 1] : null;
+  const desc = isId ? project.desc_id || project.desc : project.desc_en || project.desc;
+  const techList = project.tech
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const hasExternalUrl = Boolean(project.url && project.url !== "#");
+  const hasRepoUrl = Boolean(project.repoUrl && project.repoUrl !== project.url);
+  const imgSrc = project.img?.trim()
+    ? project.img.startsWith("http")
+      ? project.img
+      : `/${project.img}`
+    : null;
+
+  const pageUrl = `${SITE_URL}/${lang}/work/${project.slug}`;
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
+    name: project.title,
+    description: desc,
+    url: hasExternalUrl ? project.url : pageUrl,
+    ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+    dateCreated: project.year,
+    keywords: project.tech,
+    author: { "@id": `${SITE_URL}/#person` },
+    ...(imgSrc ? { image: imgSrc.startsWith("http") ? imgSrc : `${SITE_URL}${imgSrc}` } : {}),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: isId ? "Beranda" : "Home", item: `${SITE_URL}/${lang}` },
+      { "@type": "ListItem", position: 2, name: isId ? "Proyek" : "Work", item: `${SITE_URL}/${lang}/work` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden">
+      <StructuredData data={projectSchema} />
+      <StructuredData data={breadcrumbSchema} />
+      <Header activePage="work" />
+
+      <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-20 md:px-16 md:pt-[22vh]">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <TransitionLink
+            href={`/${lang}/work`}
+            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+          >
+            <Arrow size="xs" direction="left" />
+            <span>{isId ? "Kembali ke Proyek" : "Back to Projects"}</span>
+          </TransitionLink>
+
+          <CopyMarkdownButton
+            markdownUrl={`/api/markdown?path=work/${project.slug}&lang=${lang}`}
+            label={isId ? "Salin Markdown" : "Copy Markdown"}
+            copiedLabel={isId ? "Tersalin .md" : "Copied .md"}
+          />
+        </div>
+
+        <header className="space-y-6 pb-10 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <span className="tabular-nums">/{project.id}</span>
+            <span>·</span>
+            <span className="tabular-nums">{project.year}</span>
+            {project.status && (
+              <>
+                <span>·</span>
+                <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">
+                  {project.status.replace("_", " ")}
+                </span>
+              </>
+            )}
+            {project.featured && (
+              <span className="border border-black dark:border-white px-2 py-0.5 text-black dark:text-white">
+                Featured
+              </span>
+            )}
+          </div>
+
+          <h1 className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight">
+            {project.title}
+          </h1>
+
+          <p className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-3xl">
+            {desc}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {hasExternalUrl && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 bg-black dark:bg-white text-white dark:text-black px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-85 transition-opacity"
+              >
+                <span>
+                  {/github\.com/i.test(project.url)
+                    ? isId
+                      ? "Lihat Repository"
+                      : "View Repository"
+                    : isId
+                      ? "Kunjungi Live Site"
+                      : "Visit Live Site"}
+                </span>
+                <Arrow size="xs" direction="right" />
+              </a>
+            )}
+            {hasRepoUrl && project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:border-black dark:hover:border-white transition-colors"
+              >
+                <span>{isId ? "Kode Sumber" : "Source Code"}</span>
+                <Arrow size="xs" direction="right" />
+              </a>
+            )}
+          </div>
+        </header>
+
+        {imgSrc && (
+          <div className="my-12 relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+            <Image
+              src={imgSrc}
+              alt={project.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 960px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
+
+        <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="md:col-span-4 space-y-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                {isId ? "Tahun" : "Year"}
+              </p>
+              <p className="font-mono text-sm tabular-nums">{project.year}</p>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
+                {isId ? "Teknologi" : "Tech Stack"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {techList.map((tech) => (
+                  <span
+                    key={tech}
+                    className="border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-8 space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              {isId ? "Ringkasan Proyek" : "Project Overview"}
+            </h2>
+            <p>{desc}</p>
+          </div>
+        </section>
+
+        {/* Prev / Next Project Navigation */}
+        <nav
+          aria-label="Project pagination"
+          className="pt-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
+        >
+          {prevProject ? (
+            <TransitionLink
+              href={`/${lang}/work/${prevProject.slug}`}
+              className="group border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 hover:border-black dark:hover:border-white transition-colors"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center gap-2">
+                <Arrow size="xs" direction="left" />
+                <span>{isId ? "Sebelumnya" : "Previous"}</span>
+              </div>
+              <p className="mt-2 font-serif text-xl uppercase">{prevProject.title}</p>
+            </TransitionLink>
+          ) : (
+            <div />
+          )}
+
+          {nextProject ? (
+            <TransitionLink
+              href={`/${lang}/work/${nextProject.slug}`}
+              className="group border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-right hover:border-black dark:hover:border-white transition-colors"
+            >
+              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center justify-end gap-2">
+                <span>{isId ? "Berikutnya" : "Next"}</span>
+                <Arrow size="xs" direction="right" />
+              </div>
+              <p className="mt-2 font-serif text-xl uppercase">{nextProject.title}</p>
+            </TransitionLink>
+          ) : (
+            <div />
+          )}
+        </nav>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

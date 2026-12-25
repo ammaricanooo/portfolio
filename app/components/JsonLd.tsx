@@ -1,14 +1,27 @@
+import { SITE_NAME, SITE_URL, safeJsonLd } from "../lib/seo";
+
+export function StructuredData({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }}
+    />
+  );
+}
+
 export function JsonLd() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://ammaricano.my.id/#person",
+    "@id": `${SITE_URL}/#person`,
     name: "Ammar Abdul Malik",
     alternateName: "ammaricano",
-    url: "https://ammaricano.my.id",
+    url: SITE_URL,
+    image: `${SITE_URL}/ammar.jpeg`,
+    email: "mailto:ammarithm@gmail.com",
     jobTitle: "Software Engineer",
     description:
-      "Software Engineer based in Bogor, Indonesia specializing in full-stack web development with Next.js, Laravel, Node.js, and modern cloud infrastructure.",
+      "Software Engineer based in Bogor, Indonesia specializing in full-stack web development with Next.js, Laravel, Node.js, and modern backend architecture.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bogor",
@@ -18,8 +31,10 @@ export function JsonLd() {
     sameAs: [
       "https://linkedin.com/in/ammaricano",
       "https://github.com/ammaricanooo",
+      "https://medium.com/@ammaricano",
       "https://instagram.com/ammaricano",
       "https://threads.com/@ammaricano",
+      "https://saweria.co/ammaricano",
     ],
     knowsAbout: [
       "Full-Stack Web Development",
@@ -50,25 +65,19 @@ export function JsonLd() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://ammaricano.my.id/#website",
-    url: "https://ammaricano.my.id",
-    name: "Ammar Abdul Malik — Software Engineer",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
     description:
-      "Portfolio website of Ammar Abdul Malik, a Software Engineer based in Indonesia.",
-    author: { "@id": "https://ammaricano.my.id/#person" },
-    inLanguage: "en-US",
+      "Portfolio website of Ammar Abdul Malik, a Software Engineer based in Bogor, Indonesia.",
+    author: { "@id": `${SITE_URL}/#person` },
+    inLanguage: ["en-US", "id-ID"],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
+      <StructuredData data={person} />
+      <StructuredData data={website} />
     </>
   );
 }

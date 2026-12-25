@@ -4,6 +4,7 @@ import PageLoader from "./components/PageLoader";
 import SmoothScroll from "./components/SmoothScroll";
 import { JsonLd } from "./components/JsonLd";
 import { LoaderProvider } from "./lib/loaderContext";
+import { SITE_NAME, SITE_URL } from "./lib/seo";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -25,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ammaricano.my.id"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ammar Abdul Malik — Software Engineer",
+    default: SITE_NAME,
     template: "%s | Ammar Abdul Malik",
   },
   description:
@@ -45,19 +46,17 @@ export const metadata: Metadata = {
     "Champion Ambassador Project",
     "ammaricano.my.id",
   ],
-  authors: [{ name: "Ammar Abdul Malik", url: "https://ammaricano.my.id" }],
+  authors: [{ name: "Ammar Abdul Malik", url: SITE_URL }],
   creator: "Ammar Abdul Malik",
   publisher: "Ammar Abdul Malik",
   category: "Technology",
-  alternates: {
-    canonical: "https://ammaricano.my.id",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ammaricano.my.id",
-    siteName: "Ammar Abdul Malik — Software Engineer",
-    title: "Ammar Abdul Malik — Software Engineer",
+    alternateLocale: ["id_ID"],
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_NAME,
     description:
       "Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia. Specializing in full-stack web development with Next.js, Laravel, and Node.js.",
     images: [
@@ -65,7 +64,7 @@ export const metadata: Metadata = {
         url: "/og-image",
         width: 1200,
         height: 630,
-        alt: "Ammar Abdul Malik — Software Engineer",
+        alt: SITE_NAME,
       },
     ],
   },
@@ -100,7 +99,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${plusJakartaSans.variable} ${playfair.variable} ${jetbrainsMono.variable} antialiased`}
       >

@@ -1,29 +1,40 @@
 'use client'
 
 import Lenis from 'lenis'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect } from 'react'
 
 export default function SmoothScroll() {
     useEffect(() => {
+        gsap.registerPlugin(ScrollTrigger)
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (prefersReducedMotion) return
+
         const lenis = new Lenis({
-            duration: 0.5,
+            duration: 0.6,
             smoothWheel: true,
             wheelMultiplier: 1,
             touchMultiplier: 1.5,
             easing: (t) => 1 - Math.pow(1 - t, 2),
         })
 
+        lenis.on('scroll', ScrollTrigger.update)
+
+        let rafId = 0
         function raf(time: number) {
             lenis.raf(time)
-            requestAnimationFrame(raf)
+            rafId = requestAnimationFrame(raf)
         }
 
-        (window as unknown as { lenis?: Lenis }).lenis = lenis
-
-        requestAnimationFrame(raf)
+        ;(window as unknown as { lenis?: Lenis }).lenis = lenis
+        rafId = requestAnimationFrame(raf)
 
         return () => {
-            (window as unknown as { lenis?: Lenis }).lenis = undefined
+            cancelAnimationFrame(rafId)
+            lenis.off('scroll', ScrollTrigger.update)
+            ;(window as unknown as { lenis?: Lenis }).lenis = undefined
             lenis.destroy()
         }
     }, [])

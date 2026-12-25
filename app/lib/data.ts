@@ -3,8 +3,10 @@
 export const SOCIALS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/ammaricano" },
   { label: "GitHub", href: "https://github.com/ammaricanooo" },
+  { label: "Medium", href: "https://medium.com/@ammaricano" },
   { label: "Instagram", href: "https://instagram.com/ammaricano" },
   { label: "Threads", href: "https://threads.com/@ammaricano" },
+  { label: "Saweria", href: "https://saweria.co/ammaricano" },
 ];
 
 export const WORK_PROJECTS = [

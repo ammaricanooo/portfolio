@@ -1,37 +1,42 @@
 "use client";
 
+import type { AnchorHTMLAttributes, MouseEvent } from "react";
 import { usePageTransition } from "../lib/usePageTransition";
 
-interface TransitionLinkProps {
+interface TransitionLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
-  className?: string;
-  children: React.ReactNode;
-  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  onMouseEnter?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export default function TransitionLink({
   href,
-  className,
-  children,
   onClick,
-  onMouseEnter,
+  children,
+  ...rest
 }: TransitionLinkProps) {
   const { navigate } = usePageTransition();
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    // Allow native browser behavior for new-tab / modified / non-primary clicks
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      rest.target === "_blank"
+    ) {
+      onClick?.(e);
+      return;
+    }
+
     e.preventDefault();
     onClick?.(e);
     navigate(href);
   };
 
   return (
-    <a
-      href={href}
-      className={className}
-      onClick={handleClick}
-      onMouseEnter={onMouseEnter}
-    >
+    <a href={href} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

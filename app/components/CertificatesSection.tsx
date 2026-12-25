@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CERTIFICATES, CertificateItem } from "../lib/data";
 import { Locale } from "../lib/dictionary";
+import { lockScroll, unlockScroll } from "../lib/scrollLock";
 import Arrow from "./Arrow";
 
 // Cache rendered PDF data URLs in memory so thumbnails & modal reuse renders
@@ -56,13 +57,18 @@ function CertificateImage({
   alt,
   targetWidth = 900,
   className = "",
+  loadingLabel = "Rendering...",
+  errorLabel = "PDF Preview Unavailable",
 }: {
   file: string;
   alt: string;
   targetWidth?: number;
   className?: string;
+  loadingLabel?: string;
+  errorLabel?: string;
 }) {
-  const cleanPath = file.startsWith("/") ? file : `/${file}`;
+  const cleanPath =
+    file.startsWith("http") || file.startsWith("/") ? file : `/${file}`;
   const isPdf = cleanPath.toLowerCase().endsWith(".pdf");
   const cacheKey = `${cleanPath}::${targetWidth}`;
 
@@ -105,17 +111,18 @@ function CertificateImage({
 
   if (error) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-        <span>PDF Preview Unavailable</span>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+        <span>{errorLabel}</span>
       </div>
     );
   }
 
   if (!imgSrc) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-zinc-100 dark:bg-zinc-900">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-600 animate-pulse">
-          Rendering...
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-zinc-100 dark:bg-zinc-900 p-6">
+        <div className="h-px w-16 bg-zinc-300 dark:bg-zinc-700 animate-pulse" aria-hidden="true" />
+        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 animate-pulse">
+          {loadingLabel}
         </span>
       </div>
     );
@@ -127,6 +134,7 @@ function CertificateImage({
       src={imgSrc}
       alt={alt}
       loading="lazy"
+      draggable={false}
       className={className}
     />
   );
@@ -138,6 +146,7 @@ interface CertificatesSectionProps {
   openPdfLabel: string;
   verifyLabel: string;
   closeLabel: string;
+  initialItems?: CertificateItem[];
 }
 
 export default function CertificatesSection({
@@ -146,13 +155,17 @@ export default function CertificatesSection({
   openPdfLabel,
   verifyLabel,
   closeLabel,
+  initialItems,
 }: CertificatesSectionProps) {
-  const [items, setItems] = useState<CertificateItem[]>(CERTIFICATES);
+  const [items, setItems] = useState<CertificateItem[]>(
+    initialItems && initialItems.length > 0 ? initialItems : CERTIFICATES
+  );
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const scrollLockedRef = useRef(false);
 
   const selected = selectedIndex !== null ? items[selectedIndex] ?? null : null;
 
@@ -175,7 +188,7 @@ export default function CertificatesSection({
   }, []);
 
   // Sync active index to whichever card is closest to the horizontal center
-  const handleTrackScroll = () => {
+  const handleTrackScroll = useCallback(() => {
     const track = trackRef.current;
     if (!track || items.length <= 1) return;
 
@@ -195,7 +208,12 @@ export default function CertificatesSection({
     }
 
     setActiveIndex(closestIdx);
-  };
+  }, [items.length]);
+
+  useEffect(() => {
+    window.addEventListener("resize", handleTrackScroll);
+    return () => window.removeEventListener("resize", handleTrackScroll);
+  }, [handleTrackScroll]);
 
   const scrollToSlide = (targetIdx: number) => {
     const track = trackRef.current;
@@ -225,11 +243,13 @@ export default function CertificatesSection({
 
   const isModalOpen = selectedIndex !== null;
 
-  // Close modal with Escape, navigate with ArrowLeft/ArrowRight, and lock scroll while open
+  // Close modal with Escape, navigate with ArrowLeft/ArrowRight, and lock body + Lenis scroll while open
   useEffect(() => {
     if (!isModalOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!scrollLockedRef.current) {
+      scrollLockedRef.current = true;
+      lockScroll();
+    }
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -248,8 +268,11 @@ export default function CertificatesSection({
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      if (scrollLockedRef.current) {
+        scrollLockedRef.current = false;
+        unlockScroll();
+      }
     };
   }, [isModalOpen, items.length]);
 
@@ -264,6 +287,15 @@ export default function CertificatesSection({
     return lang === "id" ? "Buka Gambar" : "Open Image";
   };
 
+  const getFileType = (fileUrl: string) => {
+    const ext = fileUrl.split(".").pop()?.toUpperCase() ?? "FILE";
+    return ext === "JPEG" ? "JPG" : ext;
+  };
+
+  const loadingLabel = lang === "id" ? "Memuat..." : "Rendering...";
+  const errorLabel =
+    lang === "id" ? "Pratinjau PDF Tidak Tersedia" : "PDF Preview Unavailable";
+
   if (items.length === 0) {
     return (
       <div className="border border-dashed border-zinc-300 dark:border-zinc-800 p-8 md:p-12 text-center">
@@ -276,15 +308,28 @@ export default function CertificatesSection({
 
   return (
     <>
-      <div className="relative">
+      <div
+        className="relative"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (isModalOpen || items.length <= 1) return;
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            handleNext();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            handlePrev();
+          }
+        }}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={lang === "id" ? "Sertifikat" : "Certificates"}
+      >
         {/* Carousel Track — centered snap-center cards with symmetric spacers */}
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
           className="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Certificates"
         >
           {/* Leading spacer so card 0 sits dead-center at scrollLeft = 0 */}
           <div
@@ -295,7 +340,10 @@ export default function CertificatesSection({
           {items.map((item, idx) => {
             const title = getTitle(item);
             const num = item.id || String(idx + 1).padStart(2, "0");
-            const fileUrl = item.file.startsWith("/") ? item.file : `/${item.file}`;
+            const fileUrl =
+              item.file.startsWith("http") || item.file.startsWith("/")
+                ? item.file
+                : `/${item.file}`;
             const isActive = idx === activeIndex;
 
             return (
@@ -326,15 +374,17 @@ export default function CertificatesSection({
                     file={fileUrl}
                     alt={title}
                     targetWidth={1000}
+                    loadingLabel={loadingLabel}
+                    errorLabel={errorLabel}
                     className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </button>
 
                 <div className="flex flex-1 flex-col justify-between p-5 gap-4">
                   <div>
-                    <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                      <span>/{num}</span>
-                      <span>{item.year}</span>
+                    <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      <span className="tabular-nums">/{num}</span>
+                      <span className="tabular-nums">{getFileType(fileUrl)} · {item.year}</span>
                     </div>
                     <h3 className="font-serif text-lg uppercase leading-snug tracking-tight">
                       {title}
@@ -459,6 +509,7 @@ export default function CertificatesSection({
                 className="shrink-0 border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
               >
                 {closeLabel}
+                <span className="hidden sm:inline opacity-50"> · ESC</span>
               </button>
             </div>
 
@@ -468,6 +519,8 @@ export default function CertificatesSection({
                 file={selected.file}
                 alt={getTitle(selected)}
                 targetWidth={1600}
+                loadingLabel={loadingLabel}
+                errorLabel={errorLabel}
                 className="max-h-[68vh] w-auto max-w-full object-contain shadow-sm"
               />
             </div>
@@ -476,7 +529,11 @@ export default function CertificatesSection({
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800 px-5 py-3.5 font-mono text-[11px] uppercase tracking-widest">
               <div className="flex items-center gap-4">
                 <a
-                  href={selected.file.startsWith("/") ? selected.file : `/${selected.file}`}
+                  href={
+                    selected.file.startsWith("http") || selected.file.startsWith("/")
+                      ? selected.file
+                      : `/${selected.file}`
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:underline underline-offset-4"

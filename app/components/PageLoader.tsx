@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { lockScroll, unlockScroll } from "../lib/scrollLock";
 
 const LOADING_WORDS = [
   "Loading",      // English
@@ -26,6 +27,21 @@ export default function PageLoader() {
   const tlRef = useRef<gsap.core.Tween | null>(null);
   const doneRef = useRef(false);
   const isFirstLoadRef = useRef(true);
+  const scrollLockedRef = useRef(false);
+
+  const lockLoaderScroll = useCallback(() => {
+    if (!scrollLockedRef.current) {
+      scrollLockedRef.current = true;
+      lockScroll();
+    }
+  }, []);
+
+  const unlockLoaderScroll = useCallback(() => {
+    if (scrollLockedRef.current) {
+      scrollLockedRef.current = false;
+      unlockScroll();
+    }
+  }, []);
 
   const [count, setCount] = useState(0);
   const [wordIdx, setWordIdx] = useState(0);
@@ -64,7 +80,7 @@ export default function PageLoader() {
 
     if (!layer1Ref.current || !layer2Ref.current) {
       document.documentElement.classList.remove("is-loading");
-      document.body.style.overflow = "";
+      unlockLoaderScroll();
       doneRef.current = true;
       setDone(true);
       return;
@@ -88,12 +104,12 @@ export default function PageLoader() {
       delay: 0.22,
       onComplete() {
         document.documentElement.classList.remove("is-loading");
-        document.body.style.overflow = "";
+        unlockLoaderScroll();
         doneRef.current = true;
         setDone(true);
       },
     });
-  }, []);
+  }, [unlockLoaderScroll]);
 
   // ── Animate counter display ─────────────────────────────────────────────────
   const animateTo = useCallback((target: number, duration: number, onDone?: () => void) => {
@@ -120,12 +136,9 @@ export default function PageLoader() {
   const runFirstLoad = useCallback(() => {
     if (!layer1Ref.current || !layer2Ref.current || !barRef.current) return;
 
-    document.body.style.overflow = "hidden";
+    lockLoaderScroll();
     document.documentElement.classList.add("is-loading");
 
-    setDone(false);
-    setCount(0);
-    setWordIdx(0);
     animValRef.current = 0;
     doneRef.current = false;
 
@@ -171,13 +184,13 @@ export default function PageLoader() {
 
       window.addEventListener("load", () => clearTimeout(fallbackTimer), { once: true });
     }
-  }, [animateTo, finish]);
+  }, [animateTo, finish, lockLoaderScroll]);
 
   // ── Transition loader: muncul setelah halaman fade out & saat proses compiling ──
   const startTransitionLoader = useCallback(() => {
     if (!layer1Ref.current || !layer2Ref.current || !barRef.current) return;
 
-    document.body.style.overflow = "hidden";
+    lockLoaderScroll();
     document.documentElement.classList.add("is-loading");
 
     setDone(false);
@@ -197,7 +210,15 @@ export default function PageLoader() {
 
     // Counter bertambah secara alami menuju ~85% selama proses compiling rute baru
     animateTo(85, 2.5);
-  }, [animateTo]);
+  }, [animateTo, lockLoaderScroll]);
+
+  // Release lock if unmounted while active
+  useEffect(() => {
+    return () => {
+      unlockLoaderScroll();
+      document.documentElement.classList.remove("is-loading");
+    };
+  }, [unlockLoaderScroll]);
 
   // Listen for navigation click event ("startPageLoader")
   useEffect(() => {

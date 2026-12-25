@@ -1,0 +1,133 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Header from "../../../components/Header";
+import Footer from "../../../components/Footer";
+import TransitionLink from "../../../components/TransitionLink";
+import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
+import MarkdownContent from "../../../components/MarkdownContent";
+import Arrow from "../../../components/Arrow";
+import { StructuredData } from "../../../components/JsonLd";
+import { getBlogPostBySlug } from "../../../lib/portfolioData";
+import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const isId = lang === "id";
+  const post = await getBlogPostBySlug(slug);
+  if (!post) return {};
+
+  const title = isId ? post.title_id : post.title_en;
+  const description = isId ? post.excerpt_id : post.excerpt_en;
+
+  return buildPageMetadata({
+    lang,
+    path: `/blog/${post.slug}`,
+    title,
+    description,
+    type: "article",
+    ogLabel: `${post.category} · ${post.reading_time}`,
+    ogSubtitle: post.tags.slice(0, 4).join(" · "),
+    publishedTime: post.published_at,
+    tags: post.tags,
+  });
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}) {
+  const { lang, slug } = await params;
+  const isId = lang === "id";
+  const post = await getBlogPostBySlug(slug);
+  if (!post) notFound();
+
+  const title = isId ? post.title_id : post.title_en;
+  const excerpt = isId ? post.excerpt_id : post.excerpt_en;
+  const content = isId ? post.content_id : post.content_en;
+  const pageUrl = `${SITE_URL}/${lang}/blog/${post.slug}`;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: excerpt,
+    url: pageUrl,
+    datePublished: post.published_at,
+    dateModified: post.published_at,
+    inLanguage: isId ? "id-ID" : "en-US",
+    keywords: post.tags.join(", "),
+    articleSection: post.category,
+    author: { "@id": `${SITE_URL}/#person` },
+    publisher: { "@id": `${SITE_URL}/#person` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: isId ? "Beranda" : "Home", item: `${SITE_URL}/${lang}` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/${lang}/blog` },
+      { "@type": "ListItem", position: 3, name: title, item: pageUrl },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
+      <StructuredData data={articleSchema} />
+      <StructuredData data={breadcrumbSchema} />
+      <Header activePage="blog" />
+      <main className="mx-auto max-w-3xl px-6 pt-[18vh] pb-24">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <TransitionLink
+            href={`/${lang}/blog`}
+            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+          >
+            <Arrow size="xs" direction="left" />
+            <span>{isId ? "Kembali ke Blog" : "Back to Blog"}</span>
+          </TransitionLink>
+
+          <CopyMarkdownButton
+            markdownUrl={`/api/markdown?path=blog/${post.slug}&lang=${lang}`}
+            label={isId ? "Salin Markdown" : "Copy Markdown"}
+            copiedLabel={isId ? "Tersalin .md" : "Copied .md"}
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">
+          <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">{post.category}</span>
+          <span>{post.published_at.slice(0, 10)}</span>
+          <span>·</span>
+          <span>{post.reading_time}</span>
+        </div>
+
+        <h1 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-6">
+          {title}
+        </h1>
+
+        {post.tags.length > 0 && (
+          <div className="flex flex-wrap gap-2 pb-8 mb-8 border-b border-zinc-200 dark:border-zinc-800">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <MarkdownContent content={content} />
+      </main>
+      <Footer />
+    </div>
+  );
+}

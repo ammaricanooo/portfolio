@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ─── Color tokens ───────────────────────────────────────── */
 :root {
@@ -6,11 +7,9 @@
   --foreground: #09090b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #ffffff;
-  }
+html.dark {
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -86,26 +85,6 @@ body {
   opacity: 1 !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  .tech-logo {
-    filter: grayscale(1) brightness(1.25);
-  }
-
-  .tech-logo.tech-logo-invert {
-    filter: grayscale(1) invert(1) brightness(1.2) !important;
-  }
-
-  .tech-logo.tech-logo-invert:hover {
-    filter: grayscale(0) invert(1) brightness(1) !important;
-    opacity: 1 !important;
-  }
-
-  .tech-logo:hover {
-    filter: grayscale(0) brightness(1) !important;
-    opacity: 1 !important;
-  }
-}
-
 .dark .tech-logo {
   filter: grayscale(1) brightness(1.25);
 }
@@ -143,12 +122,12 @@ html.is-loading {
   scrollbar-width: none;
 }
 
-/* ─── Custom Animated Arrow ──────────────────────────────── */
+/* ─── Chevron Arrow Icon ─────────────────────────────────── */
 .arrow-container {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   width: fit-content;
-  cursor: pointer;
   transition: transform 0.3s ease;
   vertical-align: middle;
 }
@@ -168,103 +147,41 @@ html.is-loading {
   transform-origin: center;
 }
 
-.arrow-line {
-  height: 2px;
-  background-color: currentColor;
-  width: 20px;
-  transition: width 0.3s ease;
-  flex-shrink: 0;
+/* ─── Accessibility & Scrollbar Polish ───────────────────── */
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
 }
 
-.arrow-point {
-  display: block;
-  margin-left: -7px;
-  transition: transform 0.3s ease;
-  flex-shrink: 0;
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.45);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.8);
+  }
 }
 
-/* Default hover expansion matching user specification (20px -> 40px) */
-.arrow-container:hover .arrow-line,
-.group:hover .arrow-container:not([class*="arrow-xs"]):not([class*="arrow-sm"]):not([class*="arrow-md"]):not([class*="arrow-lg"]) .arrow-line,
-.link:hover .arrow-line,
-.link:hover .arrow-container .arrow-line,
-a:hover .arrow-container:not([class*="arrow-xs"]):not([class*="arrow-sm"]):not([class*="arrow-md"]):not([class*="arrow-lg"]) .arrow-line,
-button:hover .arrow-container:not([class*="arrow-xs"]):not([class*="arrow-sm"]):not([class*="arrow-md"]):not([class*="arrow-lg"]) .arrow-line {
-  width: 40px;
-}
+@media (prefers-reduced-motion: reduce) {
+  .c-scrolldown::after {
+    animation: none;
+    opacity: 0.4;
+  }
 
-/* Size: XS (odd 9px height + 1px stroke -> exact integer vertical centering) */
-.arrow-container.arrow-xs .arrow-line {
-  height: 1px;
-  width: 10px;
-}
-
-.arrow-container.arrow-xs .arrow-point {
-  margin-left: -5px;
-}
-
-.arrow-container.arrow-xs:hover .arrow-line,
-.group:hover .arrow-container.arrow-xs .arrow-line,
-.link:hover .arrow-container.arrow-xs .arrow-line,
-a:hover .arrow-container.arrow-xs .arrow-line,
-button:hover .arrow-container.arrow-xs .arrow-line {
-  width: 18px;
-}
-
-/* Size: SM (even 12px height + 2px stroke -> exact integer centering & symmetric chevron) */
-.arrow-container.arrow-sm .arrow-line {
-  height: 2px;
-  width: 16px;
-}
-
-.arrow-container.arrow-sm .arrow-point {
-  margin-left: -6px;
-}
-
-.arrow-container.arrow-sm:hover .arrow-line,
-.group:hover .arrow-container.arrow-sm .arrow-line,
-.link:hover .arrow-container.arrow-sm .arrow-line,
-a:hover .arrow-container.arrow-sm .arrow-line,
-button:hover .arrow-container.arrow-sm .arrow-line {
-  width: 28px;
-}
-
-/* Size: MD (even 14px height + 2px stroke -> exact integer centering & symmetric chevron) */
-.arrow-container.arrow-md .arrow-line {
-  height: 2px;
-  width: 20px;
-}
-
-.arrow-container.arrow-md .arrow-point {
-  margin-left: -7px;
-}
-
-.arrow-container.arrow-md:hover .arrow-line,
-.group:hover .arrow-container.arrow-md .arrow-line,
-.link:hover .arrow-container.arrow-md .arrow-line,
-a:hover .arrow-container.arrow-md .arrow-line,
-button:hover .arrow-container.arrow-md .arrow-line,
-.cta-button:hover .arrow-container.arrow-md .arrow-line,
-.work-cta-button:hover .arrow-container.arrow-md .arrow-line {
-  width: 36px;
-}
-
-/* Size: LG (even 18px height + 2px stroke -> exact integer centering & symmetric chevron) */
-.arrow-container.arrow-lg .arrow-line {
-  height: 2px;
-  width: 24px;
-}
-
-.arrow-container.arrow-lg .arrow-point {
-  margin-left: -9px;
-}
-
-.arrow-container.arrow-lg:hover .arrow-line,
-.group:hover .arrow-container.arrow-lg .arrow-line,
-.link:hover .arrow-container.arrow-lg .arrow-line,
-a:hover .arrow-container.arrow-lg .arrow-line,
-button:hover .arrow-container.arrow-lg .arrow-line,
-.cta-button:hover .arrow-container.arrow-lg .arrow-line,
-.work-cta-button:hover .arrow-container.arrow-lg .arrow-line {
-  width: 44px;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

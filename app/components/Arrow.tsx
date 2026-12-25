@@ -5,11 +5,11 @@ interface ArrowProps {
   color?: string;
 }
 
-const ARROW_HEAD_SPEC = {
-  xs: { width: 6, height: 9, path: "M1 1 L5 4.5 L1 8", strokeWidth: 1 },
-  sm: { width: 8, height: 12, path: "M1.5 1.5 L6 6 L1.5 10.5", strokeWidth: 2 },
-  md: { width: 10, height: 14, path: "M2 2 L7 7 L2 12", strokeWidth: 2 },
-  lg: { width: 12, height: 18, path: "M2 2 L9 9 L2 16", strokeWidth: 2 },
+const CHEVRON_SIZE_CLASSES = {
+  xs: "h-3 w-3",
+  sm: "h-3.5 w-3.5",
+  md: "h-4 w-4",
+  lg: "h-5 w-5",
 } as const;
 
 export default function Arrow({
@@ -27,37 +27,23 @@ export default function Arrow({
       ? "arrow-left"
       : "";
 
-  const sizeClass =
-    size === "xs"
-      ? "arrow-xs"
-      : size === "sm"
-      ? "arrow-sm"
-      : size === "lg"
-      ? "arrow-lg"
-      : "arrow-md";
-
-  const head = ARROW_HEAD_SPEC[size];
+  const svgSizeClass = CHEVRON_SIZE_CLASSES[size];
 
   return (
-    <div className={`arrow-container ${sizeClass} ${dirClass} ${color} ${className}`.trim()}>
-      <div className="arrow-line" />
+    <span
+      className={`arrow-container ${dirClass} ${color} ${className}`.trim()}
+      aria-hidden="true"
+    >
       <svg
-        className="arrow-point"
-        width={head.width}
-        height={head.height}
-        viewBox={`0 0 ${head.width} ${head.height}`}
+        className={`${svgSizeClass} shrink-0`}
+        viewBox="0 0 24 24"
         fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
         aria-hidden="true"
       >
-        <path
-          d={head.path}
-          stroke="currentColor"
-          strokeWidth={head.strokeWidth}
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-        />
+        <path strokeLinecap="square" strokeLinejoin="miter" d="M9 6l6 6-6 6" />
       </svg>
-    </div>
+    </span>
   );
 }
-

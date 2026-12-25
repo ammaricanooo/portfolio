@@ -1,14 +1,61 @@
+export type ProjectStatus = "live" | "open_source" | "in_progress" | "archive";
+
 export interface Project {
   id: string;
+  dbId?: number;
+  slug?: string;
   title: string;
   tech: string;
   url: string;
+  repoUrl?: string | null;
   img: string;
   year: string;
+  status?: ProjectStatus;
+  featured?: boolean;
   desc: string;
   desc_id?: string;
   desc_en?: string;
   order?: number;
+}
+
+export interface ExperienceItem {
+  id: number;
+  role_en: string;
+  role_id: string;
+  organization: string;
+  location: string;
+  period: string;
+  kind: "experience" | "leadership" | "education" | "training";
+  summary_en: string;
+  summary_id: string;
+  display_order: number;
+}
+
+export interface GuestbookEntry {
+  id: string;
+  user_id: string;
+  parent_id: string | null;
+  author_name: string;
+  author_handle: string | null;
+  author_avatar: string | null;
+  author_provider: string;
+  message: string;
+  is_hidden: boolean;
+  created_at: string;
+}
+
+export interface SiteProfileSetting {
+  name: string;
+  handle: string;
+  role_en: string;
+  role_id: string;
+  location: string;
+  email: string;
+  github_username: string;
+  api_url: string;
+  available: boolean;
+  availability_en: string;
+  availability_id: string;
 }
 
 export interface ActivityItem {
@@ -33,6 +80,66 @@ export interface ActivityItem {
 export interface TechItem {
   id?: string;
   name: string;
+}
+
+export interface ContactMessageItem {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: "new" | "read" | "archived";
+  created_at: string;
+}
+
+export interface BlogPostItem {
+  id: number;
+  slug: string;
+  title_en: string;
+  title_id: string;
+  excerpt_en: string;
+  excerpt_id: string;
+  content_en: string;
+  content_id: string;
+  category: string;
+  tags: string[];
+  reading_time: string;
+  published: boolean;
+  published_at: string;
+}
+
+export interface AwardItem {
+  id: number;
+  display_order: number;
+  title_en: string;
+  title_id: string;
+  issuer: string;
+  year: string;
+  level: string;
+  summary_en: string;
+  summary_id: string;
+}
+
+export interface EducationItem {
+  id: number;
+  display_order: number;
+  school: string;
+  degree_en: string;
+  degree_id: string;
+  period: string;
+  location: string;
+  notes_en: string;
+  notes_id: string;
+}
+
+export interface ChangelogItem {
+  id: number;
+  version: string;
+  title_en: string;
+  title_id: string;
+  changes_en: string[];
+  changes_id: string[];
+  released_at: string;
 }
 
 export interface TechCategory {

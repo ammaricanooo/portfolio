@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { CERTIFICATES, CertificateItem } from "../../lib/data";
+import { getCertificates } from "../../lib/portfolioData";
+import type { CertificateItem } from "../../lib/data";
 
 const SUPPORTED_EXTS = new Set([".pdf", ".png", ".jpg", ".jpeg", ".webp", ".avif"]);
 
@@ -14,6 +15,7 @@ function formatTitleFromFilename(filename: string): string {
 }
 
 export async function GET() {
+  const dbCerts = await getCertificates();
   const certDir = path.join(process.cwd(), "public", "certificates");
   let diskFiles: string[] = [];
 
@@ -29,10 +31,10 @@ export async function GET() {
   }
 
   const normalizedConfigured = new Set(
-    CERTIFICATES.map((c) => c.file.replace(/^\/+/, "").toLowerCase())
+    dbCerts.map((c) => c.file.replace(/^\/+/, "").toLowerCase())
   );
 
-  const merged: CertificateItem[] = [...CERTIFICATES];
+  const merged: CertificateItem[] = [...dbCerts];
 
   diskFiles.forEach((filename) => {
     const relPath = `certificates/${filename}`;

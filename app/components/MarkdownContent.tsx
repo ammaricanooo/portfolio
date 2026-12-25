@@ -1,0 +1,232 @@
+import type { ReactNode } from "react";
+
+interface MarkdownContentProps {
+  content: string;
+}
+
+function isSafeHref(raw: string): boolean {
+  return raw.startsWith("/") || raw.startsWith("https://") || raw.startsWith("http://");
+}
+
+function renderInline(text: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  // Matches `code`, **bold**, *italic*, or [label](url)
+  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)]+\))/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let partIdx = 0;
+
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+
+    const token = match[0];
+    const key = `${keyPrefix}-${partIdx++}`;
+
+    if (token.startsWith("`") && token.endsWith("`")) {
+      nodes.push(
+        <code
+          key={key}
+          className="border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 font-mono text-[0.85em] text-black dark:text-white"
+        >
+          {token.slice(1, -1)}
+        </code>
+      );
+    } else if (token.startsWith("**") && token.endsWith("**")) {
+      nodes.push(
+        <strong key={key} className="font-semibold text-black dark:text-white">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    } else if (token.startsWith("*") && token.endsWith("*")) {
+      nodes.push(
+        <em key={key} className="italic">
+          {token.slice(1, -1)}
+        </em>
+      );
+    } else if (token.startsWith("[")) {
+      const sep = token.indexOf("](");
+      const label = token.slice(1, sep);
+      const href = token.slice(sep + 2, -1).trim();
+      if (isSafeHref(href)) {
+        const isExternal = href.startsWith("http");
+        nodes.push(
+          <a
+            key={key}
+            href={href}
+            {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="text-black dark:text-white underline underline-offset-4 hover:opacity-70 transition-opacity"
+          >
+            {label}
+          </a>
+        );
+      } else {
+        nodes.push(label);
+      }
+    }
+
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+}
+
+export default function MarkdownContent({ content }: MarkdownContentProps) {
+  const lines = content.replace(/\r\n/g, "\n").split("\n");
+  const blocks: ReactNode[] = [];
+  let i = 0;
+  let blockKey = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i++;
+      continue;
+    }
+
+    // Fenced code block
+    if (trimmed.startsWith("```")) {
+      const lang = trimmed.slice(3).trim();
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      blocks.push(
+        <div
+          key={`block-${blockKey++}`}
+          className="my-8 border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-950"
+        >
+          {lang && (
+            <div className="border-b border-zinc-200 dark:border-zinc-800 px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              {lang}
+            </div>
+          )}
+          <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+            <code>{codeLines.join("\n")}</code>
+          </pre>
+        </div>
+      );
+      continue;
+    }
+
+    // Headings (map # and ## to h2 so page keeps a single h1)
+    if (trimmed.startsWith("### ")) {
+      blocks.push(
+        <h3
+          key={`block-${blockKey++}`}
+          className="pt-4 font-serif text-xl md:text-2xl leading-snug tracking-tight text-black dark:text-white"
+        >
+          {renderInline(trimmed.slice(4), `h3-${blockKey}`)}
+        </h3>
+      );
+      i++;
+      continue;
+    }
+
+    if (trimmed.startsWith("## ") || trimmed.startsWith("# ")) {
+      const text = trimmed.startsWith("## ") ? trimmed.slice(3) : trimmed.slice(2);
+      blocks.push(
+        <h2
+          key={`block-${blockKey++}`}
+          className="pt-6 pb-2 border-b border-zinc-200 dark:border-zinc-800 font-serif text-2xl md:text-3xl leading-snug tracking-tight text-black dark:text-white"
+        >
+          {renderInline(text, `h2-${blockKey}`)}
+        </h2>
+      );
+      i++;
+      continue;
+    }
+
+    // Blockquote
+    if (trimmed.startsWith("> ")) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("> ")) {
+        quoteLines.push(lines[i].trim().slice(2));
+        i++;
+      }
+      blocks.push(
+        <blockquote
+          key={`block-${blockKey++}`}
+          className="border-l-2 border-black dark:border-white pl-5 py-1 italic text-zinc-600 dark:text-zinc-400"
+        >
+          {renderInline(quoteLines.join(" "), `bq-${blockKey}`)}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // Unordered list
+    if (/^[-*]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+        i++;
+      }
+      blocks.push(
+        <ul
+          key={`block-${blockKey++}`}
+          className="list-disc pl-6 space-y-2 marker:text-zinc-400 dark:marker:text-zinc-600"
+        >
+          {items.map((item, idx) => (
+            <li key={idx}>{renderInline(item, `ul-${blockKey}-${idx}`)}</li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    // Ordered list
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+        i++;
+      }
+      blocks.push(
+        <ol
+          key={`block-${blockKey++}`}
+          className="list-decimal pl-6 space-y-2 marker:font-mono marker:text-xs marker:text-zinc-500"
+        >
+          {items.map((item, idx) => (
+            <li key={idx}>{renderInline(item, `ol-${blockKey}-${idx}`)}</li>
+          ))}
+        </ol>
+      );
+      continue;
+    }
+
+    // Paragraph (join consecutive plain lines until blank line or block marker)
+    const paraLines: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== "" &&
+      !lines[i].trim().startsWith("```") &&
+      !lines[i].trim().startsWith("#") &&
+      !lines[i].trim().startsWith("> ") &&
+      !/^[-*]\s+/.test(lines[i].trim()) &&
+      !/^\d+\.\s+/.test(lines[i].trim())
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    blocks.push(
+      <p key={`block-${blockKey++}`}>{renderInline(paraLines.join(" "), `p-${blockKey}`)}</p>
+    );
+  }
+
+  return (
+    <article className="space-y-6 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+      {blocks}
+    </article>
+  );
+}
