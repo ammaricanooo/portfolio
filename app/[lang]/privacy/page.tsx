@@ -16,10 +16,10 @@ export async function generateMetadata({
     path: "/privacy",
     title: isId ? "Kebijakan Privasi" : "Privacy Policy",
     description: isId
-      ? "Kebijakan privasi mengenai penggunaan data formulir kontak dan buku tamu pada ammaricano.my.id."
-      : "Privacy policy covering contact form submissions and guestbook sessions on ammaricano.my.id.",
+      ? "Kebijakan privasi mengenai penggunaan data formulir kontak dan buku tamu pada ammaricano.id."
+      : "Privacy policy covering contact form submissions and guestbook sessions on ammaricano.id.",
     ogLabel: "Legal",
-    ogSubtitle: "ammaricano.my.id",
+    ogSubtitle: "ammaricano.id",
   });
 }
 

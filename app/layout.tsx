@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "Backend Engineer",
     "TypeScript Developer",
     "Champion Ambassador Project",
-    "ammaricano.my.id",
+    "ammaricano.id",
   ],
   authors: [{ name: "Ammar Abdul Malik", url: SITE_URL }],
   creator: "Ammar Abdul Malik",

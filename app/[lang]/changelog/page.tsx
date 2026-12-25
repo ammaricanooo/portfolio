@@ -19,8 +19,8 @@ export async function generateMetadata({
     path: "/changelog",
     title: isId ? "Catatan Rilis" : "Changelog",
     description: isId
-      ? "Riwayat pembaruan fitur, desain, dan penyempurnaan pada portofolio ammaricano.my.id."
-      : "History of feature updates, redesigns, and improvements on ammaricano.my.id.",
+      ? "Riwayat pembaruan fitur, desain, dan penyempurnaan pada portofolio ammaricano.id."
+      : "History of feature updates, redesigns, and improvements on ammaricano.id.",
     ogLabel: "Changelog",
     ogSubtitle: isId ? "Riwayat Pembaruan Website" : "Site Patch Notes & Updates",
   });

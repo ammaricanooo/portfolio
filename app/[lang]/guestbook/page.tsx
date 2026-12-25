@@ -22,7 +22,7 @@ export async function generateMetadata({
       ? "Tinggalkan pesan, kesan, atau sapaan singkat di buku tamu Ammar Abdul Malik."
       : "Leave a note, feedback, or quick hello in Ammar Abdul Malik's guestbook.",
     ogLabel: "Guestbook",
-    ogSubtitle: isId ? "Buku Tamu · ammaricano.my.id" : "Visitor Notes · ammaricano.my.id",
+    ogSubtitle: isId ? "Buku Tamu · ammaricano.id" : "Visitor Notes · ammaricano.id",
   });
 }
 

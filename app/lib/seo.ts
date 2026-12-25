@@ -5,7 +5,7 @@ const rawEnvUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
 export const SITE_URL =
   rawEnvUrl && !rawEnvUrl.includes("localhost") && !rawEnvUrl.includes("127.0.0.1")
     ? rawEnvUrl
-    : "https://ammaricano.my.id";
+    : "https://ammaricano.id";
 
 export const SITE_NAME = "Ammar Abdul Malik — Software Engineer";
 

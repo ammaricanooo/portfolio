@@ -77,7 +77,7 @@ export default function CvClient({
             <div className="space-y-1 font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 print:text-zinc-700 md:text-right">
               <p>{profile.email}</p>
               <p>github.com/{profile.github_username}</p>
-              <p>ammaricano.my.id</p>
+              <p>ammaricano.id</p>
             </div>
           </header>
 

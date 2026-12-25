@@ -16,7 +16,7 @@ export async function GET() {
     "",
     `> ${profile.role_en} based in ${profile.location}.`,
     "",
-    `- Website: https://ammaricano.my.id`,
+    `- Website: https://ammaricano.id`,
     `- Email: ${profile.email}`,
     `- GitHub: https://github.com/${profile.github_username}`,
     `- Medium: https://medium.com/@ammaricano`,
@@ -45,7 +45,7 @@ export async function GET() {
     ...certificates.map((c) => `- ${c.title_en || c.title} — ${c.issuer} (${c.year})`),
     "",
     `## Recent Posts (${posts.length})`,
-    ...posts.map((p) => `- ${p.title_en} — https://ammaricano.my.id/en/blog/${p.slug}`),
+    ...posts.map((p) => `- ${p.title_en} — https://ammaricano.id/en/blog/${p.slug}`),
   ];
 
   return new Response(lines.join("\n"), {

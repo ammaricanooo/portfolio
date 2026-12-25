@@ -16,10 +16,10 @@ export async function generateMetadata({
     path: "/terms",
     title: isId ? "Ketentuan Penggunaan" : "Terms of Use",
     description: isId
-      ? "Ketentuan penggunaan konten, karya, dan buku tamu di ammaricano.my.id."
-      : "Terms of use covering original content, project showcases, and guestbook conduct on ammaricano.my.id.",
+      ? "Ketentuan penggunaan konten, karya, dan buku tamu di ammaricano.id."
+      : "Terms of use covering original content, project showcases, and guestbook conduct on ammaricano.id.",
     ogLabel: "Legal",
-    ogSubtitle: "ammaricano.my.id",
+    ogSubtitle: "ammaricano.id",
   });
 }
 
@@ -51,8 +51,8 @@ export default async function TermsPage({
           </h2>
           <p>
             {isId
-              ? "Seluruh teks, desain, studi kasus proyek, dan materi asli di ammaricano.my.id adalah milik Ammar Abdul Malik kecuali disebutkan lain."
-              : "All original copy, interface designs, project case studies, and assets on ammaricano.my.id belong to Ammar Abdul Malik unless otherwise noted."}
+              ? "Seluruh teks, desain, studi kasus proyek, dan materi asli di ammaricano.id adalah milik Ammar Abdul Malik kecuali disebutkan lain."
+              : "All original copy, interface designs, project case studies, and assets on ammaricano.id belong to Ammar Abdul Malik unless otherwise noted."}
           </p>
 
           <h2 className="font-serif text-xl uppercase text-black dark:text-white pt-4">
