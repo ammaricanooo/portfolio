@@ -124,3 +124,29 @@ export function buildPageMetadata({
 export function safeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+export function getSafeRequestOrigin(request: Request): string {
+  const reqOrigin = new URL(request.url).origin;
+  if (process.env.NODE_ENV === "development") return reqOrigin;
+
+  const allowedHost = new URL(SITE_URL).host.toLowerCase();
+  const forwardedHost = request.headers
+    .get("x-forwarded-host")
+    ?.split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  const forwardedProto = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim();
+
+  if (
+    forwardedHost &&
+    (forwardedHost === allowedHost || forwardedHost === `www.${allowedHost}`)
+  ) {
+    const proto = forwardedProto === "http" ? "http" : "https";
+    return `${proto}://${forwardedHost}`;
+  }
+
+  return SITE_URL;
+}

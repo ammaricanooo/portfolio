@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSafeRequestOrigin } from "../../lib/seo";
 import { createClient, isSupabaseConfigured } from "../../lib/supabase/server";
 
 function sanitizeNextPath(raw: string | null): string {
@@ -9,7 +10,8 @@ function sanitizeNextPath(raw: string | null): string {
 }
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = getSafeRequestOrigin(request);
   const code = searchParams.get("code");
   const nextPath = sanitizeNextPath(searchParams.get("next"));
 
