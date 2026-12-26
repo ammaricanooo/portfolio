@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import PageReveal from "../../components/PageReveal";
 import { buildPageMetadata } from "../../lib/seo";
 
 export async function generateMetadata({
@@ -35,7 +36,8 @@ export default async function TermsPage({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="terms" />
       <main className="mx-auto max-w-3xl px-6 pt-[18vh] pb-24 space-y-8">
-        <div>
+        <PageReveal className="space-y-8">
+        <div data-reveal="up">
           <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-4">/Legal</p>
           <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-tight">
             {isId ? "Ketentuan Penggunaan" : "Terms of Use"}
@@ -45,7 +47,7 @@ export default async function TermsPage({
           </p>
         </div>
 
-        <section className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-8">
+        <section data-reveal="up" className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-8">
           <h2 className="font-serif text-xl uppercase text-black dark:text-white">
             {isId ? "1. Konten & Karya" : "1. Content & Ownership"}
           </h2>
@@ -64,6 +66,7 @@ export default async function TermsPage({
               : "Messages posted to the Guestbook or submitted via Contact must remain respectful, spam-free, and lawful. Moderators may hide or delete inappropriate entries."}
           </p>
         </section>
+        </PageReveal>
       </main>
       <Footer />
     </div>

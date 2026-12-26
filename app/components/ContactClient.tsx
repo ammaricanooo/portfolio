@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import CopyEmailButton from "./CopyEmailButton";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
+import PageReveal from "./PageReveal";
 import { SOCIALS } from "../lib/data";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -164,14 +165,15 @@ export default function ContactClient({
       <Header activePage="contact" />
 
       <main className="w-full">
+        <PageReveal>
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
             /Contact
           </p>
-          <h1 className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
+          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
             {lang === "id" ? "Hubungi Saya" : "Get in Touch"}
           </h1>
-          <p className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {lang === "id"
               ? "Kirim pesan proyek, kolaborasi, atau pertanyaan langsung melalui formulir di bawah ini."
               : "Send a project inquiry, collaboration note, or quick hello using the form below."}
@@ -181,7 +183,7 @@ export default function ContactClient({
         <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-16 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Info Sidebar */}
-            <aside className="lg:col-span-4 space-y-8">
+            <aside data-reveal="left" className="lg:col-span-4 space-y-8">
               <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 space-y-5">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
@@ -251,7 +253,7 @@ export default function ContactClient({
             </aside>
 
             {/* Right Turnstile Contact Form */}
-            <div className="lg:col-span-8">
+            <div data-reveal="up" className="lg:col-span-8">
               <form
                 onSubmit={handleSubmit}
                 className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 md:p-10 space-y-6"
@@ -405,6 +407,7 @@ export default function ContactClient({
             </div>
           </div>
         </section>
+        </PageReveal>
 
         <Footer time={time} />
       </main>

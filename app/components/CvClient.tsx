@@ -4,6 +4,7 @@ import Header from "./Header";
 import TransitionLink from "./TransitionLink";
 import CopyMarkdownButton from "./CopyMarkdownButton";
 import Arrow from "./Arrow";
+import PageReveal from "./PageReveal";
 import { SOCIALS, type CertificateItem } from "../lib/data";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
@@ -34,8 +35,9 @@ export default function CvClient({
       </div>
 
       <main className="mx-auto max-w-4xl px-6 pt-28 pb-20 print:max-w-none print:p-0">
+        <PageReveal>
         {/* Screen-only toolbar */}
-        <div className="print:hidden mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+        <div data-reveal="fade" className="print:hidden mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
           <TransitionLink
             href={`/${lang}/about`}
             className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
@@ -61,7 +63,7 @@ export default function CvClient({
         </div>
 
         {/* Printable A4 Resume Sheet */}
-        <article className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 md:p-12 print:border-0 print:bg-white print:p-6 print:text-black">
+        <article data-reveal="up" className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 md:p-12 print:border-0 print:bg-white print:p-6 print:text-black">
           <header className="border-b border-zinc-300 dark:border-zinc-700 print:border-black pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-2">
@@ -193,6 +195,7 @@ export default function CvClient({
             <span>{SOCIALS.map((s) => s.label).join(" · ")}</span>
           </footer>
         </article>
+        </PageReveal>
       </main>
     </div>
   );

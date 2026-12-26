@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import PageReveal from "../../components/PageReveal";
 import { buildPageMetadata } from "../../lib/seo";
 
 export async function generateMetadata({
@@ -35,7 +36,8 @@ export default async function PrivacyPage({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="privacy" />
       <main className="mx-auto max-w-3xl px-6 pt-[18vh] pb-24 space-y-8">
-        <div>
+        <PageReveal className="space-y-8">
+        <div data-reveal="up">
           <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 mb-4">/Legal</p>
           <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-tight">
             {isId ? "Kebijakan Privasi" : "Privacy Policy"}
@@ -45,7 +47,7 @@ export default async function PrivacyPage({
           </p>
         </div>
 
-        <section className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-8">
+        <section data-reveal="up" className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-8">
           <h2 className="font-serif text-xl uppercase text-black dark:text-white">
             {isId ? "1. Data Formulir Kontak" : "1. Contact Form Submissions"}
           </h2>
@@ -82,6 +84,7 @@ export default async function PrivacyPage({
               : "For data removal requests or privacy inquiries, email ammarithm@gmail.com."}
           </p>
         </section>
+        </PageReveal>
       </main>
       <Footer />
     </div>

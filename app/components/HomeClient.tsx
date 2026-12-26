@@ -77,10 +77,8 @@ export default function HomeClient({
 
     const ctx = gsap.context(() => {
       const START = {
-        metricsSection: isMobileDevice ? "top 85%" : "top 82%",
         techStrip: isMobileDevice ? "top 85%" : "top 82%",
         workSection: isMobileDevice ? "top 80%" : "top 75%",
-        snapshotSection: isMobileDevice ? "top 82%" : "top 78%",
         contactSection: isMobileDevice ? "top 82%" : "top 78%",
       };
 
@@ -117,20 +115,6 @@ export default function HomeClient({
         ".hero-bottom",
         { opacity: 0 },
         { opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.08, delay: DELAY.heroBottom }
-      );
-
-      // Compact metrics & stack strip (replaces old min-h-screen circle)
-      gsap.fromTo(
-        ".home-metric",
-        { opacity: 0, y: 16 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          stagger: 0.07,
-          scrollTrigger: { trigger: ".metrics-strip", start: START.metricsSection, once: true },
-        }
       );
 
       gsap.fromTo(
@@ -192,20 +176,6 @@ export default function HomeClient({
         }
       );
 
-      // Snapshot cards
-      gsap.fromTo(
-        ".snapshot-card",
-        { opacity: 0, y: 18 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: ".snapshot-section", start: START.snapshotSection, once: true },
-        }
-      );
-
       // Contact reveal
       gsap.fromTo(
         ".contact-heading",
@@ -257,39 +227,6 @@ export default function HomeClient({
 
     return () => ctx.revert();
   }, [ready]);
-
-  const snapshotCards = [
-    {
-      index: "01",
-      title: dict.nav.dashboard,
-      desc:
-        lang === "id"
-          ? "Metrik GitHub publik secara live: repositori, stars, bahasa utama, dan pembaruan terbaru."
-          : "Live public GitHub metrics: repositories, stars, top languages, and recent updates.",
-      cta: dict.home.openDashboard,
-      href: `/${lang}/dashboard`,
-    },
-    {
-      index: "02",
-      title: dict.nav.cv,
-      desc:
-        lang === "id"
-          ? "CV terstruktur yang dibuat otomatis dari profil, linimasa pengalaman, proyek, dan sertifikat."
-          : "Structured CV generated automatically from profile, timeline, projects, and certificates.",
-      cta: dict.home.openCv,
-      href: `/${lang}/cv`,
-    },
-    {
-      index: "03",
-      title: dict.nav.guestbook,
-      desc:
-        lang === "id"
-          ? "Ruang pesan pengunjung terverifikasi GitHub OAuth dengan dukungan balasan berantai."
-          : "Visitor guestbook authenticated with GitHub OAuth and threaded replies.",
-      cta: dict.home.openGuestbook,
-      href: `/${lang}/guestbook`,
-    },
-  ];
 
   return (
     <div
@@ -446,49 +383,6 @@ export default function HomeClient({
               </span>
               <Arrow size="sm" direction="right" />
             </TransitionLink>
-          </div>
-        </section>
-
-        {/* ══ DEVELOPER SNAPSHOT (Dashboard · CV · Guestbook) ════════════════ */}
-        <section className="snapshot-section border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-6 py-20 md:px-16 md:py-24">
-          <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-3">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                /Platform
-              </p>
-              <h2 className="font-serif text-2xl uppercase leading-none md:text-4xl">
-                {dict.home.snapshotHeading}
-              </h2>
-            </div>
-            <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 max-w-sm">
-              {dict.home.snapshotSub}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {snapshotCards.map((card) => (
-              <TransitionLink
-                key={card.href}
-                href={card.href}
-                className="snapshot-card opacity-0 group flex flex-col justify-between gap-8 border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 md:p-7 transition-colors duration-300 hover:border-black dark:hover:border-white"
-              >
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                    /{card.index}
-                  </span>
-                  <h3 className="mt-3 font-serif text-2xl uppercase tracking-tight">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {card.desc}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest">
-                  <span>{card.cta}</span>
-                  <Arrow size="xs" direction="right" />
-                </span>
-              </TransitionLink>
-            ))}
           </div>
         </section>
 

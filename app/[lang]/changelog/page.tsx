@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import PageReveal from "../../components/PageReveal";
 import { getChangelog } from "../../lib/portfolioData";
 import { buildPageMetadata } from "../../lib/seo";
 
@@ -39,19 +40,20 @@ export default async function ChangelogPage({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="changelog" />
       <main className="mx-auto max-w-4xl px-6 pt-[18vh] pb-24">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+        <PageReveal>
+        <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
           /Changelog
         </p>
-        <h1 className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight mb-4">
+        <h1 data-reveal="up" className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight mb-4">
           {isId ? "Catatan Rilis" : "Patch Notes"}
         </h1>
-        <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-12">
+        <p data-reveal="up" className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-12">
           {isId
             ? "Riwayat pembaruan fitur, desain, dan infrastruktur portofolio."
             : "History of feature updates, redesigns, and infrastructure changes."}
         </p>
 
-        <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+        <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
           {entries.map((entry) => (
             <article key={entry.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -71,6 +73,7 @@ export default async function ChangelogPage({
             </article>
           ))}
         </div>
+        </PageReveal>
       </main>
       <Footer />
     </div>

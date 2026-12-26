@@ -3,6 +3,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import TransitionLink from "../../components/TransitionLink";
 import Arrow from "../../components/Arrow";
+import PageReveal from "../../components/PageReveal";
 import { getProfileSetting } from "../../lib/portfolioData";
 import { buildPageMetadata } from "../../lib/seo";
 
@@ -41,19 +42,20 @@ export default async function OpenHirePage({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="openhire" />
       <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-24 md:px-16">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+        <PageReveal>
+        <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
           /OpenHire
         </p>
-        <h1 className="font-serif text-[clamp(2.75rem,8vw,6rem)] uppercase leading-none tracking-tight">
+        <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,6rem)] uppercase leading-none tracking-tight">
           {isId ? "Terbuka Untuk Peluang" : "Open for Hire"}
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p data-reveal="up" className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
           {isId
             ? "Saat ini terbuka untuk kolaborasi proyek, freelance, magang lanjutan, maupun posisi Junior Full-Stack / Backend Software Engineer."
             : "Currently open to project collaborations, freelance builds, internships, and Junior Full-Stack / Backend Software Engineer roles."}
         </p>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-reveal-group className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
               label: isId ? "Peran Pilihan" : "Target Roles",
@@ -87,7 +89,7 @@ export default async function OpenHirePage({
           ))}
         </div>
 
-        <div className="mt-12 border border-black dark:border-white bg-white dark:bg-zinc-950 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div data-reveal="scale" className="mt-12 border border-black dark:border-white bg-white dark:bg-zinc-950 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
               {isId ? profile.availability_id : profile.availability_en}
@@ -112,6 +114,7 @@ export default async function OpenHirePage({
             </TransitionLink>
           </div>
         </div>
+        </PageReveal>
       </main>
       <Footer />
     </div>

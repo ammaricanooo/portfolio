@@ -7,6 +7,7 @@ import { createClient, isSupabaseConfigured } from "../lib/supabase/client";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
+import PageReveal from "./PageReveal";
 import type { GuestbookEntry } from "../lib/types";
 
 interface GuestbookUser {
@@ -156,20 +157,21 @@ export default function GuestbookClient({
       <Header activePage="guestbook" />
 
       <main className="w-full">
+        <PageReveal>
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[26vh]">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
             {dict.guestbook.label}
           </p>
-          <h1 className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
+          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
             {dict.guestbook.title}
           </h1>
-          <p className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {dict.guestbook.sub}
           </p>
         </section>
 
         <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-12 md:px-16 md:py-16">
-          <div className="max-w-3xl space-y-10">
+          <div data-reveal="up" className="max-w-3xl space-y-10">
             {/* Composer / Auth Gate */}
             {!currentUser ? (
               <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 md:p-8 space-y-4">
@@ -413,6 +415,7 @@ export default function GuestbookClient({
             )}
           </div>
         </section>
+        </PageReveal>
 
         <Footer time={time} />
       </main>

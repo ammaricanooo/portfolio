@@ -230,7 +230,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                   }}
                   placeholder={dict.work.searchPlaceholder}
                   aria-label={dict.work.searchPlaceholder}
-                  className="w-full border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-2.5 font-mono text-xs text-black dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-black dark:focus:border-white focus:outline-none transition-colors"
+                  className="w-full border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-4 py-2.5 font-mono text-xs text-black dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-black dark:focus:border-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                     setSortBy(e.target.value as SortKey);
                   }}
                   aria-label="Sort projects"
-                  className="border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white focus:border-black dark:focus:border-white focus:outline-none cursor-pointer"
+                  className="border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white focus:border-black dark:focus:border-white focus:outline-none cursor-pointer"
                 >
                   <option value="featured">{dict.work.sortFeatured}</option>
                   <option value="newest">{dict.work.sortNewest}</option>
@@ -386,7 +386,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                   <TransitionLink
                     key={p.id}
                     href={`/${lang}/work/${p.slug}`}
-                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-300 hover:border-black dark:hover:border-white"
+                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black transition-colors duration-300 hover:border-black dark:hover:border-white"
                   >
                     {cardBody}
                   </TransitionLink>
@@ -396,14 +396,14 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-colors duration-300 hover:border-black dark:hover:border-white"
+                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black transition-colors duration-300 hover:border-black dark:hover:border-white"
                   >
                     {cardBody}
                   </a>
                 ) : (
                   <div
                     key={p.id}
-                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
+                    className="group flex flex-col border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black"
                   >
                     {cardBody}
                   </div>
@@ -414,7 +414,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
         </section>
 
         {/* ══ PROJECT COUNT ═══════════════════════════════════════════════ */}
-        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-20 md:px-16 md:py-28 bg-white dark:bg-zinc-950 work-count">
+        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-20 md:px-16 md:py-28 work-count">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="work-count-label opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">

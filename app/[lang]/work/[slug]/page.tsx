@@ -6,6 +6,7 @@ import Footer from "../../../components/Footer";
 import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import Arrow from "../../../components/Arrow";
+import PageReveal from "../../../components/PageReveal";
 import { StructuredData } from "../../../components/JsonLd";
 import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
@@ -103,7 +104,8 @@ export default async function ProjectDetailPage({
       <Header activePage="work" />
 
       <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-20 md:px-16 md:pt-[22vh]">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <PageReveal>
+        <div data-reveal="fade" className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <TransitionLink
             href={`/${lang}/work`}
             className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -119,7 +121,7 @@ export default async function ProjectDetailPage({
           />
         </div>
 
-        <header className="space-y-6 pb-10 border-b border-zinc-200 dark:border-zinc-800">
+        <header data-reveal="up" className="space-y-6 pb-10 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span className="tabular-nums">/{project.id}</span>
             <span>·</span>
@@ -182,7 +184,7 @@ export default async function ProjectDetailPage({
         </header>
 
         {imgSrc && (
-          <div className="my-12 relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <div data-reveal="scale" className="my-12 relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
               src={imgSrc}
               alt={project.title}
@@ -194,7 +196,7 @@ export default async function ProjectDetailPage({
           </div>
         )}
 
-        <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-zinc-200 dark:border-zinc-800">
+        <section data-reveal="up" className="py-10 grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-zinc-200 dark:border-zinc-800">
           <div className="md:col-span-4 space-y-6">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
@@ -229,6 +231,7 @@ export default async function ProjectDetailPage({
 
         {/* Prev / Next Project Navigation */}
         <nav
+          data-reveal-group
           aria-label="Project pagination"
           className="pt-10 grid grid-cols-1 sm:grid-cols-2 gap-6"
         >
@@ -262,6 +265,7 @@ export default async function ProjectDetailPage({
             <div />
           )}
         </nav>
+        </PageReveal>
       </main>
 
       <Footer />

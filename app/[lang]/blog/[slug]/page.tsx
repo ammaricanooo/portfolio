@@ -5,6 +5,7 @@ import Footer from "../../../components/Footer";
 import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import MarkdownContent from "../../../components/MarkdownContent";
+import PageReveal from "../../../components/PageReveal";
 import Arrow from "../../../components/Arrow";
 import { StructuredData } from "../../../components/JsonLd";
 import { getBlogPostBySlug } from "../../../lib/portfolioData";
@@ -85,7 +86,8 @@ export default async function BlogPostPage({
       <StructuredData data={breadcrumbSchema} />
       <Header activePage="blog" />
       <main className="mx-auto max-w-3xl px-6 pt-[18vh] pb-24">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <PageReveal>
+        <div data-reveal="fade" className="flex flex-wrap items-center justify-between gap-4 mb-10">
           <TransitionLink
             href={`/${lang}/blog`}
             className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -101,14 +103,14 @@ export default async function BlogPostPage({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">
+        <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">
           <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">{post.category}</span>
           <span>{post.published_at.slice(0, 10)}</span>
           <span>·</span>
           <span>{post.reading_time}</span>
         </div>
 
-        <h1 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-6">
+        <h1 data-reveal="up" className="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-6">
           {title}
         </h1>
 
@@ -125,7 +127,10 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        <MarkdownContent content={content} />
+        <div data-reveal="up">
+          <MarkdownContent content={content} />
+        </div>
+        </PageReveal>
       </main>
       <Footer />
     </div>

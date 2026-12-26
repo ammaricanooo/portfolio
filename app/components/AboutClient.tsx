@@ -8,6 +8,7 @@ import Footer from "./Footer";
 import ScrollRevealText from "./ScrollRevealText";
 import CertificatesSection from "./CertificatesSection";
 import CopyEmailButton from "./CopyEmailButton";
+import PageReveal from "./PageReveal";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import { SOCIALS, type CertificateItem } from "../lib/data";
@@ -270,6 +271,7 @@ export default function AboutClient({
 
         {/* ══ BODY WITH OPEN STICKY SIDEBAR ══════════════════════════════════ */}
         <section className="about-body opacity-0 border-t border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-16 md:py-20">
+          <PageReveal>
           {/* Mobile Horizontal Section Jump Pills */}
           <div className="lg:hidden mb-10 flex gap-2 overflow-x-auto no-scrollbar pb-2">
             {sections.map((s) => (
@@ -290,7 +292,7 @@ export default function AboutClient({
 
           <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-12 xl:gap-20 items-start">
             {/* Open Sticky Left Sidebar — matches monochrome editorial aesthetic */}
-            <aside className="hidden lg:block lg:sticky lg:top-28 space-y-8 border-r border-zinc-200 dark:border-zinc-800 pr-8">
+            <aside data-reveal="left" className="hidden lg:block lg:sticky lg:top-28 space-y-8 border-r border-zinc-200 dark:border-zinc-800 pr-8">
               <div className="space-y-4">
                 <div className="relative h-24 w-24 overflow-hidden bg-zinc-200 dark:bg-zinc-900">
                   <Image
@@ -385,7 +387,7 @@ export default function AboutClient({
             <div className="min-w-0 divide-y divide-zinc-200 dark:divide-zinc-800">
               {/* 01 · OVERVIEW */}
               <section id="overview" className="pb-16 scroll-mt-28 space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+                <div data-reveal="up" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                   <div className="space-y-4 max-w-2xl">
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       /00-1 — {lang === "id" ? "Ringkasan Profil" : "Profile Overview"}
@@ -407,7 +409,7 @@ export default function AboutClient({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
+                <div data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
                   {[
                     { label: lang === "id" ? "Peran" : "Role", value: lang === "id" ? profile.role_id : profile.role_en },
                     { label: lang === "id" ? "Lokasi" : "Location", value: profile.location },
@@ -428,10 +430,10 @@ export default function AboutClient({
 
               {/* 02 · JOURNEY */}
               <section id="journey" className="py-16 scroll-mt-28 space-y-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   /00-2
                 </p>
-                <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
+                <h3 data-reveal="up" className="font-serif text-2xl md:text-4xl uppercase leading-tight">
                   {dict.about.journeyHeading}
                 </h3>
                 <div className="space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-3xl">
@@ -451,7 +453,7 @@ export default function AboutClient({
 
               {/* 03 · EXPERIENCE */}
               <section id="experience" className="py-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-3
                   </p>
@@ -460,7 +462,7 @@ export default function AboutClient({
                   </h3>
                 </div>
 
-                <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+                <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
                   {experiences.map((exp) => (
                     <article key={exp.id} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
                       <div className="sm:col-span-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -486,7 +488,7 @@ export default function AboutClient({
 
               {/* 04 · EDUCATION */}
               <section id="education" className="py-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-4
                   </p>
@@ -495,7 +497,7 @@ export default function AboutClient({
                   </h3>
                 </div>
 
-                <div className="space-y-5">
+                <div data-reveal-group className="space-y-5">
                   {education.map((edu) => (
                     <article key={edu.id} className="border-l border-black dark:border-white pl-5 py-1 space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -517,7 +519,7 @@ export default function AboutClient({
 
               {/* 05 · SKILLS */}
               <section id="skills" className="py-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-5
                   </p>
@@ -529,7 +531,7 @@ export default function AboutClient({
                   </p>
                 </div>
 
-                <div className="tech-accordion group/tech border-t border-zinc-200 dark:border-zinc-800">
+                <div data-reveal-group className="tech-accordion group/tech border-t border-zinc-200 dark:border-zinc-800">
                   {dict.about.techCategories.map((cat, idx) => (
                     <AccordionItem key={cat.label} index={idx} label={cat.label} items={cat.items} />
                   ))}
@@ -538,7 +540,7 @@ export default function AboutClient({
 
               {/* 06 · AWARDS */}
               <section id="awards" className="py-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-6
                   </p>
@@ -547,7 +549,7 @@ export default function AboutClient({
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {awards.map((aw) => (
                     <article
                       key={aw.id}
@@ -575,7 +577,7 @@ export default function AboutClient({
 
               {/* 07 · CERTIFICATES CAROUSEL */}
               <section id="certificates" className="py-16 scroll-mt-28 space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div data-reveal="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                       /00-7
@@ -592,19 +594,21 @@ export default function AboutClient({
                   </span>
                 </div>
 
-                <CertificatesSection
-                  lang={lang}
-                  emptyText={dict.about.certificatesEmpty}
-                  openPdfLabel={dict.about.certificatesOpenPdf}
-                  verifyLabel={dict.about.certificatesCredential}
-                  closeLabel={dict.about.certificatesClose}
-                  initialItems={certificates}
-                />
+                <div data-reveal="scale">
+                  <CertificatesSection
+                    lang={lang}
+                    emptyText={dict.about.certificatesEmpty}
+                    openPdfLabel={dict.about.certificatesOpenPdf}
+                    verifyLabel={dict.about.certificatesCredential}
+                    closeLabel={dict.about.certificatesClose}
+                    initialItems={certificates}
+                  />
+                </div>
               </section>
 
               {/* 08 · INTERESTS */}
               <section id="interests" className="py-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-8
                   </p>
@@ -613,11 +617,11 @@ export default function AboutClient({
                   </h3>
                 </div>
 
-                <p className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                <p data-reveal="up" className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
                   {dict.about.interestP1}
                 </p>
 
-                <div className="aspect-video w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900">
+                <div data-reveal="scale" className="aspect-video w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-200 dark:bg-zinc-900">
                   <Image
                     src="/showcase.jpeg"
                     alt="Personal interest showcase"
@@ -627,14 +631,14 @@ export default function AboutClient({
                   />
                 </div>
 
-                <p className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                <p data-reveal="up" className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
                   {dict.about.interestP2}
                 </p>
               </section>
 
               {/* 09 · SUPPORT & CONTACT */}
               <section id="support" className="pt-16 scroll-mt-28 space-y-8">
-                <div>
+                <div data-reveal="up">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     /00-9
                   </p>
@@ -643,7 +647,7 @@ export default function AboutClient({
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <a
                     href={`https://github.com/${profile.github_username}`}
                     target="_blank"
@@ -688,7 +692,7 @@ export default function AboutClient({
                   </TransitionLink>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6 pt-2">
+                <div data-reveal="fade" className="flex flex-wrap items-center gap-6 pt-2">
                   <CopyEmailButton
                     email={profile.email}
                     label={dict.home.copyEmail}
@@ -703,6 +707,7 @@ export default function AboutClient({
               </section>
             </div>
           </div>
+          </PageReveal>
         </section>
 
         <Footer time={time} />

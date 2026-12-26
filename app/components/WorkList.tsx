@@ -99,12 +99,6 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
     hideCurtain(e.currentTarget, true);
   };
 
-  const getDescription = (p: Project) => {
-    if (lang === "id" && p.desc_id) return p.desc_id;
-    if (lang === "en" && p.desc_en) return p.desc_en;
-    return p.desc || "";
-  };
-
   const rowBaseClass = (i: number) =>
     `work-row ${skipEntrance ? "opacity-100" : "opacity-0"} group relative overflow-hidden px-2 py-6 md:px-4 md:py-10 transition-opacity active:opacity-80` +
     (i !== 0 ? " border-t border-zinc-200 dark:border-zinc-800" : "");
@@ -112,12 +106,11 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
   const rowContent = (p: Project, i: number, hasUrl: boolean) => {
     const indexLabel = i + 1 < 10 ? `0${i + 1}` : String(i + 1);
     const hasImg = Boolean(p.img?.trim());
-    const desc = getDescription(p);
 
     return (
       <>
         {/* Solid background — required so mix-blend-difference has a reference color */}
-        <div className="absolute inset-0 bg-zinc-50 dark:bg-zinc-950" />
+        <div className="absolute inset-0 bg-zinc-50 dark:bg-black" />
 
         {/* Hover layer — curtain (black in light mode, white in dark mode) + thumbnail on right */}
         <div
@@ -169,12 +162,6 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
           >
             {p.tech}
           </p>
-
-          {desc && (
-            <p className="mt-2.5 text-xs leading-relaxed opacity-70 line-clamp-2">
-              {desc}
-            </p>
-          )}
         </div>
 
         {/* Mobile preview image */}
@@ -196,26 +183,19 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
             hasImg ? "md:pr-56 lg:pr-72 xl:pr-80" : ""
           } grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)]`}
         >
-          <div className="flex items-start gap-6 lg:gap-8 min-w-0">
+          <div className="flex items-center gap-6 lg:gap-8 min-w-0">
             <span
-              className="sc-id mt-1.5 shrink-0 font-mono text-xs lg:text-sm tabular-nums group-hover:underline underline-offset-4"
+              className="sc-id shrink-0 font-mono text-xs lg:text-sm tabular-nums group-hover:underline underline-offset-4"
               data-target={indexLabel}
             >
               {indexLabel}
             </span>
-            <div className="min-w-0">
-              <h3
-                className="sc-title text-2xl font-semibold uppercase tracking-tight lg:text-3xl truncate"
-                data-target={p.title}
-              >
-                {p.title}
-              </h3>
-              {desc && (
-                <p className="mt-1.5 text-xs font-mono leading-relaxed opacity-55 line-clamp-1 max-w-lg">
-                  {desc}
-                </p>
-              )}
-            </div>
+            <h3
+              className="sc-title min-w-0 text-2xl font-semibold uppercase tracking-tight lg:text-3xl truncate"
+              data-target={p.title}
+            >
+              {p.title}
+            </h3>
           </div>
 
           <div className="flex items-center justify-between gap-4 min-w-0">

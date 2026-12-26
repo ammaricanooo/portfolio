@@ -5,6 +5,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
+import PageReveal from "./PageReveal";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import type { BlogPostItem } from "../lib/types";
@@ -53,20 +54,21 @@ export default function BlogClient({ posts }: BlogClientProps) {
       <Header activePage="blog" />
 
       <main className="w-full">
+        <PageReveal>
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
             /Blog
           </p>
-          <h1 className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
+          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
             {lang === "id" ? "Tulisan & Catatan" : "Writing & Notes"}
           </h1>
-          <p className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {lang === "id"
               ? "Catatan teknis, arsitektur web, IoT, dan refleksi belajar."
               : "Engineering notes, web architecture, IoT experiments, and learning reflections."}
           </p>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
+          <div data-reveal="up" className="mt-10 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
             <input
               type="search"
               value={query}
@@ -99,7 +101,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
               {lang === "id" ? "Belum ada artikel yang cocok." : "No matching articles found."}
             </p>
           ) : (
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+            <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
               {filtered.map((post, idx) => (
                 <TransitionLink
                   key={post.id}
@@ -134,6 +136,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
             </div>
           )}
         </section>
+        </PageReveal>
 
         <Footer time={time} />
       </main>

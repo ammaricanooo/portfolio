@@ -5,6 +5,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
+import PageReveal from "./PageReveal";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
@@ -70,22 +71,23 @@ export default function DashboardClient({
       <Header activePage="dashboard" />
 
       <main className="w-full">
+        <PageReveal>
         {/* Hero */}
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[26vh]">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
             {dict.dashboard.label}
           </p>
-          <h1 className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
+          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
             {dict.dashboard.title}
           </h1>
-          <p className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {dict.dashboard.sub}
           </p>
         </section>
 
         {/* Portfolio Database Inventory */}
-        <section className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-6 py-14 md:px-16 md:py-20">
-          <div className="mb-8 flex items-center justify-between gap-4">
+        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-16 md:py-20">
+          <div data-reveal="fade" className="mb-8 flex items-center justify-between gap-4">
             <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {dict.dashboard.portfolioSection}
             </h2>
@@ -98,7 +100,7 @@ export default function DashboardClient({
             </TransitionLink>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div data-reveal-group className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { label: dict.home.metricsProjects, value: dbCounts.projects },
               { label: dict.dashboard.certificatesCount, value: dbCounts.certificates },
@@ -122,7 +124,7 @@ export default function DashboardClient({
 
         {/* Live GitHub Activity + Contribution Heatmap */}
         <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-16 md:px-16 md:py-24">
-          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div data-reveal="up" className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                 @{gh?.username || githubUsername}
@@ -144,7 +146,7 @@ export default function DashboardClient({
 
           {loading ? (
             <div className="space-y-6">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div data-reveal-group className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                 {[0, 1, 2, 3].map((n) => (
                   <div
                     key={n}
@@ -160,7 +162,7 @@ export default function DashboardClient({
             </div>
           ) : (
             <div className="space-y-12">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div data-reveal-group className="grid grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
                   { label: dict.dashboard.publicRepos, value: gh.publicRepos },
                   { label: dict.dashboard.stars, value: gh.totalStars },
@@ -169,12 +171,12 @@ export default function DashboardClient({
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="border-t-2 border-black dark:border-white pt-4"
+                    className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-black"
                   >
                     <p className="font-serif text-4xl md:text-5xl leading-none tabular-nums">
                       {stat.value}
                     </p>
-                    <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       {stat.label}
                     </p>
                   </div>
@@ -183,7 +185,7 @@ export default function DashboardClient({
 
               {/* Monochrome Contribution Heatmap */}
               {gh.contributions.length > 0 && (
-                <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 space-y-4">
+                <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     <span>
                       {lang === "id" ? "Kontribusi 12 Bulan Terakhir" : "Last 12 Months Contributions"}
@@ -263,7 +265,7 @@ export default function DashboardClient({
                         href={repo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex flex-col justify-between gap-4 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 transition-colors hover:border-black dark:hover:border-white"
+                        className="group flex flex-col justify-between gap-4 border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 transition-colors hover:border-black dark:hover:border-white"
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -290,6 +292,7 @@ export default function DashboardClient({
             </div>
           )}
         </section>
+        </PageReveal>
 
         <Footer time={time} />
       </main>

@@ -80,7 +80,13 @@ export const metadata: Metadata = {
     images: ["/og-image"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/apple-icon",
   },
   robots: {
     index: true,

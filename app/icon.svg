@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ammaricano">
+  <rect width="128" height="128" rx="24" fill="#09090b" />
+  <rect x="4" y="4" width="120" height="120" rx="20" fill="none" stroke="#27272a" stroke-width="2" />
+  <text
+    x="56"
+    y="85"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="88"
+    fill="#fafafa"
+  >a</text>
+  <circle cx="92" cy="79" r="6" fill="#fafafa" />
+</svg>
