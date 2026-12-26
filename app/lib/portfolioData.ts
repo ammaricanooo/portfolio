@@ -280,7 +280,8 @@ export async function getChangelog(): Promise<ChangelogItem[]> {
     const { data, error } = await supabase
       .from("changelog_entries")
       .select("*")
-      .order("released_at", { ascending: false });
+      .order("released_at", { ascending: false })
+      .order("version", { ascending: false });
     if (error || !data) return [];
     return data as ChangelogItem[];
   } catch {

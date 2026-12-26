@@ -148,9 +148,17 @@ html.is-loading {
 }
 
 /* ─── Accessibility & Scrollbar Polish ───────────────────── */
-:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: 4px;
+@layer base {
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
 }
 
 @media (min-width: 768px) {

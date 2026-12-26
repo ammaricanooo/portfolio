@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
+import RichMarkdownEditor from "./RichMarkdownEditor";
 import { createClient } from "../lib/supabase/client";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -355,9 +356,9 @@ export default function AdminClient({
               <input required placeholder="Title" value={pTitle} onChange={(e) => setPTitle(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input required placeholder="Tech (e.g. Next.js, Tailwind)" value={pTech} onChange={(e) => setPTech(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input placeholder="URL (# for archive)" value={pUrl} onChange={(e) => setPUrl(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <div className="flex gap-2">
-                <input required placeholder="Year" value={pYear} onChange={(e) => setPYear(e.target.value)} className="w-28 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-                <select value={pStatus} onChange={(e) => setPStatus(e.target.value as typeof pStatus)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs uppercase font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-2 min-w-0">
+                <input required placeholder="Year" value={pYear} onChange={(e) => setPYear(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+                <select value={pStatus} onChange={(e) => setPStatus(e.target.value as typeof pStatus)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs uppercase font-mono">
                   <option value="live">Live</option>
                   <option value="open_source">Open Source</option>
                   <option value="in_progress">In Progress</option>
@@ -599,9 +600,9 @@ export default function AdminClient({
               <input required placeholder="Role (EN)" value={eRoleEn} onChange={(e) => setERoleEn(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input placeholder="Role (ID)" value={eRoleId} onChange={(e) => setERoleId(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input required placeholder="Organization" value={eOrg} onChange={(e) => setEOrg(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <div className="flex gap-2">
-                <input required placeholder="Period" value={ePeriod} onChange={(e) => setEPeriod(e.target.value)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-                <select value={eKind} onChange={(e) => setEKind(e.target.value as typeof eKind)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs uppercase font-mono">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 min-w-0">
+                <input required placeholder="Period" value={ePeriod} onChange={(e) => setEPeriod(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+                <select value={eKind} onChange={(e) => setEKind(e.target.value as typeof eKind)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs uppercase font-mono">
                   <option value="experience">Experience</option>
                   <option value="leadership">Leadership</option>
                   <option value="training">Training</option>
@@ -823,10 +824,18 @@ export default function AdminClient({
               }}
               className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
             >
-              <input required placeholder="Post Title" value={bTitle} onChange={(e) => setBTitle(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <input placeholder="Category" value={bCat} onChange={(e) => setBCat(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <input placeholder="Short excerpt" value={bExcerpt} onChange={(e) => setBExcerpt(e.target.value)} className="md:col-span-2 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <textarea required placeholder="Article body (separate paragraphs with blank lines)" value={bContent} onChange={(e) => setBContent(e.target.value)} rows={4} className="md:col-span-2 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <input required placeholder="Post Title" value={bTitle} onChange={(e) => setBTitle(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <input placeholder="Category" value={bCat} onChange={(e) => setBCat(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <input placeholder="Short excerpt" value={bExcerpt} onChange={(e) => setBExcerpt(e.target.value)} className="md:col-span-2 w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <div className="md:col-span-2 min-w-0">
+                <RichMarkdownEditor
+                  required
+                  value={bContent}
+                  onChange={setBContent}
+                  placeholder="Write your article using Markdown or the toolbar above..."
+                  rows={12}
+                />
+              </div>
               <div className="md:col-span-2 flex justify-end gap-3">
                 {editingPostId !== null && (
                   <button
@@ -1015,9 +1024,9 @@ export default function AdminClient({
             >
               <input required placeholder="Award Title" value={awTitle} onChange={(e) => setAwTitle(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input required placeholder="Issuer" value={awIssuer} onChange={(e) => setAwIssuer(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <div className="flex gap-2">
-                <input required placeholder="Year" value={awYear} onChange={(e) => setAwYear(e.target.value)} className="w-28 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-                <input placeholder="Level (e.g. Regional)" value={awLevel} onChange={(e) => setAwLevel(e.target.value)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <div className="grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-2 min-w-0">
+                <input required placeholder="Year" value={awYear} onChange={(e) => setAwYear(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+                <input placeholder="Level (e.g. Regional)" value={awLevel} onChange={(e) => setAwLevel(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               </div>
               <input placeholder="Short summary" value={awSummary} onChange={(e) => setAwSummary(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <div className="md:col-span-2 flex justify-end">
