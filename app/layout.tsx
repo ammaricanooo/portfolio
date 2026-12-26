@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import PageLoader from "./components/PageLoader";
 import SmoothScroll from "./components/SmoothScroll";
+import CookieConsentBanner from "./components/CookieConsentBanner";
+import AnalyticsLoader from "./components/AnalyticsLoader";
 import { JsonLd } from "./components/JsonLd";
 import { LoaderProvider } from "./lib/loaderContext";
 import { SITE_NAME, SITE_URL } from "./lib/seo";
@@ -115,6 +117,8 @@ export default function RootLayout({
           <PageLoader />
           <SmoothScroll />
           {children}
+          <CookieConsentBanner />
+          <AnalyticsLoader />
         </LoaderProvider>
       </body>
     </html>

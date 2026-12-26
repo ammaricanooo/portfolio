@@ -65,7 +65,16 @@ export default async function PrivacyPage({
           </p>
 
           <h2 className="font-serif text-xl uppercase text-black dark:text-white pt-4">
-            {isId ? "3. Pertanyaan Privasi" : "3. Contact for Privacy Requests"}
+            {isId ? "3. Cookie & Penyimpanan Lokal" : "3. Cookies & Local Storage"}
+          </h2>
+          <p>
+            {isId
+              ? "Website ini menggunakan cookie dan penyimpanan lokal esensial untuk menyimpan preferensi tema Light/Dark, pilihan izin cookie Anda, serta sesi login bila Anda masuk ke Buku Tamu. Saat ini tidak ada cookie pelacak iklan atau analitik pihak ketiga yang aktif; preferensi analitik opsional hanya berlaku bila Anda menyetujuinya lewat menu Pengaturan Cookie di footer."
+              : "This website uses essential cookies and local storage to remember your Light/Dark theme, cookie consent choice, and sign-in session when using the Guestbook. No third-party advertising or analytics trackers are active right now; optional analytics consent stays disabled unless you opt in via Cookie Settings in the footer."}
+          </p>
+
+          <h2 className="font-serif text-xl uppercase text-black dark:text-white pt-4">
+            {isId ? "4. Pertanyaan Privasi" : "4. Contact for Privacy Requests"}
           </h2>
           <p>
             {isId

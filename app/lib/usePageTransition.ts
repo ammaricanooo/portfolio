@@ -45,7 +45,7 @@ export function usePageTransition() {
       if (currentPath === targetPath) {
         const main = document.querySelector("main");
         if (main) gsap.set(main, { clearProps: "opacity" });
-        gsap.to(".header-anim", { opacity: 1, duration: 0.2, overwrite: "auto" });
+        gsap.to([".header-anim", ".cookie-banner-anim"], { opacity: 1, duration: 0.2, overwrite: "auto" });
         document.documentElement.classList.remove("is-loading");
 
         const win = window as unknown as { lenis?: { scrollTo: (target: number) => void } };
@@ -62,7 +62,7 @@ export function usePageTransition() {
       isNavigatingRef.current = true;
 
       // 1. Halaman lama memudar keluar (Fade Out) terlebih dahulu secara jelas
-      gsap.to(["main", ".header-anim"], {
+      gsap.to(["main", ".header-anim", ".cookie-banner-anim"], {
         opacity: 0,
         duration: 0.3,
         ease: "power2.inOut",

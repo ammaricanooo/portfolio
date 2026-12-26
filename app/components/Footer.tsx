@@ -4,6 +4,7 @@ import { SOCIALS } from "../lib/data";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
 import TransitionLink from "./TransitionLink";
+import { openCookieSettings } from "../lib/cookieConsent";
 
 interface FooterProps {
   time?: string;
@@ -125,6 +126,15 @@ export default function Footer({ time }: FooterProps) {
                 <TransitionLink href={`/${lang}/terms`} className="hover:text-black dark:hover:text-white transition-colors">
                   {dict.nav.terms}
                 </TransitionLink>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="hover:text-black dark:hover:text-white transition-colors uppercase cursor-pointer"
+                >
+                  {lang === "id" ? "Pengaturan Cookie" : "Cookie Settings"}
+                </button>
               </li>
               <li>
                 <a
