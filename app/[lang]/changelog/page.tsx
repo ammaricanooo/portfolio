@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import PageReveal from "../../components/PageReveal";
+import SplitText from "../../components/SplitText";
+import ScrambleText from "../../components/ScrambleText";
 import { getChangelog } from "../../lib/portfolioData";
 import { buildPageMetadata } from "../../lib/seo";
 
@@ -42,22 +44,27 @@ export default async function ChangelogPage({
       <main className="mx-auto max-w-4xl px-6 pt-[18vh] pb-24">
         <PageReveal>
         <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-          /Changelog
+          <ScrambleText text="/Changelog" playOnMount />
         </p>
-        <h1 data-reveal="up" className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight mb-4">
-          {isId ? "Catatan Rilis" : "Patch Notes"}
-        </h1>
-        <p data-reveal="up" className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-12">
+        <SplitText
+          as="h1"
+          text={isId ? "Catatan Rilis" : "Patch Notes"}
+          className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight mb-4"
+        />
+        <p data-reveal="blur" className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-12">
           {isId
             ? "Riwayat pembaruan fitur, desain, dan infrastruktur portofolio."
             : "History of feature updates, redesigns, and infrastructure changes."}
         </p>
 
-        <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+        <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
           {entries.map((entry) => (
             <article key={entry.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                <p className="font-semibold text-black dark:text-white">{entry.version}</p>
+                <p className="font-semibold text-black dark:text-white">
+                  <ScrambleText text={entry.version} />
+                </p>
                 <p className="mt-1 tabular-nums">{entry.released_at}</p>
               </div>
               <div className="md:col-span-9 space-y-3">

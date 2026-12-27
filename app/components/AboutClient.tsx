@@ -9,6 +9,8 @@ import ScrollRevealText from "./ScrollRevealText";
 import CertificatesSection from "./CertificatesSection";
 import CopyEmailButton from "./CopyEmailButton";
 import PageReveal from "./PageReveal";
+import ScrambleText from "./ScrambleText";
+import SplitText from "./SplitText";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import { SOCIALS, type CertificateItem } from "../lib/data";
@@ -137,6 +139,9 @@ export default function AboutClient({
   const lang = useCurrentLang();
   const dict = getDictionary(lang);
   const [activeSection, setActiveSection] = useState("overview");
+  const tocIndicatorRef = useRef<HTMLSpanElement>(null);
+  const tocBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const lastActiveRef = useRef("overview");
   useGsapReady();
 
   const sections = [
@@ -151,32 +156,95 @@ export default function AboutClient({
     { id: "support", label: lang === "id" ? "Dukung & Kontak" : "Support & Contact" },
   ];
 
-  // Track active section in sticky sidebar
+  // Track active section with smooth continuous scroll-linked rail indicator
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    let rafId = 0;
+
+    const updateIndicator = () => {
+      const indicator = tocIndicatorRef.current;
+      const docTops = sections.map((s) => {
+        const el = document.getElementById(s.id);
+        return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      });
+
+      const scrollLine = window.scrollY + 170;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const lastIdx = sections.length - 1;
+
+      let activeIdx = 0;
+      let floatIdx = 0;
+
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 24) {
+        activeIdx = lastIdx;
+        floatIdx = lastIdx;
+      } else if (scrollLine <= docTops[0]) {
+        activeIdx = 0;
+        floatIdx = 0;
+      } else if (scrollLine >= docTops[lastIdx]) {
+        activeIdx = lastIdx;
+        floatIdx = lastIdx;
+      } else {
+        for (let i = 0; i < lastIdx; i++) {
+          const start = docTops[i];
+          const end = docTops[i + 1];
+          if (scrollLine >= start && scrollLine < end) {
+            const span = Math.max(1, end - start);
+            const t = Math.min(1, Math.max(0, (scrollLine - start) / span));
+            floatIdx = i + t;
+            activeIdx = t >= 0.5 ? i + 1 : i;
+            break;
+          }
         }
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
-    );
+      }
 
-    sections.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
+      const nextId = sections[activeIdx].id;
+      if (lastActiveRef.current !== nextId) {
+        lastActiveRef.current = nextId;
+        setActiveSection(nextId);
+      }
 
-    return () => observer.disconnect();
+      if (indicator) {
+        const baseIdx = Math.floor(floatIdx);
+        const nextIdx = Math.min(lastIdx, baseIdx + 1);
+        const frac = floatIdx - baseIdx;
+        const a = tocBtnRefs.current[baseIdx];
+        const b = tocBtnRefs.current[nextIdx];
+
+        if (a && b) {
+          const top = a.offsetTop + (b.offsetTop - a.offsetTop) * frac;
+          const height = a.offsetHeight + (b.offsetHeight - a.offsetHeight) * frac;
+          indicator.style.transform = `translate3d(0, ${top}px, 0)`;
+          indicator.style.height = `${height}px`;
+          indicator.style.opacity = "1";
+        } else if (a) {
+          indicator.style.transform = `translate3d(0, ${a.offsetTop}px, 0)`;
+          indicator.style.height = `${a.offsetHeight}px`;
+          indicator.style.opacity = "1";
+        }
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateIndicator);
+    };
+
+    updateIndicator();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
+    lastActiveRef.current = id;
     setActiveSection(id);
     const win = window as unknown as {
       lenis?: { scrollTo: (target: Element, opts?: { offset?: number }) => void };
@@ -316,26 +384,40 @@ export default function AboutClient({
                 <p className="mb-3 font-mono text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
                   {lang === "id" ? "Daftar Isi" : "On This Page"}
                 </p>
-                {sections.map((s, idx) => {
-                  const isActive = activeSection === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => scrollToSection(s.id)}
-                      className={`w-full flex items-center justify-between py-1.5 pl-3 border-l font-mono text-[10px] uppercase tracking-widest text-left transition-colors cursor-pointer ${
-                        isActive
-                          ? "border-black dark:border-white text-black dark:text-white font-semibold"
-                          : "border-transparent text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700"
-                      }`}
-                    >
-                      <span>{s.label}</span>
-                      <span className="opacity-45 tabular-nums">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </button>
-                  );
-                })}
+                <div className="relative space-y-1 border-l border-zinc-200/80 dark:border-zinc-800/80">
+                  <span
+                    ref={tocIndicatorRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-px top-0 w-[1.5px] bg-black dark:bg-white will-change-transform opacity-0 transition-opacity duration-200"
+                  />
+                  {sections.map((s, idx) => {
+                    const isActive = activeSection === s.id;
+                    return (
+                      <button
+                        key={s.id}
+                        ref={(el) => {
+                          tocBtnRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        onClick={() => scrollToSection(s.id)}
+                        className={`w-full flex items-center justify-between py-1.5 pl-3 font-mono text-[10px] uppercase tracking-widest text-left transition-colors duration-300 cursor-pointer ${
+                          isActive
+                            ? "text-black dark:text-white font-medium"
+                            : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                        }`}
+                      >
+                        <span>{s.label}</span>
+                        <span
+                          className={`tabular-nums transition-opacity duration-300 ${
+                            isActive ? "opacity-85" : "opacity-40"
+                          }`}
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </nav>
 
               <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
@@ -387,10 +469,10 @@ export default function AboutClient({
             <div className="min-w-0 divide-y divide-zinc-200 dark:divide-zinc-800">
               {/* 01 · OVERVIEW */}
               <section id="overview" className="pb-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+                <div data-reveal="blur" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                   <div className="space-y-4 max-w-2xl">
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                      /00-1 — {lang === "id" ? "Ringkasan Profil" : "Profile Overview"}
+                      <ScrambleText text={`/00-1 — ${lang === "id" ? "Ringkasan Profil" : "Profile Overview"}`} />
                     </p>
                     <p className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {dict.home.aboutText}
@@ -431,11 +513,13 @@ export default function AboutClient({
               {/* 02 · JOURNEY */}
               <section id="journey" className="py-16 scroll-mt-28 space-y-6">
                 <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                  /00-2
+                  <ScrambleText text="/00-2" playOnView />
                 </p>
-                <h3 data-reveal="up" className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                  {dict.about.journeyHeading}
-                </h3>
+                <SplitText
+                  as="h3"
+                  text={dict.about.journeyHeading}
+                  className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                />
                 <div className="space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-3xl">
                   {dict.about.journeyParagraphs.map((para, pi) => (
                     <p key={pi}>
@@ -453,13 +537,15 @@ export default function AboutClient({
 
               {/* 03 · EXPERIENCE */}
               <section id="experience" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-3
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-3" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {dict.cv.experienceHeading}
-                  </h3>
+                  <SplitText
+                    as="h3"
+                    text={dict.cv.experienceHeading}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
                 </div>
 
                 <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
@@ -488,13 +574,15 @@ export default function AboutClient({
 
               {/* 04 · EDUCATION */}
               <section id="education" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-4
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-4" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {lang === "id" ? "Pendidikan" : "Education"}
-                  </h3>
+                  <SplitText
+                    as="h3"
+                    text={lang === "id" ? "Pendidikan" : "Education"}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
                 </div>
 
                 <div data-reveal-group className="space-y-5">
@@ -519,14 +607,16 @@ export default function AboutClient({
 
               {/* 05 · SKILLS */}
               <section id="skills" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-5
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-5" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {dict.cv.skillsHeading}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                  <SplitText
+                    as="h3"
+                    text={dict.cv.skillsHeading}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
+                  <p data-reveal="blur" className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
                     {dict.about.techHeading}
                   </p>
                 </div>
@@ -540,20 +630,22 @@ export default function AboutClient({
 
               {/* 06 · AWARDS */}
               <section id="awards" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-6
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-6" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {lang === "id" ? "Penghargaan & Pencapaian" : "Awards & Honors"}
-                  </h3>
+                  <SplitText
+                    as="h3"
+                    text={lang === "id" ? "Penghargaan & Pencapaian" : "Awards & Honors"}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
                 </div>
 
                 <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {awards.map((aw) => (
                     <article
                       key={aw.id}
-                      className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 space-y-2"
+                      className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 space-y-2 transition-colors hover:border-black dark:hover:border-white"
                     >
                       <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">
@@ -577,19 +669,21 @@ export default function AboutClient({
 
               {/* 07 · CERTIFICATES CAROUSEL */}
               <section id="certificates" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                      /00-7
+                    <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                      <ScrambleText text="/00-7" playOnView />
                     </p>
-                    <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                      {dict.about.certificatesHeading}
-                    </h3>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <SplitText
+                      as="h3"
+                      text={dict.about.certificatesHeading}
+                      className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                    />
+                    <p data-reveal="blur" className="mt-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       {dict.about.certificatesSub}
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <span data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {dict.about.certificatesBadge}
                   </span>
                 </div>
@@ -608,16 +702,18 @@ export default function AboutClient({
 
               {/* 08 · INTERESTS */}
               <section id="interests" className="py-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-8
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-8" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {dict.about.interestHeading}
-                  </h3>
+                  <SplitText
+                    as="h3"
+                    text={dict.about.interestHeading}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
                 </div>
 
-                <p data-reveal="up" className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                <p data-reveal="blur" className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
                   {dict.about.interestP1}
                 </p>
 
@@ -638,13 +734,15 @@ export default function AboutClient({
 
               {/* 09 · SUPPORT & CONTACT */}
               <section id="support" className="pt-16 scroll-mt-28 space-y-8">
-                <div data-reveal="up">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    /00-9
+                <div>
+                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-9" playOnView />
                   </p>
-                  <h3 className="font-serif text-2xl md:text-4xl uppercase leading-tight">
-                    {dict.about.ctaHeading}
-                  </h3>
+                  <SplitText
+                    as="h3"
+                    text={dict.about.ctaHeading}
+                    className="font-serif text-2xl md:text-4xl uppercase leading-tight"
+                  />
                 </div>
 
                 <div data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -652,7 +750,7 @@ export default function AboutClient({
                     href={`https://github.com/${profile.github_username}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 hover:border-black dark:hover:border-white transition-colors"
+                    className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                       Open Source
@@ -663,7 +761,7 @@ export default function AboutClient({
                     href="https://medium.com/@ammaricano"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 hover:border-black dark:hover:border-white transition-colors"
+                    className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                       Writing
@@ -674,7 +772,7 @@ export default function AboutClient({
                     href="https://saweria.co/ammaricano"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 hover:border-black dark:hover:border-white transition-colors"
+                    className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                       {lang === "id" ? "Dukungan" : "Support"}
@@ -698,11 +796,6 @@ export default function AboutClient({
                     label={dict.home.copyEmail}
                     copiedLabel={dict.home.emailCopied}
                   />
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                    {lang === "id"
-                      ? "Data Pendidikan & Penghargaan dapat diubah kapan saja melalui /admin."
-                      : "Education & Awards starter data can be edited anytime via /admin."}
-                  </span>
                 </div>
               </section>
             </div>

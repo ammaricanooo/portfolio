@@ -7,6 +7,9 @@ import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import Arrow from "../../../components/Arrow";
 import PageReveal from "../../../components/PageReveal";
+import ReadingProgress from "../../../components/ReadingProgress";
+import SplitText from "../../../components/SplitText";
+import ScrambleText from "../../../components/ScrambleText";
 import { StructuredData } from "../../../components/JsonLd";
 import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
@@ -99,6 +102,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden">
+      <ReadingProgress />
       <StructuredData data={projectSchema} />
       <StructuredData data={breadcrumbSchema} />
       <Header activePage="work" />
@@ -111,7 +115,7 @@ export default async function ProjectDetailPage({
             className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <Arrow size="xs" direction="left" />
-            <span>{isId ? "Kembali ke Proyek" : "Back to Projects"}</span>
+            <ScrambleText text={isId ? "Kembali ke Proyek" : "Back to Projects"} />
           </TransitionLink>
 
           <CopyMarkdownButton
@@ -141,11 +145,13 @@ export default async function ProjectDetailPage({
             )}
           </div>
 
-          <h1 className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight">
-            {project.title}
-          </h1>
+          <SplitText
+            as="h1"
+            text={project.title}
+            className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-none tracking-tight"
+          />
 
-          <p className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-3xl">
+          <p data-reveal="blur" className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-3xl">
             {desc}
           </p>
 
@@ -238,7 +244,7 @@ export default async function ProjectDetailPage({
           {prevProject ? (
             <TransitionLink
               href={`/${lang}/work/${prevProject.slug}`}
-              className="group border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 hover:border-black dark:hover:border-white transition-colors"
+              className="group border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
             >
               <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center gap-2">
                 <Arrow size="xs" direction="left" />
@@ -253,7 +259,7 @@ export default async function ProjectDetailPage({
           {nextProject ? (
             <TransitionLink
               href={`/${lang}/work/${nextProject.slug}`}
-              className="group border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-5 text-right hover:border-black dark:hover:border-white transition-colors"
+              className="group border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 text-right hover:border-black dark:hover:border-white transition-colors"
             >
               <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center justify-end gap-2">
                 <span>{isId ? "Berikutnya" : "Next"}</span>

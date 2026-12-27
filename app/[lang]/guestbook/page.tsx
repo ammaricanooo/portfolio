@@ -28,6 +28,7 @@ export async function generateMetadata({
 
 export default async function GuestbookPage() {
   let entries: GuestbookEntry[] = [];
+  let likedIds: string[] = [];
   let currentUser: {
     id: string;
     name: string;
@@ -42,7 +43,11 @@ export default async function GuestbookPage() {
     const verified = await getVerifiedClaims();
 
     if (verified) {
-      const { data: userData } = await supabase.auth.getUser();
+      const [{ data: userData }, { data: likesData }] = await Promise.all([
+        supabase.auth.getUser(),
+        supabase.from("guestbook_likes").select("entry_id").eq("user_id", verified.id),
+      ]);
+
       const user = userData.user;
       const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
       currentUser = {
@@ -54,17 +59,25 @@ export default async function GuestbookPage() {
           verified.email?.split("@")[0] ||
           "Visitor",
         handle: typeof meta.user_name === "string" ? meta.user_name : null,
-        avatar: typeof meta.avatar_url === "string" ? meta.avatar_url : null,
+        avatar:
+          (typeof meta.avatar_url === "string" && meta.avatar_url) ||
+          (typeof meta.picture === "string" && meta.picture) ||
+          null,
         provider: verified.appMetadata?.provider
           ? String(verified.appMetadata.provider)
-          : "github",
+          : "oauth",
         isAdmin: verified.isAdmin,
       };
+
+      if (likesData) {
+        likedIds = likesData.map((row) => row.entry_id);
+      }
     }
 
     const { data } = await supabase
       .from("guestbook_entries")
       .select("*")
+      .order("is_pinned", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(200);
 
@@ -73,5 +86,11 @@ export default async function GuestbookPage() {
     }
   }
 
-  return <GuestbookClient initialEntries={entries} currentUser={currentUser} />;
+  return (
+    <GuestbookClient
+      initialEntries={entries}
+      initialLikedIds={likedIds}
+      currentUser={currentUser}
+    />
+  );
 }

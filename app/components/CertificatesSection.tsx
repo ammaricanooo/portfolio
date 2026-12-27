@@ -352,7 +352,7 @@ export default function CertificatesSection({
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className={`group w-[80%] sm:w-[64%] md:w-[480px] lg:w-[540px] shrink-0 snap-center flex flex-col border bg-white dark:bg-zinc-950 transition-all duration-300 ${
+                className={`group w-[80%] sm:w-[64%] md:w-[480px] lg:w-[540px] shrink-0 snap-center flex flex-col border bg-zinc-50 dark:bg-black transition-all duration-300 ${
                   isActive
                     ? "opacity-100 scale-100 border-black dark:border-white"
                     : "opacity-45 scale-[0.96] border-zinc-200 dark:border-zinc-800 hover:opacity-80"

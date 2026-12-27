@@ -661,12 +661,37 @@ export default function AdminClient({
                     <p className="font-mono text-xs font-semibold">
                       {g.author_name}{" "}
                       <span className="font-normal text-zinc-500">
-                        {g.parent_id ? "(reply)" : ""} {g.is_hidden ? "[HIDDEN]" : ""}
+                        {g.parent_id ? "(reply)" : ""}{" "}
+                        {g.is_author ? "[AUTHOR]" : ""}{" "}
+                        {g.is_pinned ? "[PINNED]" : ""}{" "}
+                        {g.is_hidden ? "[HIDDEN]" : ""}{" "}
+                        {g.edited_at ? "[EDITED]" : ""} · ♥ {g.likes_count}
                       </span>
                     </p>
                     <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">{g.message}</p>
                   </div>
-                  <div className="flex gap-2 font-mono text-[10px] uppercase">
+                  <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase">
+                    {!g.parent_id && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const supabase = createClient();
+                          const { data, error } = await supabase
+                            .from("guestbook_entries")
+                            .update({ is_pinned: !g.is_pinned })
+                            .eq("id", g.id)
+                            .select("*")
+                            .single();
+                          if (error || !data) return notify(error?.message || "Update failed.");
+                          setGuestbook((prev) =>
+                            prev.map((x) => (x.id === g.id ? (data as GuestbookEntry) : x))
+                          );
+                        }}
+                        className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer"
+                      >
+                        {g.is_pinned ? "Unpin" : "Pin"}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={async () => {

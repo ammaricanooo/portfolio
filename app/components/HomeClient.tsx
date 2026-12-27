@@ -9,6 +9,7 @@ import ScrollRevealText from "./ScrollRevealText";
 import TransitionLink from "./TransitionLink";
 import CopyEmailButton from "./CopyEmailButton";
 import Arrow from "./Arrow";
+import ScrambleText from "./ScrambleText";
 import { scramble } from "../lib/scramble";
 import { useLoader } from "../lib/loaderContext";
 import { useClock } from "../lib/useClock";
@@ -45,8 +46,6 @@ interface HomeClientProps {
 
 export default function HomeClient({
   projects,
-  newestProject,
-  latestPost,
   profile,
 }: HomeClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -310,7 +309,7 @@ export default function HomeClient({
         <section className="tech-strip border-y border-zinc-200 dark:border-zinc-800 px-6 py-10 md:px-16 md:py-12">
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 shrink-0">
-              {dict.home.techLabel}
+              <ScrambleText text={dict.home.techLabel} playOnView />
             </p>
             <div
               className="tech-marquee-viewport opacity-0 flex-1 min-w-0 overflow-hidden"
@@ -379,7 +378,7 @@ export default function HomeClient({
                 focus-visible:after:left-0 focus-visible:after:right-auto focus-visible:after:w-full"
             >
               <span>
-                {dict.home.viewAllWork} ({String(projects.length).padStart(2, "0")})
+                <ScrambleText text={`${dict.home.viewAllWork} (${String(projects.length).padStart(2, "0")})`} />
               </span>
               <Arrow size="sm" direction="right" />
             </TransitionLink>
@@ -403,7 +402,7 @@ export default function HomeClient({
               <span className="absolute inset-0 -z-10 bg-zinc-50 dark:bg-black" />
               <span className="absolute inset-0 translate-y-full bg-black dark:bg-white transition-transform duration-500 group-hover:translate-y-0" />
               <span className="relative z-10 text-white mix-blend-difference inline-flex items-center gap-2.5">
-                <span>{dict.home.contactBtn}</span>
+                <ScrambleText text={dict.home.contactBtn} />
                 <Arrow size="sm" direction="right" />
               </span>
             </a>

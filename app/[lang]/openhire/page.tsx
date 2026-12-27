@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import TransitionLink from "../../components/TransitionLink";
 import Arrow from "../../components/Arrow";
 import PageReveal from "../../components/PageReveal";
+import SplitText from "../../components/SplitText";
+import ScrambleText from "../../components/ScrambleText";
 import { getProfileSetting } from "../../lib/portfolioData";
 import { buildPageMetadata } from "../../lib/seo";
 
@@ -44,12 +46,14 @@ export default async function OpenHirePage({
       <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-24 md:px-16">
         <PageReveal>
         <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-          /OpenHire
+          <ScrambleText text="/OpenHire" playOnMount />
         </p>
-        <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,6rem)] uppercase leading-none tracking-tight">
-          {isId ? "Terbuka Untuk Peluang" : "Open for Hire"}
-        </h1>
-        <p data-reveal="up" className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <SplitText
+          as="h1"
+          text={isId ? "Terbuka Untuk Peluang" : "Open for Hire"}
+          className="font-serif text-[clamp(2.75rem,8vw,6rem)] uppercase leading-none tracking-tight"
+        />
+        <p data-reveal="blur" className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
           {isId
             ? "Saat ini terbuka untuk kolaborasi proyek, freelance, magang lanjutan, maupun posisi Junior Full-Stack / Backend Software Engineer."
             : "Currently open to project collaborations, freelance builds, internships, and Junior Full-Stack / Backend Software Engineer roles."}
@@ -74,7 +78,7 @@ export default async function OpenHirePage({
               items: ["Next.js · TypeScript · React", "Laravel · PHP · Node.js · Go", "PostgreSQL · MySQL · Supabase"],
             },
           ].map((col) => (
-            <div key={col.label} className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 space-y-4">
+            <div key={col.label} className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-4">
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {col.label}
               </p>
@@ -89,7 +93,7 @@ export default async function OpenHirePage({
           ))}
         </div>
 
-        <div data-reveal="scale" className="mt-12 border border-black dark:border-white bg-white dark:bg-zinc-950 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div data-reveal="scale" className="mt-12 border border-black dark:border-white bg-zinc-50 dark:bg-black p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
               {isId ? profile.availability_id : profile.availability_en}

@@ -52,6 +52,13 @@ export const metadata: Metadata = {
   creator: "Ammar Abdul Malik",
   publisher: "Ammar Abdul Malik",
   category: "Technology",
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        { url: "/feed.xml", title: "Ammar Abdul Malik — Blog RSS Feed" },
+      ],
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

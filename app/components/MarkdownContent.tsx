@@ -205,6 +205,62 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
       continue;
     }
 
+    // GFM pipe table
+    if (
+      trimmed.startsWith("|") &&
+      trimmed.endsWith("|") &&
+      i + 1 < lines.length &&
+      /^\|?[\s:-]+\|[\s|:-]+\|?$/.test(lines[i + 1].trim())
+    ) {
+      const parseRow = (row: string) =>
+        row
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((cell) => cell.trim());
+
+      const headers = parseRow(trimmed);
+      i += 2; // skip header & separator row
+      const bodyRows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
+        bodyRows.push(parseRow(lines[i].trim()));
+        i++;
+      }
+
+      const tableKey = blockKey++;
+      blocks.push(
+        <div
+          key={`block-${tableKey}`}
+          className="my-8 overflow-x-auto border border-zinc-200 dark:border-zinc-800"
+        >
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <tr>
+                {headers.map((cell, ci) => (
+                  <th key={ci} className="px-4 py-3 font-semibold whitespace-nowrap">
+                    {renderInline(cell, `th-${tableKey}-${ci}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              {bodyRows.map((row, ri) => (
+                <tr key={ri}>
+                  {row.map((cell, ci) => (
+                    <td key={ci} className="px-4 py-3 align-top">
+                      {renderInline(cell, `td-${tableKey}-${ri}-${ci}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
     // Paragraph (join consecutive plain lines until blank line or block marker)
     const paraLines: string[] = [];
     while (
@@ -213,6 +269,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
       !lines[i].trim().startsWith("```") &&
       !lines[i].trim().startsWith("#") &&
       !lines[i].trim().startsWith("> ") &&
+      !(lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) &&
       !/^[-*]\s+/.test(lines[i].trim()) &&
       !/^\d+\.\s+/.test(lines[i].trim())
     ) {

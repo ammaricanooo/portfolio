@@ -6,6 +6,8 @@ import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import MarkdownContent from "../../../components/MarkdownContent";
 import PageReveal from "../../../components/PageReveal";
+import ReadingProgress from "../../../components/ReadingProgress";
+import SplitText from "../../../components/SplitText";
 import Arrow from "../../../components/Arrow";
 import { StructuredData } from "../../../components/JsonLd";
 import { getBlogPostBySlug } from "../../../lib/portfolioData";
@@ -82,6 +84,7 @@ export default async function BlogPostPage({
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
+      <ReadingProgress />
       <StructuredData data={articleSchema} />
       <StructuredData data={breadcrumbSchema} />
       <Header activePage="blog" />
@@ -110,12 +113,14 @@ export default async function BlogPostPage({
           <span>{post.reading_time}</span>
         </div>
 
-        <h1 data-reveal="up" className="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-6">
-          {title}
-        </h1>
+        <SplitText
+          as="h1"
+          text={title}
+          className="font-serif text-3xl md:text-5xl leading-tight tracking-tight mb-6"
+        />
 
         {post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 pb-8 mb-8 border-b border-zinc-200 dark:border-zinc-800">
+          <div data-reveal="fade" className="flex flex-wrap gap-2 pb-8">
             {post.tags.map((tag) => (
               <span
                 key={tag}
@@ -126,6 +131,8 @@ export default async function BlogPostPage({
             ))}
           </div>
         )}
+
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800 mb-8" />
 
         <div data-reveal="up">
           <MarkdownContent content={content} />

@@ -7,6 +7,8 @@ import CopyEmailButton from "./CopyEmailButton";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
+import SplitText from "./SplitText";
+import ScrambleText from "./ScrambleText";
 import { SOCIALS } from "../lib/data";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -168,23 +170,26 @@ export default function ContactClient({
         <PageReveal>
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
           <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            /Contact
+            <ScrambleText text="/Contact" playOnMount />
           </p>
-          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
-            {lang === "id" ? "Hubungi Saya" : "Get in Touch"}
-          </h1>
-          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <SplitText
+            as="h1"
+            text={lang === "id" ? "Hubungi Saya" : "Get in Touch"}
+            className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
+          />
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {lang === "id"
               ? "Kirim pesan proyek, kolaborasi, atau pertanyaan langsung melalui formulir di bawah ini."
               : "Send a project inquiry, collaboration note, or quick hello using the form below."}
           </p>
         </section>
 
-        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-16 md:py-20">
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+        <section className="px-6 py-14 md:px-16 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Info Sidebar */}
             <aside data-reveal="left" className="lg:col-span-4 space-y-8">
-              <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 space-y-5">
+              <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-5">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Email Langsung" : "Direct Email"}
@@ -232,6 +237,33 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                    {lang === "id" ? "Estimasi Balasan" : "Typical Response"}
+                  </p>
+                  <p className="text-sm">
+                    {lang === "id" ? "Biasanya dalam 24–48 jam (WIB)" : "Usually within 24–48 hours (GMT+7)"}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                    {lang === "id" ? "Privasi" : "Privacy"}
+                  </p>
+                  <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    {lang === "id"
+                      ? "Pesan Anda hanya digunakan untuk membalas pertanyaan. Baca "
+                      : "Submissions are only used to reply to your inquiry. Read our "}
+                    <TransitionLink
+                      href={`/${lang}/privacy`}
+                      className="underline underline-offset-4 text-black dark:text-white"
+                    >
+                      {dict.nav.privacy}
+                    </TransitionLink>
+                    .
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
                     {dict.footer.connectHeading}
                   </p>
@@ -252,11 +284,11 @@ export default function ContactClient({
               </div>
             </aside>
 
-            {/* Right Turnstile Contact Form */}
+            {/* Right Anti-spam Contact Form */}
             <div data-reveal="up" className="lg:col-span-8">
               <form
                 onSubmit={handleSubmit}
-                className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 md:p-10 space-y-6"
+                className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 md:p-10 space-y-6"
               >
                 {/* Honeypot (hidden from humans) */}
                 <input

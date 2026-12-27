@@ -6,6 +6,9 @@ import Footer from "./Footer";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
+import CountUp from "./CountUp";
+import SplitText from "./SplitText";
+import ScrambleText from "./ScrambleText";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
@@ -75,18 +78,22 @@ export default function DashboardClient({
         {/* Hero */}
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[26vh]">
           <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            {dict.dashboard.label}
+            <ScrambleText text={dict.dashboard.label} playOnMount />
           </p>
-          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
-            {dict.dashboard.title}
-          </h1>
-          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <SplitText
+            as="h1"
+            text={dict.dashboard.title}
+            className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
+          />
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {dict.dashboard.sub}
           </p>
         </section>
 
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+
         {/* Portfolio Database Inventory */}
-        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-16 md:py-20">
+        <section className="px-6 py-14 md:px-16 md:py-20">
           <div data-reveal="fade" className="mb-8 flex items-center justify-between gap-4">
             <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {dict.dashboard.portfolioSection}
@@ -112,7 +119,7 @@ export default function DashboardClient({
                 className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-black"
               >
                 <p className="font-serif text-4xl md:text-5xl leading-none tabular-nums">
-                  {String(item.value).padStart(2, "0")}
+                  <CountUp value={item.value} pad={2} />
                 </p>
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   {item.label}
@@ -123,15 +130,18 @@ export default function DashboardClient({
         </section>
 
         {/* Live GitHub Activity + Contribution Heatmap */}
-        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-16 md:px-16 md:py-24">
-          <div data-reveal="up" className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+        <section className="px-6 py-16 md:px-16 md:py-24">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                @{gh?.username || githubUsername}
+              <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                <ScrambleText text={`@${gh?.username || githubUsername}`} playOnView />
               </p>
-              <h2 className="font-serif text-3xl md:text-5xl uppercase leading-none tracking-tight">
-                {dict.dashboard.githubSection}
-              </h2>
+              <SplitText
+                as="h2"
+                text={dict.dashboard.githubSection}
+                className="font-serif text-3xl md:text-5xl uppercase leading-none tracking-tight"
+              />
             </div>
             <a
               href={gh?.profileUrl || `https://github.com/${githubUsername}`}
@@ -174,7 +184,7 @@ export default function DashboardClient({
                     className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-black"
                   >
                     <p className="font-serif text-4xl md:text-5xl leading-none tabular-nums">
-                      {stat.value}
+                      <CountUp value={stat.value} locale />
                     </p>
                     <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       {stat.label}
@@ -191,7 +201,7 @@ export default function DashboardClient({
                       {lang === "id" ? "Kontribusi 12 Bulan Terakhir" : "Last 12 Months Contributions"}
                     </span>
                     <span className="tabular-nums font-semibold text-black dark:text-white">
-                      {gh.totalContributions.toLocaleString()} {lang === "id" ? "kontribusi" : "contributions"}
+                      <CountUp value={gh.totalContributions} locale /> {lang === "id" ? "kontribusi" : "contributions"}
                     </span>
                   </div>
 

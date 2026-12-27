@@ -35,6 +35,9 @@ export async function GET() {
     `- Medium: https://medium.com/@ammaricano`,
     `- Saweria: https://saweria.co/ammaricano`,
     `- Public API: ${profile.api_url}`,
+    `- RSS Feed: https://ammaricano.id/feed.xml`,
+    `- Privacy Policy: https://ammaricano.id/en/privacy`,
+    `- Terms of Use: https://ammaricano.id/en/terms`,
     "",
     `## Projects (${projects.length})`,
     ...projects.flatMap((p) => [

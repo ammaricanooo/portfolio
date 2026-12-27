@@ -5,6 +5,7 @@ import TransitionLink from "./TransitionLink";
 import CopyMarkdownButton from "./CopyMarkdownButton";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
+import SplitText from "./SplitText";
 import { SOCIALS, type CertificateItem } from "../lib/data";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
@@ -63,15 +64,17 @@ export default function CvClient({
         </div>
 
         {/* Printable A4 Resume Sheet */}
-        <article data-reveal="up" className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-8 md:p-12 print:border-0 print:bg-white print:p-6 print:text-black">
+        <article data-reveal="up" className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-8 md:p-12 print:border-0 print:bg-white print:p-6 print:text-black">
           <header className="border-b border-zinc-300 dark:border-zinc-700 print:border-black pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-2">
                 {dict.cv.label} · {profile.location}
               </p>
-              <h1 className="font-serif text-4xl md:text-5xl uppercase tracking-tight leading-none">
-                {profile.name}
-              </h1>
+              <SplitText
+                as="h1"
+                text={profile.name}
+                className="font-serif text-4xl md:text-5xl uppercase tracking-tight leading-none"
+              />
               <p className="mt-2 font-mono text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 print:text-zinc-700">
                 {lang === "id" ? profile.role_id : profile.role_en}
               </p>

@@ -41,6 +41,10 @@ export interface GuestbookEntry {
   author_provider: string;
   message: string;
   is_hidden: boolean;
+  is_pinned: boolean;
+  is_author: boolean;
+  likes_count: number;
+  edited_at: string | null;
   created_at: string;
 }
 

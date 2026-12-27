@@ -307,8 +307,12 @@ export type Database = {
           author_name: string
           author_provider: string
           created_at: string
+          edited_at: string | null
           id: string
+          is_author: boolean
           is_hidden: boolean
+          is_pinned: boolean
+          likes_count: number
           message: string
           parent_id: string | null
           user_id: string
@@ -320,8 +324,12 @@ export type Database = {
           author_name: string
           author_provider?: string
           created_at?: string
+          edited_at?: string | null
           id?: string
+          is_author?: boolean
           is_hidden?: boolean
+          is_pinned?: boolean
+          likes_count?: number
           message: string
           parent_id?: string | null
           user_id?: string
@@ -332,8 +340,12 @@ export type Database = {
           author_name?: string
           author_provider?: string
           created_at?: string
+          edited_at?: string | null
           id?: string
+          is_author?: boolean
           is_hidden?: boolean
+          is_pinned?: boolean
+          likes_count?: number
           message?: string
           parent_id?: string | null
           user_id?: string
@@ -342,6 +354,33 @@ export type Database = {
           {
             foreignKeyName: "guestbook_entries_parent_id_fkey"
             columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "guestbook_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      guestbook_likes: {
+        Row: {
+          created_at: string
+          entry_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          entry_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          entry_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guestbook_likes_entry_id_fkey"
+            columns: ["entry_id"]
             isOneToOne: false
             referencedRelation: "guestbook_entries"
             referencedColumns: ["id"]

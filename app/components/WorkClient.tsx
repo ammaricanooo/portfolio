@@ -9,6 +9,9 @@ import WorkList from "./WorkList";
 import CopyEmailButton from "./CopyEmailButton";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
+import CountUp from "./CountUp";
+import SplitText from "./SplitText";
+import ScrambleText from "./ScrambleText";
 import { useLoader } from "../lib/loaderContext";
 import { useClock } from "../lib/useClock";
 import { useGsapReady } from "../lib/useGsapReady";
@@ -187,11 +190,15 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
         {/* ══ HERO ════════════════════════════════════════════════════════ */}
         <section className="relative flex flex-col justify-start px-6 pt-[18vh] pb-10 md:px-16 md:pt-[26vh]">
           <span className="work-hero-label opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            {dict.work.heroLabel}
+            <ScrambleText text={dict.work.heroLabel} playOnMount />
           </span>
-          <h1 className="work-hero-title opacity-0 font-serif text-[clamp(3rem,10vw,9rem)] uppercase leading-none tracking-tight">
-            {dict.work.heroTitle}
-          </h1>
+          <div className="work-hero-title opacity-0">
+            <SplitText
+              as="h1"
+              text={dict.work.heroTitle}
+              className="font-serif text-[clamp(3rem,10vw,9rem)] uppercase leading-none tracking-tight"
+            />
+          </div>
           <div className="work-hero-meta opacity-0 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span>{dict.work.heroMeta}</span>
             <span>&apos;23–&apos;26</span>
@@ -208,7 +215,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-serif text-2xl md:text-3xl leading-none tabular-nums">
-                  {String(stat.value).padStart(2, "0")}
+                  <CountUp value={stat.value} pad={2} />
                 </p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   {stat.label}
@@ -421,7 +428,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                 {dict.work.countLabel}
               </p>
               <p className="work-count-number opacity-0 font-serif text-6xl uppercase leading-none md:text-8xl tabular-nums">
-                {String(filteredProjects.length).padStart(2, "0")}
+                <CountUp value={filteredProjects.length} pad={2} />
               </p>
             </div>
             <div className="max-w-xs">
@@ -449,7 +456,9 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                 hover:after:left-0 hover:after:right-auto hover:after:w-full
                 focus-visible:after:left-0 focus-visible:after:right-auto focus-visible:after:w-full"
             >
-              <span>{dict.work.bottomCtaBtn}</span>
+              <span>
+                <ScrambleText text={dict.work.bottomCtaBtn} />
+              </span>
               <Arrow size="md" direction="right" />
             </a>
             <CopyEmailButton

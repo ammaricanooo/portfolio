@@ -351,6 +351,9 @@ export default function Header({ activePage = "" }: HeaderProps) {
           <TransitionLink href={`/${lang}/terms`} onClick={() => setMenuOpen(false)}>
             {dict.nav.terms}
           </TransitionLink>
+          <a href="/feed.xml" target="_blank" rel="noopener noreferrer">
+            RSS
+          </a>
           <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
             llms.txt
           </a>

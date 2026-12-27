@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import gsap from "gsap";
 import Header from "./Header";
 import Footer from "./Footer";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
+import SplitText from "./SplitText";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import type { BlogPostItem } from "../lib/types";
@@ -49,6 +51,45 @@ export default function BlogClient({ posts }: BlogClientProps) {
     }
   };
 
+  const revealCurtain = (el: HTMLElement, fromTop: boolean) => {
+    const layer = el.querySelector<HTMLElement>(".blog-layer");
+    if (!layer) return;
+    gsap.killTweensOf(layer);
+    gsap.set(layer, { clipPath: fromTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)" });
+    gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" });
+  };
+
+  const hideCurtain = (el: HTMLElement, goingTop: boolean) => {
+    const layer = el.querySelector<HTMLElement>(".blog-layer");
+    if (!layer) return;
+    gsap.killTweensOf(layer);
+    gsap.to(layer, {
+      clipPath: goingTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)",
+      duration: 0.45,
+      ease: "power3.inOut",
+    });
+  };
+
+  const handleBlogEnter = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const fromTop = e.clientY - rect.top < rect.height / 2;
+    revealCurtain(e.currentTarget, fromTop);
+  };
+
+  const handleBlogLeave = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const goingTop = e.clientY - rect.top < rect.height / 2;
+    hideCurtain(e.currentTarget, goingTop);
+  };
+
+  const handleBlogFocus = (e: React.FocusEvent<HTMLElement>) => {
+    revealCurtain(e.currentTarget, false);
+  };
+
+  const handleBlogBlur = (e: React.FocusEvent<HTMLElement>) => {
+    hideCurtain(e.currentTarget, true);
+  };
+
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden">
       <Header activePage="blog" />
@@ -56,13 +97,25 @@ export default function BlogClient({ posts }: BlogClientProps) {
       <main className="w-full">
         <PageReveal>
         <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
-          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            /Blog
-          </p>
-          <h1 data-reveal="up" className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight">
-            {lang === "id" ? "Tulisan & Catatan" : "Writing & Notes"}
-          </h1>
-          <p data-reveal="up" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <div data-reveal="fade" className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              /Blog
+            </span>
+            <a
+              href="/feed.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors underline underline-offset-4"
+            >
+              RSS Feed (feed.xml)
+            </a>
+          </div>
+          <SplitText
+            as="h1"
+            text={lang === "id" ? "Tulisan & Catatan" : "Writing & Notes"}
+            className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
+          />
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {lang === "id"
               ? "Catatan teknis, arsitektur web, IoT, dan refleksi belajar."
               : "Engineering notes, web architecture, IoT experiments, and learning reflections."}
@@ -74,7 +127,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={lang === "id" ? "Cari artikel..." : "Search articles..."}
-              className="w-full sm:max-w-sm border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-2.5 font-mono text-xs focus:border-black dark:focus:border-white focus:outline-none"
+              className="w-full sm:max-w-sm border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-4 py-2.5 font-mono text-xs focus:border-black dark:focus:border-white focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
@@ -95,44 +148,75 @@ export default function BlogClient({ posts }: BlogClientProps) {
           </div>
         </section>
 
-        <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-12 md:px-16 md:py-16">
+        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
+        <section className="px-6 py-12 md:px-16 md:py-16">
           {filtered.length === 0 ? (
             <p className="py-12 font-mono text-xs uppercase tracking-widest text-zinc-500">
               {lang === "id" ? "Belum ada artikel yang cocok." : "No matching articles found."}
             </p>
           ) : (
             <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
-              {filtered.map((post, idx) => (
-                <TransitionLink
-                  key={post.id}
-                  href={`/${lang}/blog/${post.slug}`}
-                  className="group block py-8 transition-colors hover:bg-white/60 dark:hover:bg-zinc-950/60"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-                    <div className="md:col-span-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 flex flex-wrap gap-2">
-                      <span className="tabular-nums">/{String(idx + 1).padStart(2, "0")}</span>
-                      <span>·</span>
-                      <span>{formatDate(post.published_at)}</span>
-                      <span>·</span>
-                      <span>{post.reading_time}</span>
+              {filtered.map((post, idx) => {
+                const indexLabel = `/${String(idx + 1).padStart(2, "0")}`;
+                const title = lang === "id" ? post.title_id : post.title_en;
+                const excerpt = lang === "id" ? post.excerpt_id : post.excerpt_en;
+
+                return (
+                  <TransitionLink
+                    key={post.id}
+                    href={`/${lang}/blog/${post.slug}`}
+                    onMouseEnter={handleBlogEnter}
+                    onMouseLeave={handleBlogLeave}
+                    onFocus={handleBlogFocus}
+                    onBlur={handleBlogBlur}
+                    className="group relative block overflow-hidden px-2 py-8 md:px-4 md:py-10 transition-opacity active:opacity-80"
+                  >
+                    {/* Solid background — required so mix-blend-difference has a reference color */}
+                    <div className="absolute inset-0 bg-zinc-50 dark:bg-black" />
+
+                    {/* Hover curtain — matches WorkList (black in light mode, white in dark mode) */}
+                    <div
+                      className="blog-layer absolute inset-0 z-10 pointer-events-none bg-black dark:bg-white"
+                      style={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                    />
+
+                    {/* Foreground content inverted cleanly against the curtain */}
+                    <div className="relative z-20 mix-blend-difference text-white grid grid-cols-1 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto] gap-4 md:gap-8 md:items-center">
+                      {/* Meta row (mobile shows arrow cleanly on the far right) */}
+                      <div className="flex items-center justify-between gap-3 md:block">
+                        <div className="font-mono text-[10px] uppercase tracking-widest opacity-65 flex flex-wrap gap-2">
+                          <span className="tabular-nums">{indexLabel}</span>
+                          <span>·</span>
+                          <span>{formatDate(post.published_at)}</span>
+                          <span>·</span>
+                          <span>{post.reading_time}</span>
+                        </div>
+                        <span className="md:hidden shrink-0">
+                          <Arrow size="xs" direction="right" />
+                        </span>
+                      </div>
+
+                      {/* Main text */}
+                      <div className="min-w-0 space-y-2">
+                        <span className="inline-block border border-current/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest opacity-70">
+                          {post.category}
+                        </span>
+                        <h2 className="font-serif text-2xl md:text-3xl leading-snug tracking-tight">
+                          {title}
+                        </h2>
+                        <p className="text-sm leading-relaxed opacity-70 line-clamp-2">
+                          {excerpt}
+                        </p>
+                      </div>
+
+                      {/* Desktop arrow — vertically centered on far right */}
+                      <div className="hidden md:flex items-center justify-end pr-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+                        <Arrow size="sm" direction="right" />
+                      </div>
                     </div>
-                    <div className="md:col-span-7 space-y-2">
-                      <span className="inline-block border border-zinc-300 dark:border-zinc-700 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500">
-                        {post.category}
-                      </span>
-                      <h2 className="font-serif text-2xl md:text-3xl leading-snug tracking-tight group-hover:underline underline-offset-4">
-                        {lang === "id" ? post.title_id : post.title_en}
-                      </h2>
-                      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                        {lang === "id" ? post.excerpt_id : post.excerpt_en}
-                      </p>
-                    </div>
-                    <div className="md:col-span-2 flex md:justify-end items-center font-mono text-[10px] uppercase tracking-widest text-zinc-500 group-hover:text-black dark:group-hover:text-white">
-                      <Arrow size="xs" direction="right" />
-                    </div>
-                  </div>
-                </TransitionLink>
-              ))}
+                  </TransitionLink>
+                );
+              })}
             </div>
           )}
         </section>

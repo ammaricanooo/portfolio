@@ -158,6 +158,16 @@ export default function Footer({ time }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/feed.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-black dark:hover:text-white transition-colors"
+                >
+                  feed.xml (RSS)
+                </a>
+              </li>
+              <li>
+                <a
                   href="/sitemap.xml"
                   target="_blank"
                   rel="noopener noreferrer"
