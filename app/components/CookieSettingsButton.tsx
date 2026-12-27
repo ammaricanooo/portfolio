@@ -17,7 +17,7 @@ export default function CookieSettingsButton({
       onClick={openCookieSettings}
       className={
         className ||
-        "inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
+        "inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-black dark:text-white hover:border-black dark:hover:border-white transition-colors cursor-pointer"
       }
     >
       {label}

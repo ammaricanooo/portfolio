@@ -94,18 +94,18 @@ export default function BlogClient({ posts }: BlogClientProps) {
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden">
       <Header activePage="blog" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         <PageReveal>
-        <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
+        <section className="px-6 pt-28 pb-12 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
           <div data-reveal="fade" className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               /Blog
             </span>
             <a
               href="/feed.xml"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors underline underline-offset-4"
+              className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors underline underline-offset-4"
             >
               RSS Feed (feed.xml)
             </a>
@@ -115,7 +115,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
             text={lang === "id" ? "Tulisan & Catatan" : "Writing & Notes"}
             className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
           />
-          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             {lang === "id"
               ? "Catatan teknis, arsitektur web, IoT, dan refleksi belajar."
               : "Engineering notes, web architecture, IoT experiments, and learning reflections."}
@@ -135,7 +135,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                     selectedCategory === cat
                       ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                       : "border-zinc-300 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-black dark:hover:border-white"
@@ -184,7 +184,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
                     <div className="relative z-20 mix-blend-difference text-white grid grid-cols-1 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto] gap-4 md:gap-8 md:items-center">
                       {/* Meta row (mobile shows arrow cleanly on the far right) */}
                       <div className="flex items-center justify-between gap-3 md:block">
-                        <div className="font-mono text-[10px] uppercase tracking-widest opacity-65 flex flex-wrap gap-2">
+                        <div className="font-mono text-[11px] uppercase tracking-widest opacity-65 flex flex-wrap gap-2">
                           <span className="tabular-nums">{indexLabel}</span>
                           <span>·</span>
                           <span>{formatDate(post.published_at)}</span>
@@ -198,7 +198,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
 
                       {/* Main text */}
                       <div className="min-w-0 space-y-2">
-                        <span className="inline-block border border-current/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest opacity-70">
+                        <span className="inline-block border border-current/40 px-2 py-0.5 font-mono text-[11px] uppercase tracking-widest opacity-70">
                           {post.category}
                         </span>
                         <h2 className="font-serif text-2xl md:text-3xl leading-snug tracking-tight">

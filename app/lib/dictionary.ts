@@ -62,7 +62,7 @@ export const DICTIONARY = {
     home: {
       role: "Software Engineer",
       heroText:
-        "SOFTWARE ENGINEER ROOTED IN BOGOR, INDONESIA. EXPLORING MODERN WEB ARCHITECTURE, ROBUST BACKEND SYSTEMS, AND INTUITIVE DIGITAL EXPERIENCES. TURNING LOGIC, CLEAN CODE, AND CREATIVE PROBLEM SOLVING INTO REAL-WORLD SOLUTIONS THAT MATTER. THE JOURNEY STARTS HERE.",
+        "Software engineer rooted in Bogor, Indonesia. Exploring modern web architecture, robust backend systems, and intuitive digital experiences — turning logic, clean code, and creative problem solving into real-world solutions that matter.",
       aboutText:
         "Hi, I'm Ammar. A Software Engineer based in Bogor, Indonesia. From crafting public service web platforms with Laravel and Next.js to building high-performance backend systems and interactive web applications — I believe great software isn't just about how complex your code is, but how reliably and elegantly it solves real problems for people.",
       marquee1: [
@@ -318,7 +318,7 @@ export const DICTIONARY = {
     home: {
       role: "Software Engineer",
       heroText:
-        "SOFTWARE ENGINEER ASAL BOGOR, INDONESIA. MENGEKSPLORASI ARSITEKTUR WEB MODERN, SISTEM BACKEND YANG TANGGUH, DAN PENGALAMAN DIGITAL YANG MULUS. MENGUBAH LOGIKA, KODE BERSIH, DAN SEMANGAT BELAJAR MENJADI SOLUSI NYATA YANG BERDAMPAK. PERJALANAN DIMULAI DARI SINI.",
+        "Software engineer asal Bogor, Indonesia. Mengeksplorasi arsitektur web modern, sistem backend yang tangguh, dan pengalaman digital yang mulus — mengubah logika, kode bersih, dan semangat belajar menjadi solusi nyata yang berdampak.",
       aboutText:
         "Halo, saya Ammar. Seorang Software Engineer asal Bogor, Indonesia. Dari merancang platform web layanan publik dengan Laravel dan Next.js hingga membangun API berkinerja tinggi serta aplikasi web interaktif — saya percaya perangkat lunak yang hebat bukan sekadar seberapa rumit baris kode yang dibuat, melainkan seberapa andal dan elegan solusinya dalam membantu sesama.",
       marquee1: [

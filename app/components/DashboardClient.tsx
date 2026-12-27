@@ -65,19 +65,19 @@ export default function DashboardClient({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
       <Header activePage="dashboard" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         <PageReveal>
         {/* Hero */}
-        <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[26vh]">
-          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            <ScrambleText text={dict.dashboard.label} playOnMount />
+        <section className="px-6 pt-28 pb-12 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
+          <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+            <ScrambleText text={dict.dashboard.label} playOnMount playOnHover={false} />
           </p>
           <SplitText
             as="h1"
             text={dict.dashboard.title}
             className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
           />
-          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             {dict.dashboard.sub}
           </p>
         </section>
@@ -87,8 +87,8 @@ export default function DashboardClient({
         <section className="px-6 py-16 md:px-16 md:py-24">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                <ScrambleText text={`@${gh?.username || githubUsername}`} playOnView />
+              <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                <ScrambleText text={`@${gh?.username || githubUsername}`} playOnView playOnHover={false} />
               </p>
               <SplitText
                 as="h2"
@@ -139,7 +139,7 @@ export default function DashboardClient({
                     <p className="font-serif text-4xl md:text-5xl leading-none tabular-nums">
                       <CountUp value={stat.value} locale />
                     </p>
-                    <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       {stat.label}
                     </p>
                   </div>
@@ -149,7 +149,7 @@ export default function DashboardClient({
               {/* Monochrome Contribution Heatmap */}
               {gh.contributions.length > 0 && (
                 <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     <span>
                       {lang === "id" ? "Kontribusi 12 Bulan Terakhir" : "Last 12 Months Contributions"}
                     </span>
@@ -174,7 +174,7 @@ export default function DashboardClient({
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-end gap-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <div className="flex items-center justify-end gap-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     <span>{lang === "id" ? "Kurang" : "Less"}</span>
                     {[0, 1, 2, 3, 4].map((lvl) => (
                       <span
@@ -191,7 +191,7 @@ export default function DashboardClient({
               {/* Languages Breakdown */}
               {gh.languages.length > 0 && (
                 <div>
-                  <h3 className="mb-5 font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <h3 className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {dict.dashboard.languages}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
@@ -218,7 +218,7 @@ export default function DashboardClient({
               {/* Recent Repositories */}
               {gh.recentRepos.length > 0 && (
                 <div>
-                  <h3 className="mb-5 font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <h3 className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {dict.dashboard.recentRepos}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -231,7 +231,7 @@ export default function DashboardClient({
                         className="group flex flex-col justify-between gap-4 border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 transition-colors hover:border-black dark:hover:border-white"
                       >
                         <div>
-                          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                             <span>{repo.language || "Code"}</span>
                             <span className="tabular-nums">★ {repo.stars}</span>
                           </div>
@@ -244,7 +244,7 @@ export default function DashboardClient({
                             </p>
                           )}
                         </div>
-                        <p className="pt-3 border-t border-zinc-100 dark:border-zinc-900 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                        <p className="pt-3 border-t border-zinc-100 dark:border-zinc-900 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                           {formatDate(repo.updatedAt)}
                         </p>
                       </a>

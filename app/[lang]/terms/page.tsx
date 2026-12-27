@@ -4,7 +4,6 @@ import Footer from "../../components/Footer";
 import PageReveal from "../../components/PageReveal";
 import ReadingProgress from "../../components/ReadingProgress";
 import SplitText from "../../components/SplitText";
-import ScrambleText from "../../components/ScrambleText";
 import LegalToc from "../../components/LegalToc";
 import TransitionLink from "../../components/TransitionLink";
 import { buildPageMetadata } from "../../lib/seo";
@@ -208,11 +207,11 @@ export default async function TermsPage({
       <ReadingProgress />
       <Header activePage="terms" />
 
-      <main className="mx-auto max-w-6xl px-6 pt-[18vh] pb-24 md:px-16 md:pt-[22vh]">
+      <main className="mx-auto max-w-6xl px-6 pt-28 pb-24 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
           <header className="space-y-5 pb-12">
-            <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              <ScrambleText text="/Legal · Terms" />
+            <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <span>/Legal · Terms</span>
               <span>·</span>
               <span>{isId ? "Diperbarui: 27 Desember 2026" : "Updated: December 27, 2026"}</span>
             </div>
@@ -234,7 +233,7 @@ export default async function TermsPage({
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-12 xl:gap-16 items-start">
             <aside data-reveal="left" className="lg:sticky lg:top-28 space-y-6 lg:border-r lg:border-zinc-200 dark:lg:border-zinc-800 lg:pr-8">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {isId ? "Daftar Isi" : "Contents"}
               </p>
               <LegalToc items={toc} ariaLabel="Terms of use sections" />
@@ -242,7 +241,7 @@ export default async function TermsPage({
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
                 <TransitionLink
                   href={`/${lang}/privacy`}
-                  className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 underline underline-offset-4 hover:text-black dark:hover:text-white"
+                  className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 underline underline-offset-4 hover:text-black dark:hover:text-white"
                 >
                   {isId ? "Baca Kebijakan Privasi" : "Read Privacy Policy"}
                 </TransitionLink>
@@ -257,7 +256,7 @@ export default async function TermsPage({
                   data-reveal="up"
                   className={`${idx === 0 ? "pb-10" : "py-10"} scroll-mt-28 space-y-4`}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     /{String(idx + 1).padStart(2, "0")}
                   </p>
                   <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
@@ -272,7 +271,7 @@ export default async function TermsPage({
               ))}
 
               <section id="contact" data-reveal="up" className="pt-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/10</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/10</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Kontak Legal" : "Contact"}
                 </h2>
@@ -283,7 +282,7 @@ export default async function TermsPage({
                 </p>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       Ammar Abdul Malik · Bogor, Indonesia
                     </p>
                     <a
@@ -295,7 +294,7 @@ export default async function TermsPage({
                   </div>
                   <TransitionLink
                     href={`/${lang}/contact`}
-                    className="border border-black dark:border-white px-5 py-2 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors text-center"
+                    className="border border-black dark:border-white px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors text-center"
                   >
                     {isId ? "Halaman Kontak" : "Contact Form"}
                   </TransitionLink>

@@ -88,12 +88,12 @@ export default async function BlogPostPage({
       <StructuredData data={articleSchema} />
       <StructuredData data={breadcrumbSchema} />
       <Header activePage="blog" />
-      <main className="mx-auto max-w-3xl px-6 pt-[18vh] pb-24">
+      <main className="mx-auto max-w-3xl px-6 pt-28 pb-24 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
         <div data-reveal="fade" className="flex flex-wrap items-center justify-between gap-4 mb-10">
           <TransitionLink
             href={`/${lang}/blog`}
-            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <Arrow size="xs" direction="left" />
             <span>{isId ? "Kembali ke Blog" : "Back to Blog"}</span>
@@ -106,7 +106,7 @@ export default async function BlogPostPage({
           />
         </div>
 
-        <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">
+        <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-4">
           <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">{post.category}</span>
           <span>{post.published_at.slice(0, 10)}</span>
           <span>·</span>
@@ -124,7 +124,7 @@ export default async function BlogPostPage({
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
               >
                 #{tag}
               </span>

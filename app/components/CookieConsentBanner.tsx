@@ -107,7 +107,7 @@ export default function CookieConsentBanner() {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             /Cookies
           </p>
           <h2 className="font-serif text-lg uppercase leading-snug tracking-tight">
@@ -123,7 +123,7 @@ export default function CookieConsentBanner() {
               setShowDetails(false);
             }}
             aria-label={isId ? "Tutup" : "Close"}
-            className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white cursor-pointer"
+            className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white cursor-pointer"
           >
             {isId ? "Tutup" : "Close"}
           </button>
@@ -147,7 +147,7 @@ export default function CookieConsentBanner() {
         <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
           <div className="py-3 flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest">
                 {isId ? "Esensial" : "Essential"}
               </p>
               <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -156,14 +156,14 @@ export default function CookieConsentBanner() {
                   : "Theme preference, consent choice, and sign-in sessions."}
               </p>
             </div>
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 pt-0.5">
+            <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 pt-0.5">
               {isId ? "Selalu Aktif" : "Always On"}
             </span>
           </div>
 
           <div className="py-3 flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-widest">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest">
                 {isId ? "Analitik" : "Analytics"}
               </p>
               <p className="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -178,7 +178,7 @@ export default function CookieConsentBanner() {
               aria-checked={analyticsDraft}
               aria-label={isId ? "Izinkan cookie analitik" : "Allow analytics cookies"}
               onClick={() => setAnalyticsDraft((prev) => !prev)}
-              className={`shrink-0 border px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+              className={`shrink-0 border px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                 analyticsDraft
                   ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                   : "border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400"
@@ -195,7 +195,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => commit(analyticsDraft)}
-            className="flex-1 bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest hover:opacity-85 transition-opacity cursor-pointer"
+            className="flex-1 bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-85 transition-opacity cursor-pointer"
           >
             {isId ? "Simpan Preferensi" : "Save Preferences"}
           </button>
@@ -203,7 +203,7 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => commit(true)}
-            className="flex-1 bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest hover:opacity-85 transition-opacity cursor-pointer"
+            className="flex-1 bg-black dark:bg-white text-white dark:text-black border border-black dark:border-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-85 transition-opacity cursor-pointer"
           >
             {isId ? "Terima Semua" : "Accept All"}
           </button>
@@ -212,7 +212,7 @@ export default function CookieConsentBanner() {
         <button
           type="button"
           onClick={() => commit(false)}
-          className="flex-1 border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest hover:border-black dark:hover:border-white transition-colors cursor-pointer"
+          className="flex-1 border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:border-black dark:hover:border-white transition-colors cursor-pointer"
         >
           {isId ? "Esensial Saja" : "Essential Only"}
         </button>
@@ -224,7 +224,7 @@ export default function CookieConsentBanner() {
               setAnalyticsDraft(snapshot === "all");
               setShowDetails(true);
             }}
-            className="w-full pt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+            className="w-full pt-1 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
           >
             {isId ? "Atur Preferensi" : "Customize Preferences"}
           </button>

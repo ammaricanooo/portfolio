@@ -58,7 +58,7 @@ export default function CopyMarkdownButton({
         type="button"
         onClick={() => void handleCopy()}
         disabled={state === "loading"}
-        className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-300 hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+        className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-300 hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors cursor-pointer disabled:opacity-50"
       >
         {state === "loading"
           ? "..."
@@ -72,7 +72,7 @@ export default function CopyMarkdownButton({
         href={markdownUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white underline underline-offset-4"
+        className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white underline underline-offset-4"
       >
         .md
       </a>

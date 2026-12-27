@@ -166,18 +166,18 @@ export default function ContactClient({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-hidden">
       <Header activePage="contact" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         <PageReveal>
-        <section className="px-6 pt-[18vh] pb-12 md:px-16 md:pt-[24vh]">
-          <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            <ScrambleText text="/Contact" playOnMount />
+        <section className="px-6 pt-28 pb-12 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
+          <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+            <ScrambleText text="/Contact" playOnMount playOnHover={false} />
           </p>
           <SplitText
             as="h1"
             text={lang === "id" ? "Hubungi Saya" : "Get in Touch"}
             className="font-serif text-[clamp(2.75rem,8vw,7rem)] uppercase leading-none tracking-tight"
           />
-          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             {lang === "id"
               ? "Kirim pesan proyek, kolaborasi, atau pertanyaan langsung melalui formulir di bawah ini."
               : "Send a project inquiry, collaboration note, or quick hello using the form below."}
@@ -191,7 +191,7 @@ export default function ContactClient({
             <aside data-reveal="left" className="lg:col-span-4 space-y-8">
               <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-5">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Email Langsung" : "Direct Email"}
                   </p>
                   <a
@@ -210,7 +210,7 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Lokasi & Waktu" : "Location & Time"}
                   </p>
                   <p className="text-sm">{profile.location}</p>
@@ -220,7 +220,7 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Status" : "Availability"}
                   </p>
                   <p className="text-sm flex items-center gap-2">
@@ -229,7 +229,7 @@ export default function ContactClient({
                   </p>
                   <TransitionLink
                     href={`/${lang}/openhire`}
-                    className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
+                    className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
                   >
                     <span className="underline underline-offset-4">{dict.nav.openhire}</span>
                     <Arrow size="xs" direction="right" />
@@ -237,7 +237,7 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Estimasi Balasan" : "Typical Response"}
                   </p>
                   <p className="text-sm">
@@ -246,7 +246,7 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
                     {lang === "id" ? "Privasi" : "Privacy"}
                   </p>
                   <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -264,10 +264,10 @@ export default function ContactClient({
                 </div>
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
                     {dict.footer.connectHeading}
                   </p>
-                  <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-widest">
+                  <div className="flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-widest">
                     {SOCIALS.map((s) => (
                       <a
                         key={s.label}
@@ -306,7 +306,7 @@ export default function ContactClient({
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                      className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
                     >
                       {lang === "id" ? "Nama" : "Name"} *
                     </label>
@@ -326,7 +326,7 @@ export default function ContactClient({
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                      className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
                     >
                       Email *
                     </label>
@@ -346,7 +346,7 @@ export default function ContactClient({
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-subject"
-                    className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                    className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
                   >
                     {lang === "id" ? "Subjek" : "Subject"}
                   </label>
@@ -368,7 +368,7 @@ export default function ContactClient({
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                    className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
                   >
                     {lang === "id" ? "Pesan" : "Message"} *
                   </label>
@@ -394,7 +394,7 @@ export default function ContactClient({
                   {turnstileSiteKey ? (
                     <div ref={widgetContainerRef} className="min-h-[65px]" />
                   ) : (
-                    <div className="border border-dashed border-zinc-300 dark:border-zinc-700 px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <div className="border border-dashed border-zinc-300 dark:border-zinc-700 px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                       {lang === "id"
                         ? "Verifikasi anti-spam belum aktif pada lingkungan ini."
                         : "Anti-spam verification is not enabled in this environment."}
@@ -416,7 +416,7 @@ export default function ContactClient({
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {lang === "id"
                       ? "Dilindungi verifikasi anti-spam"
                       : "Protected by anti-spam verification"}

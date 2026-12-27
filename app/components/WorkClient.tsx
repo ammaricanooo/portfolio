@@ -186,11 +186,11 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
     >
       <Header activePage="work" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         {/* ══ HERO ════════════════════════════════════════════════════════ */}
-        <section className="relative flex flex-col justify-start px-6 pt-[18vh] pb-10 md:px-16 md:pt-[26vh]">
-          <span className="work-hero-label opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-            <ScrambleText text={dict.work.heroLabel} playOnMount />
+        <section className="relative flex flex-col justify-start px-6 pt-28 pb-10 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
+          <span className="work-hero-label opacity-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+            <ScrambleText text={dict.work.heroLabel} playOnMount playOnHover={false} />
           </span>
           <div className="work-hero-title opacity-0">
             <SplitText
@@ -199,7 +199,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
               className="font-serif text-[clamp(3rem,10vw,9rem)] uppercase leading-none tracking-tight"
             />
           </div>
-          <div className="work-hero-meta opacity-0 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <div className="work-hero-meta opacity-0 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span>{dict.work.heroMeta}</span>
             <span>&apos;23–&apos;26</span>
             <span className="tabular-nums">{time || "00:00 AM"} (GMT +7)</span>
@@ -217,7 +217,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                 <p className="font-serif text-2xl md:text-3xl leading-none tabular-nums">
                   <CountUp value={stat.value} pad={2} />
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   {stat.label}
                 </p>
               </div>
@@ -249,7 +249,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                     setSortBy(e.target.value as SortKey);
                   }}
                   aria-label="Sort projects"
-                  className="border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white focus:border-black dark:focus:border-white focus:outline-none cursor-pointer"
+                  className="border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-widest text-black dark:text-white focus:border-black dark:focus:border-white focus:outline-none cursor-pointer"
                 >
                   <option value="featured">{dict.work.sortFeatured}</option>
                   <option value="newest">{dict.work.sortNewest}</option>
@@ -270,7 +270,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                         setHasInteracted(true);
                         setViewMode(mode);
                       }}
-                      className={`px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                         viewMode === mode
                           ? "bg-black text-white dark:bg-white dark:text-black"
                           : "bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -302,7 +302,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                       setHasInteracted(true);
                       setActiveFilter(filter.key);
                     }}
-                    className={`inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors duration-200 cursor-pointer ${
+                    className={`inline-flex items-center gap-2 border px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest transition-colors duration-200 cursor-pointer ${
                       isSelected
                         ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                         : "border-zinc-300 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white"
@@ -361,7 +361,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
 
                     <div className="flex flex-1 flex-col justify-between p-5 gap-4">
                       <div>
-                        <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                        <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                           <span className="tabular-nums">
                             /{indexLabel} · {p.year}
                           </span>
@@ -373,7 +373,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                         <h3 className="font-serif text-xl uppercase leading-snug tracking-tight">
                           {p.title}
                         </h3>
-                        <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                           {p.tech}
                         </p>
                         <p className="mt-2.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-3">
@@ -381,7 +381,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      <div className="pt-3 border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         <span>{hasUrl ? dict.work.openLinkLabel : dict.work.archiveLabel}</span>
                         {p.featured && <span>★ Featured</span>}
                       </div>
@@ -424,7 +424,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
         <section className="border-t border-zinc-200 dark:border-zinc-800 px-6 py-20 md:px-16 md:py-28 work-count">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="work-count-label opacity-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+              <p className="work-count-label opacity-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                 {dict.work.countLabel}
               </p>
               <p className="work-count-number opacity-0 font-serif text-6xl uppercase leading-none md:text-8xl tabular-nums">
@@ -432,7 +432,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
               </p>
             </div>
             <div className="max-w-xs">
-              <p className="work-count-desc opacity-0 font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="work-count-desc opacity-0 font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {dict.work.countDesc}
               </p>
             </div>
@@ -444,7 +444,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
           <h2 className="work-cta-heading opacity-0 mb-4 font-serif text-4xl uppercase leading-none tracking-tight md:text-6xl">
             {dict.work.bottomCtaTitle}
           </h2>
-          <p className="work-cta-sub opacity-0 mb-10 max-w-md font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="work-cta-sub opacity-0 mb-10 max-w-md font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
             {dict.work.bottomCtaSub}
           </p>
           <div className="work-cta-button opacity-0 flex flex-wrap items-center gap-6">

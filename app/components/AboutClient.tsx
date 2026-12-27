@@ -63,13 +63,13 @@ function AccordionItem({
         className="flex w-full items-center justify-between gap-4 py-4 text-left text-lg md:text-xl font-medium uppercase transition-opacity duration-300 group-hover/tech:opacity-35 group-hover/item:opacity-100! cursor-pointer"
       >
         <span className="flex items-baseline gap-4 min-w-0">
-          <span className="font-mono text-[10px] font-normal tracking-widest opacity-45 shrink-0 tabular-nums">
+          <span className="font-mono text-[11px] font-normal tracking-widest opacity-45 shrink-0 tabular-nums">
             /{indexLabel}
           </span>
           <span className="truncate">{label}</span>
         </span>
         <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden sm:inline font-mono text-[10px] font-normal tracking-widest opacity-40 tabular-nums">
+          <span className="hidden sm:inline font-mono text-[11px] font-normal tracking-widest opacity-40 tabular-nums">
             {String(items.length).padStart(2, "0")}
           </span>
           <div className="relative h-5 w-5 shrink-0" aria-hidden="true">
@@ -300,16 +300,16 @@ export default function AboutClient({
     >
       <Header activePage="about" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         {/* ══ HERO — matches Home / Work / Blog / Dashboard / Contact offset ══ */}
-        <section className="relative flex flex-col justify-start px-6 pt-[18vh] pb-12 md:px-16 md:pt-[26vh]">
+        <section className="relative flex flex-col justify-start px-6 pt-28 pb-12 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <span className="about-hero-meta opacity-0 font-mono text-[10px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <span className="about-hero-meta opacity-0 font-mono text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               /02 {dict.nav.about}
             </span>
             <TransitionLink
               href={`/${lang}/cv`}
-              className="about-hero-meta opacity-0 inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-300 hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors"
+              className="about-hero-meta opacity-0 inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-300 hover:border-black hover:text-black dark:hover:border-white dark:hover:text-white transition-colors"
             >
               <span>{dict.cv.printBtn}</span>
               <Arrow size="xs" direction="right" />
@@ -330,7 +330,7 @@ export default function AboutClient({
             <div className="reveal-block absolute inset-0 ml-4 scale-x-0 bg-black dark:bg-white md:ml-16" />
           </div>
 
-          <div className="about-hero-meta opacity-0 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <div className="about-hero-meta opacity-0 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span>{profile.location}</span>
             <span>{lang === "id" ? profile.role_id : profile.role_en}</span>
             <span className="tabular-nums">{time || "00:00 AM"} (GMT +7)</span>
@@ -347,7 +347,7 @@ export default function AboutClient({
                 key={s.id}
                 type="button"
                 onClick={() => scrollToSection(s.id)}
-                className={`shrink-0 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+                className={`shrink-0 border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                   activeSection === s.id
                     ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                     : "border-zinc-300 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400"
@@ -374,14 +374,14 @@ export default function AboutClient({
                 </div>
                 <div>
                   <p className="font-serif text-lg uppercase leading-tight">{profile.name}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     @{profile.handle}
                   </p>
                 </div>
               </div>
 
               <nav aria-label="About sections" className="space-y-1">
-                <p className="mb-3 font-mono text-[9px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                   {lang === "id" ? "Daftar Isi" : "On This Page"}
                 </p>
                 <div className="relative space-y-1 border-l border-zinc-200/80 dark:border-zinc-800/80">
@@ -400,7 +400,7 @@ export default function AboutClient({
                         }}
                         type="button"
                         onClick={() => scrollToSection(s.id)}
-                        className={`w-full flex items-center justify-between py-1.5 pl-3 font-mono text-[10px] uppercase tracking-widest text-left transition-colors duration-300 cursor-pointer ${
+                        className={`w-full flex items-center justify-between py-1.5 pl-3 font-mono text-[11px] uppercase tracking-widest text-left transition-colors duration-300 cursor-pointer ${
                           isActive
                             ? "text-black dark:text-white font-medium"
                             : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -409,7 +409,7 @@ export default function AboutClient({
                         <span>{s.label}</span>
                         <span
                           className={`tabular-nums transition-opacity duration-300 ${
-                            isActive ? "opacity-85" : "opacity-40"
+                            isActive ? "opacity-90" : "opacity-65"
                           }`}
                         >
                           {String(idx + 1).padStart(2, "0")}
@@ -423,7 +423,7 @@ export default function AboutClient({
               <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
                 <TransitionLink
                   href={`/${lang}/cv`}
-                  className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
                 >
                   <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                     <path strokeLinecap="square" strokeLinejoin="miter" d="M9 6l6 6-6 6" />
@@ -432,7 +432,7 @@ export default function AboutClient({
                 </TransitionLink>
                 <TransitionLink
                   href={`/${lang}/contact`}
-                  className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
                 >
                   <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                     <path strokeLinecap="square" strokeLinejoin="miter" d="M9 6l6 6-6 6" />
@@ -441,7 +441,7 @@ export default function AboutClient({
                 </TransitionLink>
                 <TransitionLink
                   href={`/${lang}/openhire`}
-                  className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
                 >
                   <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
                     <path strokeLinecap="square" strokeLinejoin="miter" d="M9 6l6 6-6 6" />
@@ -450,7 +450,7 @@ export default function AboutClient({
                 </TransitionLink>
               </div>
 
-              <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {SOCIALS.map((s) => (
                   <a
                     key={s.label}
@@ -471,8 +471,8 @@ export default function AboutClient({
               <section id="overview" className="pb-16 scroll-mt-28 space-y-8">
                 <div data-reveal="blur" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                   <div className="space-y-4 max-w-2xl">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                      <ScrambleText text={`/00-1 — ${lang === "id" ? "Ringkasan Profil" : "Profile Overview"}`} />
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      {`/00-1 — ${lang === "id" ? "Ringkasan Profil" : "Profile Overview"}`}
                     </p>
                     <p className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {dict.home.aboutText}
@@ -501,7 +501,7 @@ export default function AboutClient({
                     { label: "Email", value: profile.email },
                   ].map((fact) => (
                     <div key={fact.label} className="bg-zinc-50 dark:bg-black p-4 md:p-5">
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         {fact.label}
                       </p>
                       <p className="mt-1.5 text-xs md:text-sm font-medium break-words">{fact.value}</p>
@@ -512,8 +512,8 @@ export default function AboutClient({
 
               {/* 02 · JOURNEY */}
               <section id="journey" className="py-16 scroll-mt-28 space-y-6">
-                <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                  <ScrambleText text="/00-2" playOnView />
+                <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <ScrambleText text="/00-2" playOnView playOnHover={false} />
                 </p>
                 <SplitText
                   as="h3"
@@ -538,8 +538,8 @@ export default function AboutClient({
               {/* 03 · EXPERIENCE */}
               <section id="experience" className="py-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-3" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-3" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -551,7 +551,7 @@ export default function AboutClient({
                 <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
                   {experiences.map((exp) => (
                     <article key={exp.id} className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
-                      <div className="sm:col-span-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      <div className="sm:col-span-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         <p className="tabular-nums font-semibold text-black dark:text-white">{exp.period}</p>
                         <p className="mt-1">{exp.kind}</p>
                         {exp.location && <p className="mt-0.5 opacity-70">{exp.location}</p>}
@@ -575,8 +575,8 @@ export default function AboutClient({
               {/* 04 · EDUCATION */}
               <section id="education" className="py-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-4" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-4" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -590,7 +590,7 @@ export default function AboutClient({
                     <article key={edu.id} className="border-l border-black dark:border-white pl-5 py-1 space-y-1">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h4 className="font-serif text-xl uppercase">{edu.school}</h4>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 tabular-nums">
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 tabular-nums">
                           {edu.period}
                         </span>
                       </div>
@@ -608,8 +608,8 @@ export default function AboutClient({
               {/* 05 · SKILLS */}
               <section id="skills" className="py-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-5" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-5" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -631,8 +631,8 @@ export default function AboutClient({
               {/* 06 · AWARDS */}
               <section id="awards" className="py-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-6" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-6" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -647,7 +647,7 @@ export default function AboutClient({
                       key={aw.id}
                       className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 space-y-2 transition-colors hover:border-black dark:hover:border-white"
                     >
-                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                         <span className="border border-zinc-300 dark:border-zinc-700 px-2 py-0.5">
                           {aw.level}
                         </span>
@@ -656,7 +656,7 @@ export default function AboutClient({
                       <h4 className="font-serif text-lg uppercase leading-snug pt-1">
                         {lang === "id" ? aw.title_id : aw.title_en}
                       </h4>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                         {aw.issuer}
                       </p>
                       <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 pt-1">
@@ -671,8 +671,8 @@ export default function AboutClient({
               <section id="certificates" className="py-16 scroll-mt-28 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                      <ScrambleText text="/00-7" playOnView />
+                    <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                      <ScrambleText text="/00-7" playOnView playOnHover={false} />
                     </p>
                     <SplitText
                       as="h3"
@@ -683,7 +683,7 @@ export default function AboutClient({
                       {dict.about.certificatesSub}
                     </p>
                   </div>
-                  <span data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <span data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {dict.about.certificatesBadge}
                   </span>
                 </div>
@@ -703,8 +703,8 @@ export default function AboutClient({
               {/* 08 · INTERESTS */}
               <section id="interests" className="py-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-8" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-8" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -735,8 +735,8 @@ export default function AboutClient({
               {/* 09 · SUPPORT & CONTACT */}
               <section id="support" className="pt-16 scroll-mt-28 space-y-8">
                 <div>
-                  <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
-                    <ScrambleText text="/00-9" playOnView />
+                  <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    <ScrambleText text="/00-9" playOnView playOnHover={false} />
                   </p>
                   <SplitText
                     as="h3"
@@ -752,7 +752,7 @@ export default function AboutClient({
                     rel="noopener noreferrer"
                     className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
                       Open Source
                     </p>
                     <p className="mt-2 font-serif text-xl uppercase">GitHub</p>
@@ -763,7 +763,7 @@ export default function AboutClient({
                     rel="noopener noreferrer"
                     className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
                       Writing
                     </p>
                     <p className="mt-2 font-serif text-xl uppercase">Medium</p>
@@ -774,7 +774,7 @@ export default function AboutClient({
                     rel="noopener noreferrer"
                     className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
                       {lang === "id" ? "Dukungan" : "Support"}
                     </p>
                     <p className="mt-2 font-serif text-xl uppercase">Saweria</p>
@@ -783,7 +783,7 @@ export default function AboutClient({
                     href={`/${lang}/contact`}
                     className="border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black p-5 hover:opacity-85 transition-opacity"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-widest opacity-70">
+                    <p className="font-mono text-[11px] uppercase tracking-widest opacity-70">
                       Inquiry
                     </p>
                     <p className="mt-2 font-serif text-xl uppercase">{dict.nav.contact}</p>

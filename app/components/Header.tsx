@@ -129,7 +129,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
   return (
     <>
       <header className="header-anim fixed inset-x-0 top-0 z-50 py-5 opacity-0 mix-blend-difference text-white tracking-wide">
-        <div className="mx-auto flex items-center justify-between px-6 md:px-12 lg:px-16">
+        <div className="mx-auto max-w-[1440px] flex items-center justify-between px-6 md:px-12 lg:px-16">
           <TransitionLink
             href={`/${lang}`}
             onClick={() => setMenuOpen(false)}
@@ -295,10 +295,10 @@ export default function Header({ activePage = "" }: HeaderProps) {
       >
         <nav aria-label={dict.nav.navigation} className="flex flex-col gap-3 my-auto">
           <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-2.5">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {dict.nav.navigation}
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               01 — 09
             </p>
           </div>
@@ -331,7 +331,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
           })}
         </nav>
 
-        <div className="pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+        <div className="pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           <a
             href="https://api.ammaricano.my.id"
             target="_blank"
@@ -359,7 +359,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
           </a>
         </div>
 
-        <div className="pt-5 border-t border-zinc-200 dark:border-zinc-800 flex items-end justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+        <div className="pt-5 border-t border-zinc-200 dark:border-zinc-800 flex items-end justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           <div>
             <p className="text-black dark:text-white font-semibold mb-1">Ammar Abdul Malik</p>
             <p>{dict.footer.city}</p>

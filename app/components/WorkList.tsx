@@ -140,7 +140,7 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
               </span>
               {p.year && <span className="opacity-55 tabular-nums">{p.year}</span>}
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-widest opacity-75">
+            <span className="font-mono text-[11px] uppercase tracking-widest opacity-75">
               {hasUrl ? (
                 <span>{dict.work.openLinkLabel}</span>
               ) : (
@@ -207,14 +207,14 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
                 {p.tech}
               </span>
               {p.year && (
-                <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest opacity-55 tabular-nums">
+                <span className="mt-1 block font-mono text-[11px] uppercase tracking-widest opacity-55 tabular-nums">
                   {p.year}
                 </span>
               )}
             </div>
 
             {!hasUrl && (
-              <span className="shrink-0 font-mono text-[10px] uppercase tracking-widest opacity-70 group-hover:opacity-100 transition-opacity border border-current/40 px-2 py-0.5">
+              <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest opacity-70 group-hover:opacity-100 transition-opacity border border-current/40 px-2 py-0.5">
                 {dict.work.archiveLabel}
               </span>
             )}

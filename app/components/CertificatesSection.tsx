@@ -127,7 +127,7 @@ function CertificateImage({
 
   if (error) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
         <span>{errorLabel}</span>
       </div>
     );
@@ -137,7 +137,7 @@ function CertificateImage({
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-zinc-100 dark:bg-zinc-900 p-6">
         <div className="h-px w-16 bg-zinc-300 dark:bg-zinc-700 animate-pulse" aria-hidden="true" />
-        <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 animate-pulse">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 animate-pulse">
           {loadingLabel}
         </span>
       </div>
@@ -398,7 +398,7 @@ export default function CertificatesSection({
 
                 <div className="flex flex-1 flex-col justify-between p-5 gap-4">
                   <div>
-                    <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <div className="mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       <span className="tabular-nums">/{num}</span>
                       <span className="tabular-nums">{getFileType(fileUrl)} · {item.year}</span>
                     </div>
@@ -410,7 +410,7 @@ export default function CertificatesSection({
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-900 font-mono text-[10px] uppercase tracking-widest">
+                  <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-900 font-mono text-[11px] uppercase tracking-widest">
                     <button
                       type="button"
                       onClick={() => setSelectedIndex(idx)}
@@ -424,7 +424,7 @@ export default function CertificatesSection({
                       href={fileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-zinc-400 dark:text-zinc-500 hover:text-black dark:hover:text-white transition-colors underline underline-offset-4"
+                      className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors underline underline-offset-4"
                     >
                       {getOpenLabel(fileUrl)}
                     </a>
@@ -513,7 +513,7 @@ export default function CertificatesSection({
               {/* Modal Header */}
               <div className="flex items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                     {selected.issuer} · {selected.year}
                   </p>
                   <h3 className="truncate font-serif text-lg md:text-xl uppercase tracking-tight">
@@ -525,7 +525,7 @@ export default function CertificatesSection({
                   ref={closeBtnRef}
                   type="button"
                   onClick={() => setSelectedIndex(null)}
-                  className="shrink-0 border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                  className="shrink-0 border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
                 >
                   {closeLabel}
                   <span className="hidden sm:inline opacity-50"> · ESC</span>
@@ -586,7 +586,7 @@ export default function CertificatesSection({
                     >
                       <Arrow size="xs" direction="left" />
                     </button>
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 px-1">
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400 px-1">
                       {String(selectedIndex + 1).padStart(2, "0")} /{" "}
                       {String(items.length).padStart(2, "0")}
                     </span>

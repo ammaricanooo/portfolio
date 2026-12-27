@@ -67,7 +67,7 @@ export default function CvClient({
         <article data-reveal="up" className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-8 md:p-12 print:border-0 print:bg-white print:p-6 print:text-black">
           <header className="border-b border-zinc-300 dark:border-zinc-700 print:border-black pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-2">
                 {dict.cv.label} · {profile.location}
               </p>
               <SplitText
@@ -79,7 +79,7 @@ export default function CvClient({
                 {lang === "id" ? profile.role_id : profile.role_en}
               </p>
             </div>
-            <div className="space-y-1 font-mono text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 print:text-zinc-700 md:text-right">
+            <div className="space-y-1 font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 print:text-zinc-700 md:text-right">
               <p>{profile.email}</p>
               <p>github.com/{profile.github_username}</p>
               <p>ammaricano.id</p>
@@ -88,7 +88,7 @@ export default function CvClient({
 
           {/* Profile Summary */}
           <section className="py-6 border-b border-zinc-200 dark:border-zinc-800 print:border-zinc-300">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-3">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-3">
               /01 {dict.cv.summaryHeading}
             </h2>
             <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 print:text-zinc-800">
@@ -98,13 +98,13 @@ export default function CvClient({
 
           {/* Experience & Leadership */}
           <section className="py-6 border-b border-zinc-200 dark:border-zinc-800 print:border-zinc-300">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
               /02 {dict.cv.experienceHeading}
             </h2>
             <div className="space-y-5">
               {experiences.map((exp) => (
                 <div key={exp.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                  <div className="sm:col-span-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 pt-0.5">
+                  <div className="sm:col-span-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 print:text-zinc-600 pt-0.5">
                     <p className="tabular-nums">{exp.period}</p>
                     {exp.location && <p className="mt-0.5">{exp.location}</p>}
                   </div>
@@ -112,7 +112,7 @@ export default function CvClient({
                     <h3 className="font-serif text-lg uppercase leading-snug">
                       {lang === "id" ? exp.role_id : exp.role_en}
                     </h3>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 print:text-zinc-700">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 print:text-zinc-700">
                       {exp.organization}
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 print:text-zinc-800">
@@ -126,7 +126,7 @@ export default function CvClient({
 
           {/* Selected Projects */}
           <section className="py-6 border-b border-zinc-200 dark:border-zinc-800 print:border-zinc-300">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
               /03 {dict.cv.projectsHeading}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -134,11 +134,11 @@ export default function CvClient({
                 <div key={p.id} className="border-l border-zinc-300 dark:border-zinc-700 print:border-zinc-400 pl-3.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="font-serif text-base uppercase">{p.title}</h3>
-                    <span className="font-mono text-[10px] text-zinc-500 print:text-zinc-600 tabular-nums">
+                    <span className="font-mono text-[11px] text-zinc-500 print:text-zinc-600 tabular-nums">
                       {p.year}
                     </span>
                   </div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 print:text-zinc-600">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 print:text-zinc-600">
                     {p.tech}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 print:text-zinc-800">
@@ -151,13 +151,13 @@ export default function CvClient({
 
           {/* Technical Stack */}
           <section className="py-6 border-b border-zinc-200 dark:border-zinc-800 print:border-zinc-300">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
               /04 {dict.cv.skillsHeading}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {dict.about.techCategories.map((cat) => (
                 <div key={cat.label}>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
                     {cat.label}:{" "}
                   </span>
                   <span className="text-zinc-600 dark:text-zinc-400 print:text-zinc-800">
@@ -170,7 +170,7 @@ export default function CvClient({
 
           {/* Certificates */}
           <section className="pt-6">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 print:text-zinc-600 mb-4">
               /05 {dict.cv.certificatesHeading}
             </h2>
             <ul className="space-y-2">
@@ -185,7 +185,7 @@ export default function CvClient({
                     </strong>{" "}
                     <span className="text-zinc-500 print:text-zinc-600">— {cert.issuer}</span>
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-500 print:text-zinc-600 shrink-0 tabular-nums">
+                  <span className="font-mono text-[11px] text-zinc-500 print:text-zinc-600 shrink-0 tabular-nums">
                     {cert.year}
                   </span>
                 </li>
@@ -193,7 +193,7 @@ export default function CvClient({
             </ul>
           </section>
 
-          <footer className="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 print:border-zinc-300 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] uppercase tracking-widest text-zinc-500 print:text-zinc-600">
+          <footer className="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 print:border-zinc-300 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 print:text-zinc-600">
             <span>{dict.footer.rights}</span>
             <span>{SOCIALS.map((s) => s.label).join(" · ")}</span>
           </footer>

@@ -43,10 +43,10 @@ export default async function OpenHirePage({
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="openhire" />
-      <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-24 md:px-16">
+      <main className="mx-auto max-w-5xl px-6 pt-28 pb-24 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
-        <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-          <ScrambleText text="/OpenHire" playOnMount />
+        <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <ScrambleText text="/OpenHire" playOnMount playOnHover={false} />
         </p>
         <SplitText
           as="h1"
@@ -79,7 +79,7 @@ export default async function OpenHirePage({
             },
           ].map((col) => (
             <div key={col.label} className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-4">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {col.label}
               </p>
               <ul className="space-y-2 text-sm">
@@ -95,7 +95,7 @@ export default async function OpenHirePage({
 
         <div data-reveal="scale" className="mt-12 border border-black dark:border-white bg-zinc-50 dark:bg-black p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
               {isId ? profile.availability_id : profile.availability_en}
             </p>
             <h2 className="mt-2 font-serif text-2xl md:text-3xl uppercase">

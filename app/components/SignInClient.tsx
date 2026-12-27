@@ -63,10 +63,10 @@ export default function SignInClient({ nextPath, initialError }: SignInClientPro
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white flex flex-col">
       <Header />
-      <main className="flex-1 px-6 pt-[22vh] pb-20 md:px-16">
+      <main className="flex-1 px-6 pt-28 pb-20 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <div className="mx-auto max-w-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-8 space-y-6">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
               {dict.signin.label}
             </p>
             <h1 className="font-serif text-4xl uppercase tracking-tight leading-none">
@@ -103,7 +103,7 @@ export default function SignInClient({ nextPath, initialError }: SignInClientPro
             </button>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
             <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
             <span>{dict.signin.divider}</span>
             <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
@@ -113,7 +113,7 @@ export default function SignInClient({ nextPath, initialError }: SignInClientPro
             <div className="space-y-1.5">
               <label
                 htmlFor="signin-email"
-                className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
               >
                 {dict.signin.emailLabel}
               </label>
@@ -130,7 +130,7 @@ export default function SignInClient({ nextPath, initialError }: SignInClientPro
             <div className="space-y-1.5">
               <label
                 htmlFor="signin-password"
-                className="block font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                className="block font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
               >
                 {dict.signin.passwordLabel}
               </label>

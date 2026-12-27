@@ -144,7 +144,7 @@ export default function LegalToc({ items, ariaLabel }: LegalTocProps) {
             href={`#${item.id}`}
             onClick={(e) => handleClick(e, item.id)}
             aria-current={isActive ? "location" : undefined}
-            className={`group flex items-baseline justify-between gap-2.5 py-1.5 pl-3 border-l lg:border-l-0 font-mono text-[10px] uppercase tracking-wider transition-colors duration-300 ${
+            className={`group flex items-baseline justify-between gap-2.5 py-1.5 pl-3 border-l lg:border-l-0 font-mono text-[11px] uppercase tracking-wider transition-colors duration-300 ${
               isActive
                 ? "border-black dark:border-white text-black dark:text-white font-medium"
                 : "border-transparent text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -153,7 +153,7 @@ export default function LegalToc({ items, ariaLabel }: LegalTocProps) {
             <span className="truncate">{item.label}</span>
             <span
               className={`tabular-nums shrink-0 transition-opacity duration-300 ${
-                isActive ? "opacity-85" : "opacity-40 group-hover:opacity-70"
+                isActive ? "opacity-90" : "opacity-65 group-hover:opacity-90"
               }`}
             >
               {String(idx + 1).padStart(2, "0")}

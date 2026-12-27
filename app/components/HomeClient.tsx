@@ -234,9 +234,9 @@ export default function HomeClient({
     >
       <Header activePage="home" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         {/* ══ HERO ════════════════════════════════════════════════════════════ */}
-        <section className="relative flex min-h-svh flex-col justify-between px-6 pt-[18vh] pb-6 md:px-16 md:pt-[26vh]">
+        <section className="relative flex min-h-svh flex-col justify-between px-6 pt-28 pb-6 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
           <div>
             <h1
               ref={heroNameRef}
@@ -268,7 +268,7 @@ export default function HomeClient({
                 </TransitionLink>
               </div>
 
-              <p className="max-w-xs text-left text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 md:max-w-md md:text-justify">
+              <p className="max-w-md text-left text-sm md:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {dict.home.heroText.split(" ").map((word, i) => (
                   <Fragment key={i}>
                     <span className="hero-word inline-block opacity-0">{word}</span>{" "}
@@ -278,12 +278,23 @@ export default function HomeClient({
             </div>
           </div>
 
-          <div className="mt-auto pt-12 flex items-end justify-between gap-4">
-            <span className="hero-bottom font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 opacity-0">
-              {profile.location}
+          <div className="relative mt-auto pt-12 flex items-end justify-between gap-4">
+            <span className="hero-bottom font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 opacity-0">
+              {profile.location.includes(",") ? (
+                <>
+                  <span>{profile.location.split(",")[0]}</span>
+                  <span className="hidden md:inline">
+                    ,{profile.location.slice(profile.location.indexOf(",") + 1)}
+                  </span>
+                </>
+              ) : (
+                profile.location
+              )}
             </span>
-            <div className="hero-bottom c-scrolldown opacity-0" aria-hidden="true" />
-            <span className="hero-bottom font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 opacity-0 tabular-nums">
+            <div className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2" aria-hidden="true">
+              <div className="hero-bottom c-scrolldown opacity-0" />
+            </div>
+            <span className="hero-bottom font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 opacity-0 tabular-nums text-right">
               {time || "00:00 AM"}
               <span className="hidden md:inline"> (GMT +7)</span>
             </span>
@@ -293,7 +304,7 @@ export default function HomeClient({
         {/* ══ ABOUT ═══════════════════════════════════════════════════════════ */}
         <section className="about-section border-t border-zinc-200 dark:border-zinc-800 flex w-full items-center justify-center bg-zinc-50 px-6 py-20 dark:bg-black md:px-16 md:py-28">
           <div className="max-w-5xl w-full">
-            <h2 className="text-xl font-semibold uppercase leading-snug md:text-4xl text-left md:text-justify">
+            <h2 className="text-xl font-semibold uppercase leading-snug md:text-4xl text-left">
               <ScrollRevealText
                 text={dict.home.aboutText}
                 baseOpacity={0.05}
@@ -308,8 +319,8 @@ export default function HomeClient({
         {/* ══ COMPACT CORE STACK MARQUEE ════════════════════════════════════ */}
         <section className="tech-strip border-y border-zinc-200 dark:border-zinc-800 px-6 py-10 md:px-16 md:py-12">
           <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 shrink-0">
-              <ScrambleText text={dict.home.techLabel} playOnView />
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 shrink-0">
+              <ScrambleText text={dict.home.techLabel} playOnView playOnHover={false} />
             </p>
             <div
               className="tech-marquee-viewport opacity-0 flex-1 min-w-0 overflow-hidden"
@@ -363,7 +374,7 @@ export default function HomeClient({
               <span className="work-heading opacity-0">{dict.home.workHeading}</span>{" "}
               <em className="not-italic font-bold blink-word-2 opacity-0">{dict.home.workEmphasis}</em>
             </h2>
-            <span className="work-label mb-1 font-mono text-[10px] uppercase tracking-widest opacity-0">
+            <span className="work-label mb-1 font-mono text-[11px] uppercase tracking-widest opacity-0">
               {dict.home.workLabel}
             </span>
           </div>
@@ -412,7 +423,7 @@ export default function HomeClient({
               copiedLabel={dict.home.emailCopied}
             />
           </div>
-          <div className="contact-bottom mt-20 flex flex-col items-end gap-1 font-mono text-[10px] uppercase tracking-widest opacity-0 tabular-nums">
+          <div className="contact-bottom mt-20 flex flex-col items-end gap-1 font-mono text-[11px] uppercase tracking-widest opacity-0 tabular-nums">
             <span>{dict.home.basedIn}</span>
             <span>{time || "00:00 AM"} (GMT +7)</span>
           </div>

@@ -25,12 +25,12 @@ export default function Footer({ time }: FooterProps) {
 
   return (
     <footer className="border-t border-zinc-200 px-6 py-12 dark:border-zinc-800 md:px-16">
-      <div className="flex flex-col gap-12">
+      <div className="mx-auto max-w-[1440px] flex flex-col gap-12">
         {/* Top 4-column structured editorial directory (ridwaanhall-com completeness) */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-10 border-b border-zinc-200/80 dark:border-zinc-800/80">
           {/* Column 1: Explore */}
           <div className="space-y-4">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-black dark:text-white">
               {dict.footer.exploreHeading}
             </h3>
             <ul className="space-y-2.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -69,7 +69,7 @@ export default function Footer({ time }: FooterProps) {
 
           {/* Column 2: Resources */}
           <div className="space-y-4">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-black dark:text-white">
               {dict.footer.resourcesHeading}
             </h3>
             <ul className="space-y-2.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -113,7 +113,7 @@ export default function Footer({ time }: FooterProps) {
 
           {/* Column 3: Legal & AI */}
           <div className="space-y-4">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-black dark:text-white">
               {dict.footer.legalHeading}
             </h3>
             <ul className="space-y-2.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -181,7 +181,7 @@ export default function Footer({ time }: FooterProps) {
 
           {/* Column 4: Connect */}
           <div className="space-y-4">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-black dark:text-white">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-black dark:text-white">
               {dict.footer.connectHeading}
             </h3>
             <ul className="space-y-2.5 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -211,7 +211,7 @@ export default function Footer({ time }: FooterProps) {
 
         {/* Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span>{dict.footer.rights}</span>
             <span className="hidden sm:inline opacity-40">·</span>
             <span className="tabular-nums">
@@ -223,7 +223,7 @@ export default function Footer({ time }: FooterProps) {
           <button
             type="button"
             onClick={handleBackToTop}
-            className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+            className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
           >
             {dict.footer.backToTop}
           </button>

@@ -88,7 +88,7 @@ function AvatarBox({
   name: string;
   small?: boolean;
 }) {
-  const sizeClass = small ? "h-6 w-6 text-[9px]" : "h-9 w-9 text-[11px]";
+  const sizeClass = small ? "h-6 w-6 text-[11px]" : "h-9 w-9 text-[11px]";
   if (avatar) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
@@ -431,18 +431,19 @@ export default function GuestbookClient({
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white overflow-x-clip selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
       <Header activePage="guestbook" />
 
-      <main className="w-full">
+      <main className="mx-auto w-full max-w-[1440px]">
         <PageReveal>
           {/* ══ HERO ════════════════════════════════════════════════════════ */}
-          <section className="px-6 pt-[18vh] pb-10 md:px-16 md:pt-[24vh]">
+          <section className="px-6 pt-28 pb-10 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
             <div data-reveal="fade" className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <ScrambleText
                 text={dict.guestbook.label}
                 playOnMount
-                className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+                playOnHover={false}
+                className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
               />
               <span
-                className="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-800 px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400"
+                className="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-800 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400"
                 title={liveConnected ? "Realtime sync active" : "Connecting..."}
               >
                 <span
@@ -463,7 +464,7 @@ export default function GuestbookClient({
             />
             <p
               data-reveal="blur"
-              className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400"
+              className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400"
             >
               {dict.guestbook.sub}
             </p>
@@ -483,7 +484,7 @@ export default function GuestbookClient({
                   <p className="font-serif text-2xl md:text-3xl leading-none">
                     <CountUp value={stat.value} pad={2} />
                   </p>
-                  <p className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                     {stat.label}
                   </p>
                 </div>
@@ -501,7 +502,7 @@ export default function GuestbookClient({
                 {!currentUser ? (
                   <div className="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-6 space-y-5">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                         /Auth
                       </p>
                       <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -533,7 +534,7 @@ export default function GuestbookClient({
                         <span>{dict.guestbook.signInGoogle}</span>
                       </button>
                     </div>
-                    <p className="font-mono text-[10px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    <p className="font-mono text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
                       {dict.guestbook.authNotice}
                     </p>
                   </div>
@@ -554,12 +555,12 @@ export default function GuestbookClient({
                               {currentUser.name}
                             </p>
                             {currentUser.isAdmin && (
-                              <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-widest">
+                              <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-widest">
                                 {dict.guestbook.authorBadge}
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400 truncate">
+                          <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                             <ProviderIcon provider={currentUser.provider} />
                             <span>
                               {currentUser.handle ? `@${currentUser.handle}` : currentUser.provider}
@@ -574,7 +575,7 @@ export default function GuestbookClient({
                           await supabase.auth.signOut();
                           window.location.reload();
                         }}
-                        className="shrink-0 font-mono text-[9px] uppercase tracking-widest text-zinc-500 underline underline-offset-4 hover:text-black dark:hover:text-white cursor-pointer"
+                        className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500 underline underline-offset-4 hover:text-black dark:hover:text-white cursor-pointer"
                       >
                         {dict.nav.signOut}
                       </button>
@@ -590,13 +591,13 @@ export default function GuestbookClient({
                     />
 
                     <div className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
                         {message.length} / 500
                       </span>
                       <button
                         type="submit"
                         disabled={submitting || !message.trim()}
-                        className="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest hover:opacity-85 transition-opacity disabled:opacity-40 cursor-pointer"
+                        className="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-85 transition-opacity disabled:opacity-40 cursor-pointer"
                       >
                         {submitting ? dict.guestbook.posting : dict.guestbook.submit}
                       </button>
@@ -624,7 +625,7 @@ export default function GuestbookClient({
                         type="button"
                         aria-pressed={filterMode === mode}
                         onClick={() => setFilterMode(mode)}
-                        className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+                        className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                           filterMode === mode
                             ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                             : "border-zinc-300 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-black dark:hover:border-white"
@@ -643,7 +644,7 @@ export default function GuestbookClient({
                         type="button"
                         aria-pressed={sortMode === mode}
                         onClick={() => setSortMode(mode)}
-                        className={`font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 transition-colors cursor-pointer ${
+                        className={`font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 transition-colors cursor-pointer ${
                           sortMode === mode
                             ? "text-black dark:text-white underline underline-offset-4"
                             : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -691,17 +692,17 @@ export default function GuestbookClient({
                                   </span>
                                   <ProviderIcon provider={entry.author_provider} />
                                   {entry.author_handle && (
-                                    <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 truncate">
+                                    <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                                       @{entry.author_handle}
                                     </span>
                                   )}
                                   {entry.is_author && (
-                                    <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-widest">
+                                    <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-widest">
                                       {dict.guestbook.authorBadge}
                                     </span>
                                   )}
                                   {entry.is_pinned && (
-                                    <span className="border border-black dark:border-white px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-widest inline-flex items-center gap-1">
+                                    <span className="border border-black dark:border-white px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-widest inline-flex items-center gap-1">
                                       <svg className="h-2.5 w-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                         <path d="M16 3v2h-1v5l2 2v2h-4v7l-1 1-1-1v-7H7v-2l2-2V5H8V3h8Z" />
                                       </svg>
@@ -709,12 +710,12 @@ export default function GuestbookClient({
                                     </span>
                                   )}
                                   {entry.is_hidden && (
-                                    <span className="border border-zinc-400 px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-widest">
+                                    <span className="border border-zinc-400 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-widest">
                                       {dict.guestbook.hiddenBadge}
                                     </span>
                                   )}
                                 </div>
-                                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                                   {formatDate(entry.created_at)}
                                   {entry.edited_at ? ` · (${dict.guestbook.editedBadge})` : ""}
                                 </p>
@@ -729,7 +730,7 @@ export default function GuestbookClient({
                               title={currentUser ? dict.guestbook.like : dict.guestbook.likeSignInHint}
                               aria-label={`${dict.guestbook.like} (${entry.likes_count})`}
                               aria-pressed={isLiked}
-                              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[10px] tabular-nums transition-colors ${
+                              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] tabular-nums transition-colors ${
                                 isLiked
                                   ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                                   : "border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-black dark:hover:border-white"
@@ -769,7 +770,7 @@ export default function GuestbookClient({
                                 className="w-full border border-zinc-400 dark:border-zinc-600 bg-zinc-50 dark:bg-black p-3 text-sm focus:border-black dark:focus:border-white focus:outline-none"
                               />
                               <div className="flex items-center justify-between gap-3">
-                                <span className="font-mono text-[10px] text-zinc-500 tabular-nums">
+                                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                                   {editText.length} / 500
                                 </span>
                                 <div className="flex gap-2">
@@ -779,14 +780,14 @@ export default function GuestbookClient({
                                       setEditingId(null);
                                       setEditText("");
                                     }}
-                                    className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer"
+                                    className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest cursor-pointer"
                                   >
                                     {dict.guestbook.cancel}
                                   </button>
                                   <button
                                     type="submit"
                                     disabled={submitting || !editText.trim()}
-                                    className="bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
+                                    className="bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
                                   >
                                     {submitting ? dict.guestbook.saving : dict.guestbook.saveEdit}
                                   </button>
@@ -801,7 +802,7 @@ export default function GuestbookClient({
 
                           {/* Action Bar */}
                           {(currentUser || replies.length > 0) && (
-                            <div className="sm:pl-12 flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                            <div className="sm:pl-12 flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                               <div className="flex flex-wrap items-center gap-4">
                                 {currentUser && (
                                   <button
@@ -893,13 +894,13 @@ export default function GuestbookClient({
                                           small
                                         />
                                         <div className="min-w-0">
-                                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                                          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                                             <span className="font-semibold truncate">
                                               {reply.author_name}
                                             </span>
                                             <ProviderIcon provider={reply.author_provider} />
                                             {reply.is_author && (
-                                              <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 text-[8px] uppercase tracking-widest">
+                                              <span className="bg-black dark:bg-white text-white dark:text-black px-1.5 py-0.5 text-[11px] uppercase tracking-widest">
                                                 {dict.guestbook.authorBadge}
                                               </span>
                                             )}
@@ -919,7 +920,7 @@ export default function GuestbookClient({
                                         onClick={() => void handleToggleLike(reply)}
                                         aria-label={`${dict.guestbook.like} (${reply.likes_count})`}
                                         aria-pressed={isReplyLiked}
-                                        className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[9px] tabular-nums transition-colors ${
+                                        className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[11px] tabular-nums transition-colors ${
                                           isReplyLiked
                                             ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                                             : "border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400 hover:border-black dark:hover:border-white"
@@ -964,14 +965,14 @@ export default function GuestbookClient({
                                               setEditingId(null);
                                               setEditText("");
                                             }}
-                                            className="border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest cursor-pointer"
+                                            className="border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest cursor-pointer"
                                           >
                                             {dict.guestbook.cancel}
                                           </button>
                                           <button
                                             type="submit"
                                             disabled={submitting || !editText.trim()}
-                                            className="bg-black dark:bg-white text-white dark:text-black px-3 py-1 font-mono text-[9px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
+                                            className="bg-black dark:bg-white text-white dark:text-black px-3 py-1 font-mono text-[11px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
                                           >
                                             {dict.guestbook.saveEdit}
                                           </button>
@@ -984,7 +985,7 @@ export default function GuestbookClient({
                                     )}
 
                                     {currentUser && !isEditingReply && (
-                                      <div className="flex flex-wrap gap-3 font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                                      <div className="flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                                         <button
                                           type="button"
                                           onClick={() => openReply(entry.id, reply)}
@@ -1039,7 +1040,7 @@ export default function GuestbookClient({
                                 className="w-full border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black p-3 text-xs focus:border-black dark:focus:border-white focus:outline-none"
                               />
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-[9px] text-zinc-500 tabular-nums">
+                                <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
                                   {replyText.length} / 500
                                 </span>
                                 <div className="flex gap-2">
@@ -1049,14 +1050,14 @@ export default function GuestbookClient({
                                       setReplyTargetId(null);
                                       setReplyText("");
                                     }}
-                                    className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer"
+                                    className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest cursor-pointer"
                                   >
                                     {dict.guestbook.cancel}
                                   </button>
                                   <button
                                     type="submit"
                                     disabled={submitting || !replyText.trim()}
-                                    className="bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
+                                    className="bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest disabled:opacity-40 cursor-pointer"
                                   >
                                     {dict.guestbook.replySubmit}
                                   </button>

@@ -4,7 +4,6 @@ import Footer from "../../components/Footer";
 import PageReveal from "../../components/PageReveal";
 import ReadingProgress from "../../components/ReadingProgress";
 import SplitText from "../../components/SplitText";
-import ScrambleText from "../../components/ScrambleText";
 import CookieSettingsButton from "../../components/CookieSettingsButton";
 import LegalToc from "../../components/LegalToc";
 import TransitionLink from "../../components/TransitionLink";
@@ -125,11 +124,11 @@ export default async function PrivacyPage({
       <ReadingProgress />
       <Header activePage="privacy" />
 
-      <main className="mx-auto max-w-6xl px-6 pt-[18vh] pb-24 md:px-16 md:pt-[22vh]">
+      <main className="mx-auto max-w-6xl px-6 pt-28 pb-24 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
           <header className="space-y-5 pb-12">
-            <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              <ScrambleText text="/Legal · Privacy" />
+            <div data-reveal="fade" className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <span>/Legal · Privacy</span>
               <span>·</span>
               <span>{isId ? "Diperbarui: 27 Desember 2026" : "Updated: December 27, 2026"}</span>
             </div>
@@ -152,13 +151,13 @@ export default async function PrivacyPage({
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-12 xl:gap-16 items-start">
             {/* Anchor Table of Contents */}
             <aside data-reveal="left" className="lg:sticky lg:top-28 space-y-6 lg:border-r lg:border-zinc-200 dark:lg:border-zinc-800 lg:pr-8">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {isId ? "Daftar Isi" : "Contents"}
               </p>
               <LegalToc items={toc} ariaLabel="Privacy policy sections" />
 
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
-                <p className="font-mono text-[9px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   {isId ? "Kontrol Cepat" : "Quick Controls"}
                 </p>
                 <CookieSettingsButton
@@ -167,7 +166,7 @@ export default async function PrivacyPage({
                 <div className="pt-1">
                   <TransitionLink
                     href={`/${lang}/terms`}
-                    className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 underline underline-offset-4 hover:text-black dark:hover:text-white"
+                    className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 underline underline-offset-4 hover:text-black dark:hover:text-white"
                   >
                     {isId ? "Baca Ketentuan Penggunaan" : "Read Terms of Use"}
                   </TransitionLink>
@@ -179,7 +178,7 @@ export default async function PrivacyPage({
             <div className="min-w-0 divide-y divide-zinc-200 dark:divide-zinc-800 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
               {/* 01 */}
               <section id="overview" data-reveal="up" className="pb-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/01</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/01</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Ringkasan & Komitmen Privasi" : "Overview & Commitment"}
                 </h2>
@@ -197,7 +196,7 @@ export default async function PrivacyPage({
 
               {/* 02 */}
               <section id="collection" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/02</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/02</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Data yang Kami Kumpulkan" : "Information We Collect"}
                 </h2>
@@ -242,7 +241,7 @@ export default async function PrivacyPage({
 
               {/* 03 */}
               <section id="usage" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/03</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/03</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Cara Kami Menggunakan Data" : "How We Use Information"}
                 </h2>
@@ -277,7 +276,7 @@ export default async function PrivacyPage({
 
               {/* 04 */}
               <section id="cookies" data-reveal="up" className="py-10 scroll-mt-28 space-y-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/04</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/04</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Cookie & Penyimpanan Lokal" : "Cookies & Local Storage"}
                 </h2>
@@ -289,7 +288,7 @@ export default async function PrivacyPage({
 
                 <div className="overflow-x-auto border border-zinc-200 dark:border-zinc-800">
                   <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <thead className="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       <tr>
                         <th className="px-4 py-3 font-semibold">{isId ? "Item" : "Key"}</th>
                         <th className="px-4 py-3 font-semibold">{isId ? "Kategori" : "Category"}</th>
@@ -327,7 +326,7 @@ export default async function PrivacyPage({
 
               {/* 05 */}
               <section id="guestbook" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/05</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/05</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Buku Tamu & Autentikasi OAuth" : "Guestbook & OAuth Authentication"}
                 </h2>
@@ -345,7 +344,7 @@ export default async function PrivacyPage({
 
               {/* 06 */}
               <section id="third-party" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/06</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/06</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Layanan Pihak Ketiga & Tautan Eksternal" : "Third-Party Services & External Links"}
                 </h2>
@@ -390,7 +389,7 @@ export default async function PrivacyPage({
 
               {/* 07 */}
               <section id="security" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/07</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/07</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Keamanan Data & Masa Retensi" : "Security Practices & Data Retention"}
                 </h2>
@@ -408,7 +407,7 @@ export default async function PrivacyPage({
 
               {/* 08 */}
               <section id="rights" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/08</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/08</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Hak Privasi Anda" : "Your Privacy Rights"}
                 </h2>
@@ -443,7 +442,7 @@ export default async function PrivacyPage({
 
               {/* 09 */}
               <section id="children" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/09</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/09</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Privasi Anak" : "Children's Privacy"}
                 </h2>
@@ -456,7 +455,7 @@ export default async function PrivacyPage({
 
               {/* 10 */}
               <section id="updates" data-reveal="up" className="py-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/10</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/10</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Pembaruan Kebijakan" : "Policy Updates"}
                 </h2>
@@ -469,7 +468,7 @@ export default async function PrivacyPage({
 
               {/* 11 */}
               <section id="contact" data-reveal="up" className="pt-10 scroll-mt-28 space-y-4">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/11</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">/11</p>
                 <h2 className="font-serif text-2xl uppercase text-black dark:text-white">
                   {isId ? "Kontak untuk Pertanyaan Privasi" : "Contact Information"}
                 </h2>
@@ -480,7 +479,7 @@ export default async function PrivacyPage({
                 </p>
                 <div className="border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                       Ammar Abdul Malik · Bogor, Indonesia
                     </p>
                     <a
@@ -492,7 +491,7 @@ export default async function PrivacyPage({
                   </div>
                   <TransitionLink
                     href={`/${lang}/contact`}
-                    className="border border-black dark:border-white px-5 py-2 font-mono text-[10px] uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors text-center"
+                    className="border border-black dark:border-white px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors text-center"
                   >
                     {isId ? "Halaman Kontak" : "Contact Form"}
                   </TransitionLink>

@@ -107,12 +107,12 @@ export default async function ProjectDetailPage({
       <StructuredData data={breadcrumbSchema} />
       <Header activePage="work" />
 
-      <main className="mx-auto max-w-5xl px-6 pt-[18vh] pb-20 md:px-16 md:pt-[22vh]">
+      <main className="mx-auto max-w-5xl px-6 pt-28 pb-20 md:px-16 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
         <div data-reveal="fade" className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <TransitionLink
             href={`/${lang}/work`}
-            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
           >
             <Arrow size="xs" direction="left" />
             <ScrambleText text={isId ? "Kembali ke Proyek" : "Back to Projects"} />
@@ -126,7 +126,7 @@ export default async function ProjectDetailPage({
         </div>
 
         <header data-reveal="up" className="space-y-6 pb-10 border-b border-zinc-200 dark:border-zinc-800">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
             <span className="tabular-nums">/{project.id}</span>
             <span>·</span>
             <span className="tabular-nums">{project.year}</span>
@@ -205,20 +205,20 @@ export default async function ProjectDetailPage({
         <section data-reveal="up" className="py-10 grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-zinc-200 dark:border-zinc-800">
           <div className="md:col-span-4 space-y-6">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                 {isId ? "Tahun" : "Year"}
               </p>
               <p className="font-mono text-sm tabular-nums">{project.year}</p>
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-3">
                 {isId ? "Teknologi" : "Tech Stack"}
               </p>
               <div className="flex flex-wrap gap-2">
                 {techList.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest"
+                    className="border border-zinc-300 dark:border-zinc-700 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest"
                   >
                     {tech}
                   </span>
@@ -228,7 +228,7 @@ export default async function ProjectDetailPage({
           </div>
 
           <div className="md:col-span-8 space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {isId ? "Ringkasan Proyek" : "Project Overview"}
             </h2>
             <p>{desc}</p>
@@ -246,7 +246,7 @@ export default async function ProjectDetailPage({
               href={`/${lang}/work/${prevProject.slug}`}
               className="group border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 hover:border-black dark:hover:border-white transition-colors"
             >
-              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center gap-2">
+              <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 flex items-center gap-2">
                 <Arrow size="xs" direction="left" />
                 <span>{isId ? "Sebelumnya" : "Previous"}</span>
               </div>
@@ -261,7 +261,7 @@ export default async function ProjectDetailPage({
               href={`/${lang}/work/${nextProject.slug}`}
               className="group border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black p-5 text-right hover:border-black dark:hover:border-white transition-colors"
             >
-              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 flex items-center justify-end gap-2">
+              <div className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 flex items-center justify-end gap-2">
                 <span>{isId ? "Berikutnya" : "Next"}</span>
                 <Arrow size="xs" direction="right" />
               </div>

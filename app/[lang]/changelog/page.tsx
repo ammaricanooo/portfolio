@@ -41,10 +41,10 @@ export default async function ChangelogPage({
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-black dark:text-white">
       <Header activePage="changelog" />
-      <main className="mx-auto max-w-4xl px-6 pt-[18vh] pb-24">
+      <main className="mx-auto max-w-4xl px-6 pt-28 pb-24 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
-        <p data-reveal="fade" className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
-          <ScrambleText text="/Changelog" playOnMount />
+        <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+          <ScrambleText text="/Changelog" playOnMount playOnHover={false} />
         </p>
         <SplitText
           as="h1"
@@ -62,9 +62,7 @@ export default async function ChangelogPage({
           {entries.map((entry) => (
             <article key={entry.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
               <div className="md:col-span-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                <p className="font-semibold text-black dark:text-white">
-                  <ScrambleText text={entry.version} />
-                </p>
+                <p className="font-semibold text-black dark:text-white">{entry.version}</p>
                 <p className="mt-1 tabular-nums">{entry.released_at}</p>
               </div>
               <div className="md:col-span-9 space-y-3">

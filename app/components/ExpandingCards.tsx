@@ -53,7 +53,7 @@ export default function ExpandingCards({
       className={`relative -mx-6 md:-mx-16 w-[calc(100%+3rem)] md:w-[calc(100%+8rem)] border-t border-zinc-200 dark:border-zinc-800 [--base-top:84px] [--header-height:48px] md:[--base-top:104px] md:[--header-height:56px] ${className}`}
     >
       {showHint && (
-        <div className="px-6 md:px-16 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500 bg-zinc-50 dark:bg-black">
+        <div className="px-6 md:px-16 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-black">
           <span className="flex items-center gap-2">
             <span className="inline-block h-1.5 w-1.5 bg-black dark:bg-white" />
             Activity Gallery
@@ -112,7 +112,7 @@ export default function ExpandingCards({
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <div className="flex items-center gap-2 font-mono text-[10px] md:text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
+                    <div className="flex items-center gap-2 font-mono text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">
                       {category && <span>{category}</span>}
                       {item.year && <span className="hidden sm:inline">· {item.year}</span>}
                     </div>
@@ -147,7 +147,7 @@ export default function ExpandingCards({
                     </p>
 
                     {item.location && (
-                      <div className="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between font-mono text-[10px] sm:text-xs uppercase tracking-wider text-zinc-400">
+                      <div className="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between font-mono text-[11px] sm:text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                         <span>{item.location}</span>
                         <span>{item.year}</span>
                       </div>

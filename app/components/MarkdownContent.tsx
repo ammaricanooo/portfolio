@@ -107,7 +107,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
           className="my-8 border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-950"
         >
           {lang && (
-            <div className="border-b border-zinc-200 dark:border-zinc-800 px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <div className="border-b border-zinc-200 dark:border-zinc-800 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               {lang}
             </div>
           )}
@@ -235,7 +235,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
           className="my-8 overflow-x-auto border border-zinc-200 dark:border-zinc-800"
         >
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            <thead className="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
               <tr>
                 {headers.map((cell, ci) => (
                   <th key={ci} className="px-4 py-3 font-semibold whitespace-nowrap">
