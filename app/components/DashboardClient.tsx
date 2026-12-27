@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
 import CountUp from "./CountUp";
@@ -15,12 +14,6 @@ import { getDictionary } from "../lib/dictionary";
 import type { GitHubDashboardPayload } from "../api/github/route";
 
 interface DashboardClientProps {
-  dbCounts: {
-    projects: number;
-    certificates: number;
-    experiences: number;
-    guestbook: number;
-  };
   githubUsername: string;
 }
 
@@ -33,7 +26,6 @@ const HEATMAP_LEVEL_CLASSES: Record<number, string> = {
 };
 
 export default function DashboardClient({
-  dbCounts,
   githubUsername,
 }: DashboardClientProps) {
   const time = useClock();
@@ -88,45 +80,6 @@ export default function DashboardClient({
           <p data-reveal="blur" className="mt-6 max-w-xl font-mono text-xs uppercase leading-relaxed text-zinc-500 dark:text-zinc-400">
             {dict.dashboard.sub}
           </p>
-        </section>
-
-        <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800" />
-
-        {/* Portfolio Database Inventory */}
-        <section className="px-6 py-14 md:px-16 md:py-20">
-          <div data-reveal="fade" className="mb-8 flex items-center justify-between gap-4">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              {dict.dashboard.portfolioSection}
-            </h2>
-            <TransitionLink
-              href={`/${lang}/admin`}
-              className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
-            >
-              <span>{dict.nav.admin}</span>
-              <Arrow size="xs" direction="right" />
-            </TransitionLink>
-          </div>
-
-          <div data-reveal-group className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { label: dict.home.metricsProjects, value: dbCounts.projects },
-              { label: dict.dashboard.certificatesCount, value: dbCounts.certificates },
-              { label: dict.dashboard.experiencesCount, value: dbCounts.experiences },
-              { label: dict.dashboard.guestbookCount, value: dbCounts.guestbook },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="border border-zinc-200 dark:border-zinc-800 p-6 bg-zinc-50 dark:bg-black"
-              >
-                <p className="font-serif text-4xl md:text-5xl leading-none tabular-nums">
-                  <CountUp value={item.value} pad={2} />
-                </p>
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                  {item.label}
-                </p>
-              </div>
-            ))}
-          </div>
         </section>
 
         {/* Live GitHub Activity + Contribution Heatmap */}

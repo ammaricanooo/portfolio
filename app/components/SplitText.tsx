@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLoader } from "../lib/loaderContext";
@@ -78,19 +78,18 @@ export default function SplitText({
   return (
     <Tag ref={ref as never} aria-label={text} className={className}>
       {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]"
-        >
-          <span
-            data-split-word
-            aria-hidden="true"
-            className="inline-block"
-          >
-            {word}
+        <Fragment key={`${word}-${idx}`}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
+            <span
+              data-split-word
+              aria-hidden="true"
+              className="inline-block"
+            >
+              {word}
+            </span>
           </span>
-          {idx < words.length - 1 ? " " : ""}
-        </span>
+          {idx < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </Tag>
   );

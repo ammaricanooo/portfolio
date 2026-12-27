@@ -1,13 +1,33 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CERTIFICATES, CertificateItem } from "../lib/data";
 import { Locale } from "../lib/dictionary";
 import { lockScroll, unlockScroll } from "../lib/scrollLock";
 import Arrow from "./Arrow";
 
-// Cache rendered PDF data URLs in memory so thumbnails & modal reuse renders
+// Cache rendered PDF data URLs & parsed PDF documents so thumbnails & modal never re-download
 const pdfDataUrlCache = new Map<string, string>();
+const pdfDocCache = new Map<string, Promise<import("pdfjs-dist").PDFDocumentProxy>>();
+
+async function getPdfDocument(pdfUrl: string) {
+  const existing = pdfDocCache.get(pdfUrl);
+  if (existing) return existing;
+
+  const task = (async () => {
+    const pdfjsLib = await import("pdfjs-dist");
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+    const loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
+    return loadingTask.promise;
+  })();
+
+  pdfDocCache.set(pdfUrl, task);
+  task.catch(() => {
+    pdfDocCache.delete(pdfUrl);
+  });
+  return task;
+}
 
 async function renderPdfFirstPageToImage(
   pdfUrl: string,
@@ -17,11 +37,7 @@ async function renderPdfFirstPageToImage(
   const cached = pdfDataUrlCache.get(cacheKey);
   if (cached) return cached;
 
-  const pdfjsLib = await import("pdfjs-dist");
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-
-  const loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
-  const pdf = await loadingTask.promise;
+  const pdf = await getPdfDocument(pdfUrl);
   const page = await pdf.getPage(1);
 
   const baseViewport = page.getViewport({ scale: 1 });
@@ -250,7 +266,7 @@ export default function CertificatesSection({
       scrollLockedRef.current = true;
       lockScroll();
     }
-    closeBtnRef.current?.focus();
+    closeBtnRef.current?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -478,113 +494,117 @@ export default function CertificatesSection({
         )}
       </div>
 
-      {/* Lightbox Modal */}
-      {selected && selectedIndex !== null && (
-        <div
-          className="fixed inset-0 z-100 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-10"
-          onClick={() => setSelectedIndex(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={getTitle(selected)}
-        >
+      {/* Lightbox Modal rendered via portal so ancestor transforms never trap fixed positioning */}
+      {typeof document !== "undefined" &&
+        selected &&
+        selectedIndex !== null &&
+        createPortal(
           <div
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black text-black dark:text-white"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-100 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-10"
+            onClick={() => setSelectedIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={getTitle(selected)}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                  {selected.issuer} · {selected.year}
-                </p>
-                <h3 className="truncate font-serif text-lg md:text-xl uppercase tracking-tight">
-                  {getTitle(selected)}
-                </h3>
+            <div
+              className="relative flex max-h-[90vh] w-full max-w-4xl flex-col border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black text-black dark:text-white"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 px-5 py-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                    {selected.issuer} · {selected.year}
+                  </p>
+                  <h3 className="truncate font-serif text-lg md:text-xl uppercase tracking-tight">
+                    {getTitle(selected)}
+                  </h3>
+                </div>
+
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={() => setSelectedIndex(null)}
+                  className="shrink-0 border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                >
+                  {closeLabel}
+                  <span className="hidden sm:inline opacity-50"> · ESC</span>
+                </button>
               </div>
 
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                className="shrink-0 border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
-              >
-                {closeLabel}
-                <span className="hidden sm:inline opacity-50"> · ESC</span>
-              </button>
-            </div>
+              {/* Modal Body — high-resolution PDF page or image preview */}
+              <div className="flex-1 overflow-auto bg-zinc-100 dark:bg-zinc-950 p-4 md:p-6 flex items-center justify-center">
+                <CertificateImage
+                  file={selected.file}
+                  alt={getTitle(selected)}
+                  targetWidth={1600}
+                  loadingLabel={loadingLabel}
+                  errorLabel={errorLabel}
+                  className="max-h-[68vh] w-auto max-w-full object-contain shadow-sm"
+                />
+              </div>
 
-            {/* Modal Body — high-resolution PDF page render */}
-            <div className="flex-1 overflow-auto bg-zinc-100 dark:bg-zinc-950 p-4 md:p-6 flex items-center justify-center">
-              <CertificateImage
-                file={selected.file}
-                alt={getTitle(selected)}
-                targetWidth={1600}
-                loadingLabel={loadingLabel}
-                errorLabel={errorLabel}
-                className="max-h-[68vh] w-auto max-w-full object-contain shadow-sm"
-              />
-            </div>
-
-            {/* Modal Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800 px-5 py-3.5 font-mono text-[11px] uppercase tracking-widest">
-              <div className="flex items-center gap-4">
-                <a
-                  href={
-                    selected.file.startsWith("http") || selected.file.startsWith("/")
-                      ? selected.file
-                      : `/${selected.file}`
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:underline underline-offset-4"
-                >
-                  <span>{getOpenLabel(selected.file)}</span>
-                  <Arrow size="xs" direction="right" />
-                </a>
-
-                {selected.credentialUrl && (
+              {/* Modal Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-zinc-800 px-5 py-3.5 font-mono text-[11px] uppercase tracking-widest">
+                <div className="flex items-center gap-4">
                   <a
-                    href={selected.credentialUrl}
+                    href={
+                      selected.file.startsWith("http") || selected.file.startsWith("/")
+                        ? selected.file
+                        : `/${selected.file}`
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-zinc-500 hover:text-black dark:hover:text-white hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-2 hover:underline underline-offset-4"
                   >
-                    <span>{verifyLabel}</span>
+                    <span>{getOpenLabel(selected.file)}</span>
                     <Arrow size="xs" direction="right" />
                   </a>
+
+                  {selected.credentialUrl && (
+                    <a
+                      href={selected.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-zinc-500 hover:text-black dark:hover:text-white hover:underline underline-offset-4"
+                    >
+                      <span>{verifyLabel}</span>
+                      <Arrow size="xs" direction="right" />
+                    </a>
+                  )}
+                </div>
+
+                {items.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedIndex((selectedIndex - 1 + items.length) % items.length)
+                      }
+                      aria-label={lang === "id" ? "Sertifikat sebelumnya" : "Previous certificate"}
+                      className="flex h-8 w-10 items-center justify-center border border-zinc-300 dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                    >
+                      <Arrow size="xs" direction="left" />
+                    </button>
+                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 px-1">
+                      {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+                      {String(items.length).padStart(2, "0")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex((selectedIndex + 1) % items.length)}
+                      aria-label={lang === "id" ? "Sertifikat berikutnya" : "Next certificate"}
+                      className="flex h-8 w-10 items-center justify-center border border-zinc-300 dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                    >
+                      <Arrow size="xs" direction="right" />
+                    </button>
+                  </div>
                 )}
               </div>
-
-              {items.length > 1 && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedIndex((selectedIndex - 1 + items.length) % items.length)
-                    }
-                    aria-label={lang === "id" ? "Sertifikat sebelumnya" : "Previous certificate"}
-                    className="flex h-8 w-10 items-center justify-center border border-zinc-300 dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
-                  >
-                    <Arrow size="xs" direction="left" />
-                  </button>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400 px-1">
-                    {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-                    {String(items.length).padStart(2, "0")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex((selectedIndex + 1) % items.length)}
-                    aria-label={lang === "id" ? "Sertifikat berikutnya" : "Next certificate"}
-                    className="flex h-8 w-10 items-center justify-center border border-zinc-300 dark:border-zinc-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
-                  >
-                    <Arrow size="xs" direction="right" />
-                  </button>
-                </div>
-              )}
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

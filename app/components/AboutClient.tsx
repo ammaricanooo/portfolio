@@ -286,7 +286,7 @@ export default function AboutClient({
       gsap.fromTo(
         ".about-body",
         { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", delay: 0.25 }
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", delay: 0.25, clearProps: "transform" }
       );
     }, containerRef);
 
