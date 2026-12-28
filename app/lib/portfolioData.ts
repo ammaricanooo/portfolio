@@ -1,3 +1,4 @@
+import { DEFAULT_CONTACT_EMAIL, DEFAULT_GITHUB_USERNAME } from "./constants";
 import { WORK_PROJECTS, CERTIFICATES, type CertificateItem } from "./data";
 import { createClient, isSupabaseConfigured } from "./supabase/server";
 import type {
@@ -17,8 +18,8 @@ export const DEFAULT_PROFILE: SiteProfileSetting = {
   role_en: "Software Engineer",
   role_id: "Software Engineer",
   location: "Bogor, Indonesia",
-  email: "ammarithm@gmail.com",
-  github_username: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "ammaricanooo",
+  email: DEFAULT_CONTACT_EMAIL,
+  github_username: process.env.NEXT_PUBLIC_GITHUB_USERNAME || DEFAULT_GITHUB_USERNAME,
   api_url: "https://api.ammaricano.my.id",
   available: true,
   availability_en: "Open to work & collaboration",
@@ -98,7 +99,11 @@ export async function getProjects(): Promise<Project[]> {
       .order("display_order", { ascending: true })
       .order("year", { ascending: false });
 
-    if (error || !data || data.length === 0) return getFallbackProjects();
+    if (error) {
+      console.error("[portfolioData] getProjects query failed:", error.message);
+      return getFallbackProjects();
+    }
+    if (!data || data.length === 0) return getFallbackProjects();
 
     return data.map((row, idx) => ({
       id: String(idx + 1).padStart(2, "0"),
@@ -117,7 +122,8 @@ export async function getProjects(): Promise<Project[]> {
       desc_id: row.desc_id,
       order: row.display_order,
     }));
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getProjects unexpected error:", err);
     return getFallbackProjects();
   }
 }
@@ -138,7 +144,11 @@ export async function getCertificates(): Promise<CertificateItem[]> {
       .order("display_order", { ascending: true })
       .order("year", { ascending: false });
 
-    if (error || !data || data.length === 0) return CERTIFICATES;
+    if (error) {
+      console.error("[portfolioData] getCertificates query failed:", error.message);
+      return CERTIFICATES;
+    }
+    if (!data || data.length === 0) return CERTIFICATES;
 
     return data.map((row, idx) => ({
       id: String(idx + 1).padStart(2, "0"),
@@ -150,7 +160,8 @@ export async function getCertificates(): Promise<CertificateItem[]> {
       file: row.file_path,
       credentialUrl: row.credential_url ?? undefined,
     }));
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getCertificates unexpected error:", err);
     return CERTIFICATES;
   }
 }
@@ -165,7 +176,11 @@ export async function getExperiences(): Promise<ExperienceItem[]> {
       .select("*")
       .order("display_order", { ascending: true });
 
-    if (error || !data || data.length === 0) return FALLBACK_EXPERIENCES;
+    if (error) {
+      console.error("[portfolioData] getExperiences query failed:", error.message);
+      return FALLBACK_EXPERIENCES;
+    }
+    if (!data || data.length === 0) return FALLBACK_EXPERIENCES;
 
     return data.map((row) => ({
       id: row.id,
@@ -179,7 +194,8 @@ export async function getExperiences(): Promise<ExperienceItem[]> {
       summary_id: row.summary_id,
       display_order: row.display_order,
     }));
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getExperiences unexpected error:", err);
     return FALLBACK_EXPERIENCES;
   }
 }
@@ -195,7 +211,11 @@ export async function getProfileSetting(): Promise<SiteProfileSetting> {
       .eq("key", "profile")
       .maybeSingle();
 
-    if (error || !data?.value || typeof data.value !== "object" || Array.isArray(data.value)) {
+    if (error) {
+      console.error("[portfolioData] getProfileSetting query failed:", error.message);
+      return DEFAULT_PROFILE;
+    }
+    if (!data?.value || typeof data.value !== "object" || Array.isArray(data.value)) {
       return DEFAULT_PROFILE;
     }
 
@@ -203,7 +223,8 @@ export async function getProfileSetting(): Promise<SiteProfileSetting> {
       ...DEFAULT_PROFILE,
       ...(data.value as Partial<SiteProfileSetting>),
     };
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getProfileSetting unexpected error:", err);
     return DEFAULT_PROFILE;
   }
 }
@@ -218,9 +239,14 @@ export async function getBlogPosts(includeUnpublished = false): Promise<BlogPost
       .order("published_at", { ascending: false });
     if (!includeUnpublished) query = query.eq("published", true);
     const { data, error } = await query;
-    if (error || !data) return [];
+    if (error) {
+      console.error("[portfolioData] getBlogPosts query failed:", error.message);
+      return [];
+    }
+    if (!data) return [];
     return data as BlogPostItem[];
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getBlogPosts unexpected error:", err);
     return [];
   }
 }
@@ -235,9 +261,14 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPostItem | nu
       .eq("slug", slug)
       .eq("published", true)
       .maybeSingle();
-    if (error || !data) return null;
+    if (error) {
+      console.error("[portfolioData] getBlogPostBySlug query failed:", error.message);
+      return null;
+    }
+    if (!data) return null;
     return data as BlogPostItem;
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getBlogPostBySlug unexpected error:", err);
     return null;
   }
 }
@@ -251,9 +282,14 @@ export async function getAwards(): Promise<AwardItem[]> {
       .select("*")
       .order("display_order", { ascending: true })
       .order("year", { ascending: false });
-    if (error || !data) return [];
+    if (error) {
+      console.error("[portfolioData] getAwards query failed:", error.message);
+      return [];
+    }
+    if (!data) return [];
     return data as AwardItem[];
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getAwards unexpected error:", err);
     return [];
   }
 }
@@ -266,9 +302,14 @@ export async function getEducation(): Promise<EducationItem[]> {
       .from("education")
       .select("*")
       .order("display_order", { ascending: true });
-    if (error || !data) return [];
+    if (error) {
+      console.error("[portfolioData] getEducation query failed:", error.message);
+      return [];
+    }
+    if (!data) return [];
     return data as EducationItem[];
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getEducation unexpected error:", err);
     return [];
   }
 }
@@ -282,9 +323,14 @@ export async function getChangelog(): Promise<ChangelogItem[]> {
       .select("*")
       .order("released_at", { ascending: false })
       .order("version", { ascending: false });
-    if (error || !data) return [];
+    if (error) {
+      console.error("[portfolioData] getChangelog query failed:", error.message);
+      return [];
+    }
+    if (!data) return [];
     return data as ChangelogItem[];
-  } catch {
+  } catch (err) {
+    console.error("[portfolioData] getChangelog unexpected error:", err);
     return [];
   }
 }

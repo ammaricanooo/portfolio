@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { DEFAULT_GITHUB_USERNAME } from "../../lib/constants";
+
+const FETCH_TIMEOUT_MS = 8000;
 
 export interface GitHubRepoSummary {
   name: string;
@@ -87,6 +90,7 @@ async function fetchContributions(username: string): Promise<{
           variables: { login: username },
         }),
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       });
 
       if (gqlRes.ok) {
@@ -127,8 +131,9 @@ async function fetchContributions(username: string): Promise<{
           return { total: cal.totalContributions ?? 0, days };
         }
       }
-    } catch {
+    } catch (err) {
       // Fall through to public contributions endpoint
+      console.warn("[github] GraphQL contributions failed:", err);
     }
   }
 
@@ -136,7 +141,7 @@ async function fetchContributions(username: string): Promise<{
   try {
     const pubRes = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }
     );
     if (pubRes.ok) {
       const json = (await pubRes.json()) as {
@@ -154,15 +159,16 @@ async function fetchContributions(username: string): Promise<{
         json.total?.lastYear ?? days.reduce((sum, d) => sum + d.count, 0);
       return { total, days };
     }
-  } catch {
+  } catch (err) {
     // Graceful empty fallback
+    console.warn("[github] Public contributions fallback failed:", err);
   }
 
   return { total: 0, days: [] };
 }
 
 export async function GET() {
-  const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "ammaricanooo";
+  const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME || DEFAULT_GITHUB_USERNAME;
   const profileUrl = `https://github.com/${username}`;
 
   try {
@@ -178,18 +184,23 @@ export async function GET() {
       fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
         headers,
         next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       }),
       fetch(
         `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
         {
           headers,
           next: { revalidate: 3600 },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         }
       ),
       fetchContributions(username),
     ]);
 
     if (!userRes.ok || !reposRes.ok) {
+      console.warn(
+        `[github] REST API unavailable (user=${userRes.status}, repos=${reposRes.status})`
+      );
       return NextResponse.json<GitHubDashboardPayload>({
         available: false,
         username,
@@ -268,7 +279,8 @@ export async function GET() {
       recentRepos,
       fetchedAt: new Date().toISOString(),
     });
-  } catch {
+  } catch (err) {
+    console.warn("[github] Unexpected fetch error:", err);
     return NextResponse.json<GitHubDashboardPayload>({
       available: false,
       username,
