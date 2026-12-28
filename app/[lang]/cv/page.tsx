@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import CvClient from "../../components/CvClient";
 import {
+  getAwards,
   getCertificates,
+  getEducation,
   getExperiences,
   getProfileSetting,
   getProjects,
@@ -23,8 +25,8 @@ export async function generateMetadata({
     path: "/cv",
     title: "CV / Resume",
     description: isId
-      ? "Curriculum Vitae terbaru Ammar Abdul Malik — pengalaman, kepemimpinan, proyek pilihan, dan sertifikat."
-      : "Printable Curriculum Vitae of Ammar Abdul Malik — experience, leadership, selected projects, and certificates.",
+      ? "Curriculum Vitae ATS-friendly terbaru Ammar Abdul Malik — unduh PDF asli, pengalaman, pendidikan, proyek pilihan, penghargaan, dan sertifikat."
+      : "ATS-friendly Curriculum Vitae of Ammar Abdul Malik — download native PDF covering experience, education, projects, awards, and certificates.",
     type: "profile",
     ogLabel: "Curriculum Vitae",
     ogSubtitle: "Ammar Abdul Malik · Software Engineer",
@@ -32,18 +34,23 @@ export async function generateMetadata({
 }
 
 export default async function CvPage() {
-  const [profile, experiences, projects, certificates] = await Promise.all([
-    getProfileSetting(),
-    getExperiences(),
-    getProjects(),
-    getCertificates(),
-  ]);
+  const [profile, experiences, education, projects, awards, certificates] =
+    await Promise.all([
+      getProfileSetting(),
+      getExperiences(),
+      getEducation(),
+      getProjects(),
+      getAwards(),
+      getCertificates(),
+    ]);
 
   return (
     <CvClient
       profile={profile}
       experiences={experiences}
+      education={education}
       projects={projects}
+      awards={awards}
       certificates={certificates}
     />
   );

@@ -208,7 +208,7 @@ export const DICTIONARY = {
     },
     cv: {
       label: "/CV",
-      printBtn: "Print / Save PDF",
+      printBtn: "Download ATS PDF",
       backToAbout: "Back to About",
       summaryHeading: "Profile",
       experienceHeading: "Experience & Leadership",
@@ -464,7 +464,7 @@ export const DICTIONARY = {
     },
     cv: {
       label: "/CV",
-      printBtn: "Cetak / Simpan PDF",
+      printBtn: "Unduh PDF ATS",
       backToAbout: "Kembali ke Tentang",
       summaryHeading: "Profil",
       experienceHeading: "Pengalaman & Kepemimpinan",
