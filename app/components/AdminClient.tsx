@@ -105,10 +105,14 @@ export default function AdminClient({
   const [awSummary, setAwSummary] = useState("");
 
   // Blog form
-  const [bTitle, setBTitle] = useState("");
+  const [blogLangTab, setBlogLangTab] = useState<"en" | "id">("en");
+  const [bTitleEn, setBTitleEn] = useState("");
+  const [bTitleId, setBTitleId] = useState("");
   const [bCat, setBCat] = useState("Engineering");
-  const [bExcerpt, setBExcerpt] = useState("");
-  const [bContent, setBContent] = useState("");
+  const [bExcerptEn, setBExcerptEn] = useState("");
+  const [bExcerptId, setBExcerptId] = useState("");
+  const [bContentEn, setBContentEn] = useState("");
+  const [bContentId, setBContentId] = useState("");
 
   // New project form
   const [pTitle, setPTitle] = useState("");
@@ -792,103 +796,206 @@ export default function AdminClient({
         )}
 
         {/* ── BLOG TAB ─────────────────────────────────────────────────────── */}
-        {tab === "blog" && (
+        {tab === "blog" && (() => {
+          const isEnTab = blogLangTab === "en";
+          const activeTitle = isEnTab ? bTitleEn : bTitleId;
+          const setActiveTitle = isEnTab ? setBTitleEn : setBTitleId;
+          const activeExcerpt = isEnTab ? bExcerptEn : bExcerptId;
+          const setActiveExcerpt = isEnTab ? setBExcerptEn : setBExcerptId;
+          const activeContent = isEnTab ? bContentEn : bContentId;
+          const setActiveContent = isEnTab ? setBContentEn : setBContentId;
+          const hasEn = Boolean(bTitleEn.trim() || bContentEn.trim());
+          const hasId = Boolean(bTitleId.trim() || bContentId.trim());
+
+          const resetBlogForm = () => {
+            setEditingPostId(null);
+            setBlogLangTab("en");
+            setBTitleEn("");
+            setBTitleId("");
+            setBCat("Engineering");
+            setBExcerptEn("");
+            setBExcerptId("");
+            setBContentEn("");
+            setBContentId("");
+          };
+
+          return (
           <div className="space-y-10">
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
+                const rawTitleEn = bTitleEn.trim();
+                const rawTitleId = bTitleId.trim();
+                const rawExcerptEn = bExcerptEn.trim();
+                const rawExcerptId = bExcerptId.trim();
+                const rawContentEn = bContentEn.trim();
+                const rawContentId = bContentId.trim();
+
+                if (!rawTitleEn && !rawTitleId) {
+                  return notify("Please enter a post title in EN or ID.");
+                }
+                if (!rawContentEn && !rawContentId) {
+                  return notify("Please write article content in EN or ID.");
+                }
+
+                const titleEn = rawTitleEn || rawTitleId;
+                const titleId = rawTitleId || rawTitleEn;
+                const excerptEn = rawExcerptEn || rawExcerptId;
+                const excerptId = rawExcerptId || rawExcerptEn;
+                const contentEn = rawContentEn || rawContentId;
+                const contentId = rawContentId || rawContentEn;
+                const fallbackNotes: string[] = [];
+                if (!rawTitleEn || !rawContentEn) fallbackNotes.push("EN copied from ID");
+                if (!rawTitleId || !rawContentId) fallbackNotes.push("ID copied from EN");
+                const suffix = fallbackNotes.length > 0 ? ` (${fallbackNotes.join(", ")})` : "";
+
                 setBusy(true);
                 try {
                   const supabase = createClient();
-                  const slug = bTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `post-${Date.now()}`;
+                  const slug = titleEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `post-${Date.now()}`;
                   if (editingPostId !== null) {
                     const { data, error } = await supabase
                       .from("blog_posts")
                       .update({
-                        title_en: bTitle.trim(),
-                        title_id: bTitle.trim(),
+                        title_en: titleEn,
+                        title_id: titleId,
                         category: bCat.trim() || "Engineering",
-                        excerpt_en: bExcerpt.trim(),
-                        excerpt_id: bExcerpt.trim(),
-                        content_en: bContent.trim(),
-                        content_id: bContent.trim(),
+                        excerpt_en: excerptEn,
+                        excerpt_id: excerptId,
+                        content_en: contentEn,
+                        content_id: contentId,
                       })
                       .eq("id", editingPostId)
                       .select("*")
                       .single();
                     if (error || !data) return notify(error?.message || "Update failed.");
                     setBlog((prev) => prev.map((x) => (x.id === editingPostId ? (data as BlogPostItem) : x)));
-                    setEditingPostId(null);
-                    notify("Blog post updated.");
+                    resetBlogForm();
+                    notify(`Blog post updated.${suffix}`);
                   } else {
                     const { data, error } = await supabase
                       .from("blog_posts")
                       .insert({
                         slug,
-                        title_en: bTitle.trim(),
-                        title_id: bTitle.trim(),
+                        title_en: titleEn,
+                        title_id: titleId,
                         category: bCat.trim() || "Engineering",
-                        excerpt_en: bExcerpt.trim(),
-                        excerpt_id: bExcerpt.trim(),
-                        content_en: bContent.trim(),
-                        content_id: bContent.trim(),
+                        excerpt_en: excerptEn,
+                        excerpt_id: excerptId,
+                        content_en: contentEn,
+                        content_id: contentId,
                         published: true,
                       })
                       .select("*")
                       .single();
                     if (error || !data) return notify(error?.message || "Insert failed.");
                     setBlog((prev) => [data as BlogPostItem, ...prev]);
-                    notify("Blog post published.");
+                    resetBlogForm();
+                    notify(`Blog post published.${suffix}`);
                   }
-                  setBTitle("");
-                  setBExcerpt("");
-                  setBContent("");
                 } finally {
                   setBusy(false);
                 }
               }}
               className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
             >
-              <input required placeholder="Post Title" value={bTitle} onChange={(e) => setBTitle(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <input placeholder="Category" value={bCat} onChange={(e) => setBCat(e.target.value)} className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <input placeholder="Short excerpt" value={bExcerpt} onChange={(e) => setBExcerpt(e.target.value)} className="md:col-span-2 w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+                <div role="tablist" aria-label="Blog language" className="inline-flex border border-zinc-300 dark:border-zinc-700">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isEnTab}
+                    onClick={() => setBlogLangTab("en")}
+                    className={`px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer transition-colors ${
+                      isEnTab
+                        ? "bg-black text-white dark:bg-white dark:text-black"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                    }`}
+                  >
+                    EN · English {hasEn ? "●" : "○"}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={!isEnTab}
+                    onClick={() => setBlogLangTab("id")}
+                    className={`px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest border-l border-zinc-300 dark:border-zinc-700 cursor-pointer transition-colors ${
+                      !isEnTab
+                        ? "bg-black text-white dark:bg-white dark:text-black"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                    }`}
+                  >
+                    ID · Indonesia {hasId ? "●" : "○"}
+                  </button>
+                </div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                  {isEnTab ? "Editing English version" : "Mengedit versi Bahasa Indonesia"}
+                </p>
+              </div>
+
+              <input
+                placeholder={isEnTab ? "Post Title (English)" : "Judul Artikel (Bahasa Indonesia)"}
+                value={activeTitle}
+                onChange={(e) => setActiveTitle(e.target.value)}
+                className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm"
+              />
+              <input
+                placeholder="Category"
+                value={bCat}
+                onChange={(e) => setBCat(e.target.value)}
+                className="w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm"
+              />
+              <input
+                placeholder={isEnTab ? "Short excerpt (English)" : "Ringkasan singkat (Bahasa Indonesia)"}
+                value={activeExcerpt}
+                onChange={(e) => setActiveExcerpt(e.target.value)}
+                className="md:col-span-2 w-full min-w-0 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm"
+              />
               <div className="md:col-span-2 min-w-0">
                 <RichMarkdownEditor
-                  required
-                  value={bContent}
-                  onChange={setBContent}
-                  placeholder="Write your article using Markdown or the toolbar above..."
+                  value={activeContent}
+                  onChange={setActiveContent}
+                  placeholder={
+                    isEnTab
+                      ? "Write the English article using Markdown or the toolbar above..."
+                      : "Tulis artikel Bahasa Indonesia menggunakan Markdown atau toolbar di atas..."
+                  }
                   rows={12}
                 />
               </div>
-              <div className="md:col-span-2 flex justify-end gap-3">
-                {editingPostId !== null && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingPostId(null);
-                      setBTitle("");
-                      setBExcerpt("");
-                      setBContent("");
-                    }}
-                    className="border border-zinc-300 dark:border-zinc-700 px-4 py-2 font-mono text-[10px] uppercase tracking-widest cursor-pointer"
-                  >
-                    Cancel
+              <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono text-[10px] text-zinc-500">
+                  Blank language fields fall back to the filled language on save.
+                </p>
+                <div className="flex gap-3">
+                  {editingPostId !== null && (
+                    <button
+                      type="button"
+                      onClick={resetBlogForm}
+                      className="border border-zinc-300 dark:border-zinc-700 px-4 py-2 font-mono text-[10px] uppercase tracking-widest cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  )}
+                  <button type="submit" disabled={busy} className="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer">
+                    {editingPostId !== null ? "Update Post" : "Publish Post"}
                   </button>
-                )}
-                <button type="submit" disabled={busy} className="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer">
-                  {editingPostId !== null ? "Update Post" : "Publish Post"}
-                </button>
+                </div>
               </div>
             </form>
 
             <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
-              {blog.map((post) => (
+              {blog.map((post) => {
+                const isBilingual = post.title_en !== post.title_id || post.content_en !== post.content_id;
+                return (
                 <div key={post.id} className="py-4 flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                  <div className="space-y-0.5">
                     <p className="font-serif text-lg uppercase">{post.title_en}</p>
+                    {post.title_id && post.title_id !== post.title_en && (
+                      <p className="font-serif text-sm text-zinc-500">{post.title_id}</p>
+                    )}
                     <p className="font-mono text-[11px] text-zinc-500">
-                      {post.category} · {post.published ? "PUBLISHED" : "DRAFT"}
+                      {post.category} · {post.published ? "PUBLISHED" : "DRAFT"} · {isBilingual ? "EN + ID" : "SAME EN/ID"}
                     </p>
                   </div>
                   <div className="flex gap-2 font-mono text-[10px] uppercase">
@@ -896,10 +1003,14 @@ export default function AdminClient({
                       type="button"
                       onClick={() => {
                         setEditingPostId(post.id);
-                        setBTitle(post.title_en);
+                        setBlogLangTab("en");
+                        setBTitleEn(post.title_en);
+                        setBTitleId(post.title_id);
                         setBCat(post.category);
-                        setBExcerpt(post.excerpt_en);
-                        setBContent(post.content_en);
+                        setBExcerptEn(post.excerpt_en);
+                        setBExcerptId(post.excerpt_id);
+                        setBContentEn(post.content_en);
+                        setBContentId(post.content_id);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                       className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer"
@@ -937,10 +1048,12 @@ export default function AdminClient({
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {/* ── EDUCATION TAB ────────────────────────────────────────────────── */}
         {tab === "education" && (
