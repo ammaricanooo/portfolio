@@ -14,8 +14,8 @@ export async function generateMetadata({
     path: "/about",
     title: isId ? "Tentang" : "About",
     description: isId
-      ? "Mengenal Ammar Abdul Malik — Software Engineer asal Bogor, Indonesia dengan keahlian pengembangan web full-stack, Laravel, Next.js, dan arsitektur backend."
-      : "Learn about Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia specializing in full-stack web development, Laravel, Next.js, and backend architecture.",
+      ? "Mengenal Ammar Abdul Malik, Software Engineer asal Bogor, Indonesia dengan keahlian pengembangan web full-stack, Laravel, Next.js, dan arsitektur backend."
+      : "Learn about Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia specializing in full-stack web development, Laravel, Next.js, and backend architecture.",
     type: "profile",
     ogLabel: isId ? "Profil" : "About",
     ogSubtitle: isId

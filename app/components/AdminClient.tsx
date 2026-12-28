@@ -979,7 +979,7 @@ export default function AdminClient({
             >
               <input required placeholder="School / University" value={eduSchool} onChange={(e) => setEduSchool(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input required placeholder="Major / Degree" value={eduDegEn} onChange={(e) => setEduDegEn(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <input required placeholder="Period (e.g. 2023 — 2026)" value={eduPeriod} onChange={(e) => setEduPeriod(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <input required placeholder="Period (e.g. 2023 - 2026)" value={eduPeriod} onChange={(e) => setEduPeriod(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input placeholder="Notes" value={eduNotesEn} onChange={(e) => setEduNotesEn(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <div className="md:col-span-2 flex justify-end">
                 <button type="submit" disabled={busy} className="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[10px] uppercase tracking-widest cursor-pointer">
@@ -1138,7 +1138,7 @@ export default function AdminClient({
                 <div key={entry.id} className="py-4 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="font-serif text-lg uppercase">
-                      {entry.version} — {entry.title_en}
+                      {entry.version} - {entry.title_en}
                     </p>
                     <p className="font-mono text-[11px] text-zinc-500">
                       {entry.released_at} · {entry.changes_en.length} items

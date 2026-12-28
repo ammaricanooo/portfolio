@@ -14,8 +14,8 @@ export async function generateMetadata({
     path: "/work",
     title: isId ? "Karya & Proyek" : "Work & Projects",
     description: isId
-      ? "Daftar proyek dan karya pilihan Ammar Abdul Malik — sistem web full-stack, arsitektur backend, dan aplikasi digital modern."
-      : "Selected projects by Ammar Abdul Malik — full-stack web applications, backend architectures, and modern digital products.",
+      ? "Daftar proyek dan karya pilihan Ammar Abdul Malik: sistem web full-stack, arsitektur backend, dan aplikasi digital modern."
+      : "Selected projects by Ammar Abdul Malik: full-stack web applications, backend architectures, and modern digital products.",
     ogLabel: isId ? "Proyek" : "Work Index",
     ogSubtitle: isId
       ? "Kumpulan Aplikasi Web, Backend & Open Source"

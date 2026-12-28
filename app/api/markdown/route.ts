@@ -76,29 +76,29 @@ export async function GET(request: Request) {
 
     return respond(
       [
-        `# ${profile.name} — ${isId ? profile.role_id : profile.role_en}`,
+        `# ${profile.name} | ${isId ? profile.role_id : profile.role_en}`,
         "",
         `${profile.location} · ${profile.email} · https://github.com/${profile.github_username}`,
         "",
         "## Experience & Leadership",
         ...experiences.flatMap((e) => [
-          `### ${isId ? e.role_id : e.role_en} — ${e.organization} (${e.period})`,
+          `### ${isId ? e.role_id : e.role_en} · ${e.organization} (${e.period})`,
           isId ? e.summary_id : e.summary_en,
           "",
         ]),
         "## Education",
         ...education.flatMap((e) => [
-          `- **${e.school}** (${e.period}) — ${isId ? e.degree_id : e.degree_en}`,
+          `- **${e.school}** (${e.period}): ${isId ? e.degree_id : e.degree_en}`,
         ]),
         "",
         "## Awards",
-        ...awards.map((a) => `- **${isId ? a.title_id : a.title_en}** — ${a.issuer} (${a.year})`),
+        ...awards.map((a) => `- **${isId ? a.title_id : a.title_en}** · ${a.issuer} (${a.year})`),
         "",
         "## Projects",
-        ...projects.slice(0, 6).map((p) => `- **${p.title}** (${p.year}) — ${p.tech}`),
+        ...projects.slice(0, 6).map((p) => `- **${p.title}** (${p.year}): ${p.tech}`),
         "",
         "## Certificates",
-        ...certificates.map((c) => `- **${isId ? c.title_id || c.title : c.title_en || c.title}** — ${c.issuer} (${c.year})`),
+        ...certificates.map((c) => `- **${isId ? c.title_id || c.title : c.title_en || c.title}** · ${c.issuer} (${c.year})`),
       ].join("\n")
     );
   }

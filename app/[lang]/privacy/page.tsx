@@ -268,8 +268,8 @@ export default async function PrivacyPage({
                   </li>
                   <li>
                     {isId
-                      ? "Memahami performa dan statistik kunjungan secara agregat — hanya apabila Anda secara eksplisit menyetujui analitik opsional."
-                      : "Understanding aggregate traffic and content performance — solely when you explicitly opt in to optional analytics."}
+                      ? "Memahami performa dan statistik kunjungan secara agregat, hanya apabila Anda secara eksplisit menyetujui analitik opsional."
+                      : "Understanding aggregate traffic and content performance, solely when you explicitly opt in to optional analytics."}
                   </li>
                 </ul>
               </section>
@@ -332,8 +332,8 @@ export default async function PrivacyPage({
                 </h2>
                 <p className="text-zinc-600 dark:text-zinc-400">
                   {isId
-                    ? "Autentikasi GitHub dan Google pada halaman Buku Tamu dilakukan melalui protokol OAuth standar sehingga kami tidak pernah melihat atau menyimpan kata sandi akun Anda. Hanya informasi profil publik (nama, username jika tersedia, dan tautan avatar) yang ditampilkan bersama pesan yang Anda kirim — alamat email Anda tidak pernah dipublikasikan."
-                    : "GitHub and Google sign-in on the Guestbook use standard OAuth authentication, meaning we never see or store your account password. Only public profile fields (display name, handle when available, and avatar URL) appear alongside entries you submit — your email address is never made public."}
+                    ? "Autentikasi GitHub dan Google pada halaman Buku Tamu dilakukan melalui protokol OAuth standar sehingga kami tidak pernah melihat atau menyimpan kata sandi akun Anda. Hanya informasi profil publik (nama, username jika tersedia, dan tautan avatar) yang ditampilkan bersama pesan yang Anda kirim. Alamat email Anda tidak pernah dipublikasikan."
+                    : "GitHub and Google sign-in on the Guestbook use standard OAuth authentication, meaning we never see or store your account password. Only public profile fields (display name, handle when available, and avatar URL) appear alongside entries you submit. Your email address is never made public."}
                 </p>
                 <p className="text-zinc-600 dark:text-zinc-400">
                   {isId

@@ -152,7 +152,7 @@ export default async function TermsPage({
           id: "conduct",
           title: "Acceptable Use",
           paragraphs: [
-            "You agree to use site features — including the Contact form and Guestbook — lawfully and respectfully. Prohibited behavior includes spam, phishing, malicious payloads, unauthorized vulnerability testing, aggressive scraping that degrades availability, and impersonation.",
+            "You agree to use site features, including the Contact form and Guestbook, lawfully and respectfully. Prohibited behavior includes spam, phishing, malicious payloads, unauthorized vulnerability testing, aggressive scraping that degrades availability, and impersonation.",
           ],
         },
         {

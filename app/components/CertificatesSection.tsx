@@ -384,7 +384,7 @@ export default function CertificatesSection({
                     }
                   }}
                   className="relative aspect-[1.414/1] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 cursor-pointer focus:outline-none"
-                  aria-label={`${title} — Preview`}
+                  aria-label={`${title} - Preview`}
                 >
                   <CertificateImage
                     file={fileUrl}

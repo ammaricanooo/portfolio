@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Ammar Abdul Malik",
   },
   description:
-    "Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia. Building web systems, robust backends, and modern applications with Next.js, Laravel, and TypeScript.",
+    "Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia. Building web systems, robust backends, and modern applications with Next.js, Laravel, and TypeScript.",
   keywords: [
     "Ammar Abdul Malik",
     "ammaricano",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   alternates: {
     types: {
       "application/rss+xml": [
-        { url: "/feed.xml", title: "Ammar Abdul Malik — Blog RSS Feed" },
+        { url: "/feed.xml", title: "Ammar Abdul Malik | Blog RSS Feed" },
       ],
     },
   },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: SITE_NAME,
     description:
-      "Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia. Specializing in full-stack web development with Next.js, Laravel, and Node.js.",
+      "Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia. Specializing in full-stack web development with Next.js, Laravel, and Node.js.",
     images: [
       {
         url: "/og-image",
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@ammaricano",
-    title: "Ammar Abdul Malik — Software Engineer",
+    title: "Ammar Abdul Malik | Software Engineer",
     description:
-      "Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia. Specializing in full-stack web development with Next.js, Laravel, and Node.js.",
+      "Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia. Specializing in full-stack web development with Next.js, Laravel, and Node.js.",
     creator: "@ammaricano",
     images: ["/og-image"],
   },

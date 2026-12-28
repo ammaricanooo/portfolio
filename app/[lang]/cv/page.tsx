@@ -25,8 +25,8 @@ export async function generateMetadata({
     path: "/cv",
     title: "CV / Resume",
     description: isId
-      ? "Curriculum Vitae ATS-friendly terbaru Ammar Abdul Malik — unduh PDF asli, pengalaman, pendidikan, proyek pilihan, penghargaan, dan sertifikat."
-      : "ATS-friendly Curriculum Vitae of Ammar Abdul Malik — download native PDF covering experience, education, projects, awards, and certificates.",
+      ? "Curriculum Vitae ATS-friendly terbaru Ammar Abdul Malik. Unduh PDF asli berisi pengalaman, pendidikan, proyek pilihan, penghargaan, dan sertifikat."
+      : "ATS-friendly Curriculum Vitae of Ammar Abdul Malik. Download native PDF covering experience, education, projects, awards, and certificates.",
     type: "profile",
     ogLabel: "Curriculum Vitae",
     ogSubtitle: "Ammar Abdul Malik · Software Engineer",

@@ -25,7 +25,7 @@ export async function GET() {
     ]);
 
   const lines: string[] = [
-    `# ${profile.name} (${profile.handle}) — Full Context`,
+    `# ${profile.name} (${profile.handle}) | Full Context`,
     "",
     `> ${profile.role_en} rooted in ${profile.location}. Email: ${profile.email}`,
     "",
@@ -52,7 +52,7 @@ export async function GET() {
     ]),
     `## Experience & Leadership`,
     ...experiences.flatMap((e) => [
-      `### ${e.role_en} — ${e.organization} (${e.period})`,
+      `### ${e.role_en} · ${e.organization} (${e.period})`,
       `${e.location} · ${e.kind}`,
       "",
       e.summary_en,
@@ -68,11 +68,11 @@ export async function GET() {
     ]),
     `## Awards & Honors`,
     ...awards.flatMap((aw) => [
-      `- **${aw.title_en}** — ${aw.issuer} (${aw.year}, ${aw.level}): ${aw.summary_en}`,
+      `- **${aw.title_en}** · ${aw.issuer} (${aw.year}, ${aw.level}): ${aw.summary_en}`,
     ]),
     "",
     `## Certificates (${certificates.length})`,
-    ...certificates.map((c) => `- **${c.title_en || c.title}** — ${c.issuer} (${c.year})`),
+    ...certificates.map((c) => `- **${c.title_en || c.title}** · ${c.issuer} (${c.year})`),
     "",
     `## Writing / Blog (${posts.length})`,
     ...posts.flatMap((post) => [
@@ -85,7 +85,7 @@ export async function GET() {
     ]),
     `## Changelog`,
     ...changelog.flatMap((entry) => [
-      `### ${entry.version} — ${entry.title_en} (${entry.released_at})`,
+      `### ${entry.version}: ${entry.title_en} (${entry.released_at})`,
       ...entry.changes_en.map((c) => `- ${c}`),
       "",
     ]),

@@ -259,7 +259,7 @@ export default function CvClient({
                     <strong className="font-medium">
                       {isId ? cert.title_id || cert.title : cert.title_en || cert.title}
                     </strong>{" "}
-                    <span className="text-zinc-500 dark:text-zinc-400">— {cert.issuer}</span>
+                    <span className="text-zinc-500 dark:text-zinc-400">· {cert.issuer}</span>
                   </span>
                   <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0 tabular-nums">
                     {cert.year}

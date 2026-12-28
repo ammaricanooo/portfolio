@@ -7,7 +7,7 @@ export const SITE_URL =
     ? rawEnvUrl
     : "https://ammaricano.id";
 
-export const SITE_NAME = "Ammar Abdul Malik — Software Engineer";
+export const SITE_NAME = "Ammar Abdul Malik | Software Engineer";
 
 export function buildOgImageUrl(options?: {
   title?: string;
@@ -61,7 +61,7 @@ export function buildPageMetadata({
   const isId = safeLang === "id";
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
   const url = `${SITE_URL}/${safeLang}${normalizedPath}`;
-  const ogTitle = absoluteTitle ? title : `${title} — Ammar Abdul Malik`;
+  const ogTitle = absoluteTitle ? title : `${title} | Ammar Abdul Malik`;
   const ogImage = image || buildOgImageUrl({ title, label: ogLabel, subtitle: ogSubtitle });
   const alt = imageAlt || ogTitle;
 

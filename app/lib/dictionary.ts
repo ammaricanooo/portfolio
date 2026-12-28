@@ -62,9 +62,9 @@ export const DICTIONARY = {
     home: {
       role: "Software Engineer",
       heroText:
-        "Software engineer rooted in Bogor, Indonesia. Exploring modern web architecture, robust backend systems, and intuitive digital experiences — turning logic, clean code, and creative problem solving into real-world solutions that matter.",
+        "Software engineer rooted in Bogor, Indonesia. Exploring modern web architecture, robust backend systems, and intuitive digital experiences, turning logic, clean code, and creative problem solving into real-world solutions that matter.",
       aboutText:
-        "Hi, I'm Ammar. A Software Engineer based in Bogor, Indonesia. From crafting public service web platforms with Laravel and Next.js to building high-performance backend systems and interactive web applications — I believe great software isn't just about how complex your code is, but how reliably and elegantly it solves real problems for people.",
+        "Hi, I'm Ammar. A Software Engineer based in Bogor, Indonesia. From crafting public service web platforms with Laravel and Next.js to building high-performance backend systems and interactive web applications. I believe great software isn't just about how complex your code is, but how reliably and elegantly it solves real problems for people.",
       marquee1: [
         "Full-Stack Web Development",
         "Modern Web Architecture",
@@ -92,7 +92,7 @@ export const DICTIONARY = {
       workLabel: "(Projects / '23–'26)",
       contactHeading: "Let's Have ",
       contactEmphasis: " a Chat",
-      contactBody: "Whether it's an idea or just a hello — my inbox is open.",
+      contactBody: "Whether it's an idea or just a hello, my inbox is open.",
       contactBtn: "Get in Touch",
       copyEmail: "Copy Email",
       emailCopied: "Email Copied",
@@ -115,9 +115,9 @@ export const DICTIONARY = {
       heroTitle: "Software Engineer",
       journeyHeading: "A Journey of Progression",
       journeyParagraphs: [
-        "My passion for technology sparked at age nine after watching 'Who Am I' — captivated by how lines of code typed into a screen could move and interact with the world. Growing up in Cikaret, Bogor, in a humble family, resources were limited. Working with an old, modest computer in the quiet corner of my room, I taught myself programming from the ground up, turning technical hurdles into resilience and a relentless drive to learn.",
-        "That self-taught foundation met real-world responsibility during my internship at Diskominfo Kota Bogor (E-Government), where I developed web systems with Laravel to serve municipal public needs. Concurrently, through the Champion Ambassador Project (CAP) Fase II, I pushed past social anxiety, mastered emotional resilience, and cultivated leadership skills — learning to communicate complex ideas and collaborate effectively across diverse teams.",
-        "Throughout my journey, I have focused on engineering dependable, user-centered software — from full-stack platforms to scalable APIs. Guided by the principle 'Bermimpilah setinggi langit, agar jika terjatuh tetap berada di antara bintang,' I continuously sharpen my craftsmanship to build systems that don't just work cleanly, but bring meaningful value to everyday life.",
+        "My passion for technology sparked at age nine after watching 'Who Am I', captivated by how lines of code typed into a screen could move and interact with the world. Growing up in Cikaret, Bogor, in a humble family, resources were limited. Working with an old, modest computer in the quiet corner of my room, I taught myself programming from the ground up, turning technical hurdles into resilience and a relentless drive to learn.",
+        "That self-taught foundation met real-world responsibility during my internship at Diskominfo Kota Bogor (E-Government), where I developed web systems with Laravel to serve municipal public needs. Concurrently, through the Champion Ambassador Project (CAP) Fase II, I pushed past social anxiety, mastered emotional resilience, and cultivated leadership skills while learning to communicate complex ideas and collaborate effectively across diverse teams.",
+        "Throughout my journey, I have focused on engineering dependable, user-centered software, from full-stack platforms to scalable APIs. Guided by the principle 'Bermimpilah setinggi langit, agar jika terjatuh tetap berada di antara bintang,' I continuously sharpen my craftsmanship to build systems that don't just work cleanly, but bring meaningful value to everyday life.",
       ],
       techHeading:
         "In my engineering process, I believe technology should solve real problems without unnecessary complexity. From full-stack web platforms and backend APIs to modern frontend architectures, I selectively choose modern tools that deliver reliable performance and meaningful impact.",
@@ -155,7 +155,7 @@ export const DICTIONARY = {
         "Outside the terminal and coding environments, I unwind with upbeat Pop tracks and playlist rhythms that keep my focus sharp during long engineering sessions. When I need a creative reset, you'll find me rewatching high-octane action-thriller films the very genre that first sparked my curiosity in programming years ago.",
       interestP2:
         "Staying active and balanced is just as essential. I love hitting the badminton court for a fast-paced rally with friends, reading modern software engineering trends, and exploring innovative digital products. Balancing physical activity, music, and quiet problem solving keeps my mind grounded and creative.",
-      ctaHeading: "From Clean Architecture to Scalable Web Systems — Let's Build Together.",
+      ctaHeading: "From Clean Architecture to Scalable Web Systems. Let's Build Together.",
       ctaBtn: "Contact Me",
     },
     work: {
@@ -176,7 +176,7 @@ export const DICTIONARY = {
       searchPlaceholder: "Search title, stack, or description...",
       sortFeatured: "Featured",
       sortNewest: "Newest",
-      sortAZ: "A — Z",
+      sortAZ: "A - Z",
       viewList: "List",
       viewGrid: "Grid",
       statusLive: "Live",
@@ -191,7 +191,7 @@ export const DICTIONARY = {
     dashboard: {
       label: "/04 Dashboard",
       title: "Engineering Metrics",
-      sub: "Live GitHub profile metrics & portfolio inventory — zero fabricated stats.",
+      sub: "Live GitHub profile metrics & portfolio inventory, with zero fabricated stats.",
       githubSection: "GitHub Activity",
       publicRepos: "Public Repos",
       followers: "Followers",
@@ -219,7 +219,7 @@ export const DICTIONARY = {
     guestbook: {
       label: "/05 Guestbook",
       title: "Guestbook",
-      sub: "Leave a note, feedback, or quick hello — synced live.",
+      sub: "Leave a note, feedback, or quick hello, synced live.",
       signInPrompt: "Sign in with GitHub or Google to leave a message or reply to a thread.",
       signInGithub: "Continue with GitHub",
       signInGoogle: "Continue with Google",
@@ -284,7 +284,7 @@ export const DICTIONARY = {
       },
     },
     footer: {
-      rights: "© 2026 — Ammar Abdul Malik",
+      rights: "© 2026 Ammar Abdul Malik",
       city: "Bogor, Indonesia",
       backToTop: "Back to Top",
       exploreHeading: "Explore",
@@ -318,9 +318,9 @@ export const DICTIONARY = {
     home: {
       role: "Software Engineer",
       heroText:
-        "Software engineer asal Bogor, Indonesia. Mengeksplorasi arsitektur web modern, sistem backend yang tangguh, dan pengalaman digital yang mulus — mengubah logika, kode bersih, dan semangat belajar menjadi solusi nyata yang berdampak.",
+        "Software engineer asal Bogor, Indonesia. Mengeksplorasi arsitektur web modern, sistem backend yang tangguh, dan pengalaman digital yang mulus, mengubah logika, kode bersih, dan semangat belajar menjadi solusi nyata yang berdampak.",
       aboutText:
-        "Halo, saya Ammar. Seorang Software Engineer asal Bogor, Indonesia. Dari merancang platform web layanan publik dengan Laravel dan Next.js hingga membangun API berkinerja tinggi serta aplikasi web interaktif — saya percaya perangkat lunak yang hebat bukan sekadar seberapa rumit baris kode yang dibuat, melainkan seberapa andal dan elegan solusinya dalam membantu sesama.",
+        "Halo, saya Ammar. Seorang Software Engineer asal Bogor, Indonesia. Dari merancang platform web layanan publik dengan Laravel dan Next.js hingga membangun API berkinerja tinggi serta aplikasi web interaktif. Saya percaya perangkat lunak yang hebat bukan sekadar seberapa rumit baris kode yang dibuat, melainkan seberapa andal dan elegan solusinya dalam membantu sesama.",
       marquee1: [
         "Pengembangan Web Full-Stack",
         "Arsitektur Web Modern",
@@ -348,7 +348,7 @@ export const DICTIONARY = {
       workLabel: "(Proyek / '23–'26)",
       contactHeading: "Mari",
       contactEmphasis: " Berbincang",
-      contactBody: "Ada ide proyek atau sekadar ingin menyapa — pintu surel saya selalu terbuka.",
+      contactBody: "Ada ide proyek atau sekadar ingin menyapa? Pintu surel saya selalu terbuka.",
       contactBtn: "Hubungi Saya",
       copyEmail: "Salin Email",
       emailCopied: "Email Tersalin",
@@ -371,9 +371,9 @@ export const DICTIONARY = {
       heroTitle: "Terus Bertumbuh",
       journeyHeading: "Perjalanan Bertumbuh",
       journeyParagraphs: [
-        "Ketertarikan saya pada dunia teknologi terpantik sejak usia sembilan tahun setelah menonton film 'Who Am I' — terpesona melihat bagaimana baris kode di layar dapat menggerakkan sistem nyata. Tumbuh besar di Cikaret, Bogor, dalam keluarga bersahaja, fasilitas sangatlah terbatas. Dengan komputer tua di sudut kamar, saya belajar pemrograman secara otodidak dari nol, mengubah keterbatasan menjadi ketangguhan dan tekad untuk terus belajar.",
+        "Ketertarikan saya pada dunia teknologi terpantik sejak usia sembilan tahun setelah menonton film 'Who Am I', terpesona melihat bagaimana baris kode di layar dapat menggerakkan sistem nyata. Tumbuh besar di Cikaret, Bogor, dalam keluarga bersahaja, fasilitas sangatlah terbatas. Dengan komputer tua di sudut kamar, saya belajar pemrograman secara otodidak dari nol, mengubah keterbatasan menjadi ketangguhan dan tekad untuk terus belajar.",
         "Fondasi belajar mandiri tersebut menemukan ruang tanggung jawab nyata saat magang di Diskominfo Kota Bogor (E-Government), di mana saya mengembangkan sistem web berbasis Laravel untuk melayani kebutuhan publik. Di saat bersamaan, melalui Champion Ambassador Project (CAP) Fase II, saya belajar menembus kecemasan sosial, mematangkan emosi, serta mengasah kepemimpinan dan komunikasi lintas tim.",
-        "Sepanjang perjalanan ini, fokus saya tertuju pada perancangan software yang andal dan berpusat pada pengguna — mulai dari aplikasi web full-stack hingga arsitektur backend yang skalabel. Berpegang pada prinsip 'Bermimpilah setinggi langit, sehingga jika terjatuh engkau tetap berada di antara bintang-bintang,' saya terus mengasah keahlian rekayasa perangkat lunak untuk menghasilkan karya yang memberi nilai nyata bagi kehidupan.",
+        "Sepanjang perjalanan ini, fokus saya tertuju pada perancangan software yang andal dan berpusat pada pengguna, mulai dari aplikasi web full-stack hingga arsitektur backend yang skalabel. Berpegang pada prinsip 'Bermimpilah setinggi langit, sehingga jika terjatuh engkau tetap berada di antara bintang-bintang,' saya terus mengasah keahlian rekayasa perangkat lunak untuk menghasilkan karya yang memberi nilai nyata bagi kehidupan.",
       ],
       techHeading:
         "Dalam proses rekayasa perangkat lunak, saya percaya teknologi harus memecahkan masalah nyata tanpa kerumitan yang tak perlu. Dari platform web full-stack dan API backend hingga arsitektur frontend modern, saya memilih teknologi yang memberikan keandalan serta dampak nyata.",
@@ -408,10 +408,10 @@ export const DICTIONARY = {
       certificatesClose: "Tutup",
       interestHeading: "Minat Personal",
       interestP1:
-        "Di luar baris perintah terminal dan kode program, saya melepas penat dengan alunan musik Pop yang menjaga fokus tetap tajam saat sesi koding panjang. Ketika butuh penyegaran ide, saya kerap menonton kembali film-film aksi-thriller — genre yang pertama kali memantik rasa penasaran saya pada dunia koding bertahun-tahun silam.",
+        "Di luar baris perintah terminal dan kode program, saya melepas penat dengan alunan musik Pop yang menjaga fokus tetap tajam saat sesi koding panjang. Ketika butuh penyegaran ide, saya kerap menonton kembali film-film aksi-thriller, genre yang pertama kali memantik rasa penasaran saya pada dunia koding bertahun-tahun silam.",
       interestP2:
         "Menjaga tubuh tetap aktif dan seimbang juga sangat krusial bagi saya. Saya gemar bermain badminton bersama teman-teman, membaca perkembangan tren arsitektur software terbaru, dan mengeksplorasi ide-ide produk digital baru. Keseimbangan antara aktivitas fisik, musik, dan pemecahan logika membuat pikiran tetap jernih dan kreatif.",
-      ctaHeading: "Dari Arsitektur Bersih Hingga Sistem Web Skalabel — Mari Berkarya Bersama.",
+      ctaHeading: "Dari Arsitektur Bersih Hingga Sistem Web Skalabel. Mari Berkarya Bersama.",
       ctaBtn: "Hubungi Saya",
     },
     work: {
@@ -432,7 +432,7 @@ export const DICTIONARY = {
       searchPlaceholder: "Cari judul, stack, atau deskripsi...",
       sortFeatured: "Unggulan",
       sortNewest: "Terbaru",
-      sortAZ: "A — Z",
+      sortAZ: "A - Z",
       viewList: "List",
       viewGrid: "Grid",
       statusLive: "Live",
@@ -447,7 +447,7 @@ export const DICTIONARY = {
     dashboard: {
       label: "/04 Dashboard",
       title: "Metrik Engineering",
-      sub: "Metrik GitHub publik secara live & inventaris portofolio — tanpa angka fiktif.",
+      sub: "Metrik GitHub publik secara live & inventaris portofolio, tanpa angka fiktif.",
       githubSection: "Aktivitas GitHub",
       publicRepos: "Repo Publik",
       followers: "Pengikut",
@@ -475,7 +475,7 @@ export const DICTIONARY = {
     guestbook: {
       label: "/05 Buku Tamu",
       title: "Buku Tamu",
-      sub: "Tinggalkan pesan, saran, atau sapaan singkat — tersinkron langsung.",
+      sub: "Tinggalkan pesan, saran, atau sapaan singkat, tersinkron langsung.",
       signInPrompt: "Masuk dengan GitHub atau Google untuk menulis pesan atau membalas thread.",
       signInGithub: "Lanjut dengan GitHub",
       signInGoogle: "Lanjut dengan Google",
@@ -540,7 +540,7 @@ export const DICTIONARY = {
       },
     },
     footer: {
-      rights: "© 2026 — Ammar Abdul Malik",
+      rights: "© 2026 Ammar Abdul Malik",
       city: "Bogor, Indonesia",
       backToTop: "Kembali ke Atas",
       exploreHeading: "Jelajahi",

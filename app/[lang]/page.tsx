@@ -16,11 +16,11 @@ export async function generateMetadata({
   return buildPageMetadata({
     lang,
     path: "",
-    title: isId ? "Ammar Abdul Malik — Software Engineer" : SITE_NAME,
+    title: isId ? "Ammar Abdul Malik | Software Engineer" : SITE_NAME,
     absoluteTitle: true,
     description: isId
-      ? "Portofolio resmi Ammar Abdul Malik — Software Engineer berbasis di Bogor, Indonesia. Membangun aplikasi web full-stack, backend tangguh, dan sistem modern dengan Next.js, Laravel, dan TypeScript."
-      : "Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia. Building web systems, robust backends, and modern applications with Next.js, Laravel, and TypeScript.",
+      ? "Portofolio resmi Ammar Abdul Malik, Software Engineer berbasis di Bogor, Indonesia. Membangun aplikasi web full-stack, backend tangguh, dan sistem modern dengan Next.js, Laravel, dan TypeScript."
+      : "Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia. Building web systems, robust backends, and modern applications with Next.js, Laravel, and TypeScript.",
   });
 }
 

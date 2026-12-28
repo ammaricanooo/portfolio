@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ammar Abdul Malik — Software Engineer",
+    name: "Ammar Abdul Malik | Software Engineer",
     short_name: "ammaricano",
     description:
-      "Portfolio of Ammar Abdul Malik — Software Engineer based in Bogor, Indonesia building web systems, backends, and modern applications.",
+      "Portfolio of Ammar Abdul Malik, Software Engineer based in Bogor, Indonesia building web systems, backends, and modern applications.",
     start_url: "/en",
     display: "standalone",
     background_color: "#000000",

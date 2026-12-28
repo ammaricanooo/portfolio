@@ -472,7 +472,7 @@ export default function AboutClient({
                 <div data-reveal="blur" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                   <div className="space-y-4 max-w-2xl">
                     <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                      {`/00-1 — ${lang === "id" ? "Ringkasan Profil" : "Profile Overview"}`}
+                      {`/00-1 · ${lang === "id" ? "Ringkasan Profil" : "Profile Overview"}`}
                     </p>
                     <p className="text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
                       {dict.home.aboutText}

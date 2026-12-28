@@ -299,7 +299,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
               {dict.nav.navigation}
             </p>
             <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              01 — 09
+              01 - 09
             </p>
           </div>
 
