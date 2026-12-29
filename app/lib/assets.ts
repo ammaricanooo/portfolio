@@ -1,4 +1,4 @@
-export type AssetFolder = "projects" | "certificates";
+export type AssetFolder = "projects" | "certificates" | "blog";
 
 export const R2_ASSET_ROUTE_PREFIX = "/api/assets/";
 export const R2_PORTFOLIO_PREFIX = "portfolio";
@@ -34,14 +34,14 @@ export function sanitizeAssetFilename(filename: string): string {
 }
 
 /**
- * Strictly restricts proxied R2 keys to portfolio/projects/<file> or portfolio/certificates/<file>
+ * Strictly restricts proxied R2 keys to portfolio/(projects|certificates|blog)/<file>
  * so other private files on the R2 endpoint (e.g. backups) can never be accessed through this app.
  */
 export function validatePortfolioAssetSegments(segments: string[]): string | null {
   if (segments.length !== 3) return null;
   const [root, folder, filename] = segments;
   if (root !== R2_PORTFOLIO_PREFIX) return null;
-  if (folder !== "projects" && folder !== "certificates") return null;
+  if (folder !== "projects" && folder !== "certificates" && folder !== "blog") return null;
   if (!filename || filename === "." || filename === ".." || filename.length > 180) return null;
   if (!SAFE_FILENAME_RE.test(filename)) return null;
   return `${root}/${folder}/${filename}`;

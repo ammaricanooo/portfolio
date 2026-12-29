@@ -1,11 +1,18 @@
 import type { ReactNode } from "react";
+import { resolveAssetUrl } from "../lib/assets";
 
 interface MarkdownContentProps {
   content: string;
+  allowBlobImages?: boolean;
 }
 
 function isSafeHref(raw: string): boolean {
   return raw.startsWith("/") || raw.startsWith("https://") || raw.startsWith("http://");
+}
+
+function isSafeImageSrc(raw: string, allowBlobImages: boolean): boolean {
+  if (isSafeHref(raw)) return true;
+  return allowBlobImages && raw.startsWith("blob:");
 }
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
@@ -76,7 +83,10 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
-export default function MarkdownContent({ content }: MarkdownContentProps) {
+export default function MarkdownContent({
+  content,
+  allowBlobImages = false,
+}: MarkdownContentProps) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -261,6 +271,53 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
       continue;
     }
 
+    // Standalone image: ![alt](url)
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (imgMatch) {
+      const alt = imgMatch[1].trim() || "Article image";
+      const rawSrc = imgMatch[2].trim();
+      const src = resolveAssetUrl(rawSrc);
+      if (src && isSafeImageSrc(src, allowBlobImages)) {
+        const key = blockKey++;
+        const isBlob = src.startsWith("blob:");
+        const imgNode = (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            className="mx-auto max-h-[600px] w-auto max-w-full object-contain"
+          />
+        );
+        blocks.push(
+          <figure key={`block-${key}`} className="my-8 space-y-2">
+            {isBlob ? (
+              <div className="block overflow-hidden border border-dashed border-zinc-400 bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-950">
+                {imgNode}
+              </div>
+            ) : (
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950"
+              >
+                {imgNode}
+              </a>
+            )}
+            {(imgMatch[1].trim() || isBlob) && (
+              <figcaption className="text-center font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                {imgMatch[1].trim()}
+                {isBlob ? (imgMatch[1].trim() ? " · pending upload" : "Pending upload (uploads on save)") : ""}
+              </figcaption>
+            )}
+          </figure>
+        );
+      }
+      i++;
+      continue;
+    }
+
     // Paragraph (join consecutive plain lines until blank line or block marker)
     const paraLines: string[] = [];
     while (
@@ -269,6 +326,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
       !lines[i].trim().startsWith("```") &&
       !lines[i].trim().startsWith("#") &&
       !lines[i].trim().startsWith("> ") &&
+      !/^!\[[^\]]*\]\([^)\s]+\)$/.test(lines[i].trim()) &&
       !(lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) &&
       !/^[-*]\s+/.test(lines[i].trim()) &&
       !/^\d+\.\s+/.test(lines[i].trim())

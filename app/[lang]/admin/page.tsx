@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import AdminClient from "../../components/AdminClient";
-import { DEFAULT_PROFILE } from "../../lib/portfolioData";
+import AdminOverview, { type AdminStats } from "../../components/admin/AdminOverview";
+import { requireAdminSession } from "../../lib/adminAuth";
 import { buildPageMetadata } from "../../lib/seo";
-import { createClient, getVerifiedClaims, isSupabaseConfigured } from "../../lib/supabase/server";
-import type {
-  AwardItem,
-  BlogPostItem,
-  ChangelogItem,
-  ContactMessageItem,
-  EducationItem,
-  GuestbookEntry,
-  SiteProfileSetting,
-} from "../../lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -37,77 +26,55 @@ export default async function AdminPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const verified = await getVerifiedClaims();
+  const safeLang = lang === "id" ? "id" : "en";
+  const { verified, supabase } = await requireAdminSession(safeLang, `/${safeLang}/admin`);
 
-  if (!verified) {
-    redirect(`/${lang}/signin?next=/${lang}/admin`);
+  if (!verified.isAdmin || !supabase) {
+    return null;
   }
 
-  if (!isSupabaseConfigured()) {
-    return (
-      <AdminClient
-        userEmail={verified.email}
-        isAdmin={false}
-        initialProjects={[]}
-        initialCertificates={[]}
-        initialExperiences={[]}
-        initialEducation={[]}
-        initialAwards={[]}
-        initialBlog={[]}
-        initialChangelog={[]}
-        initialMessages={[]}
-        initialGuestbook={[]}
-        initialProfile={DEFAULT_PROFILE}
-      />
-    );
-  }
-
-  const supabase = await createClient();
   const [
+    totalMessagesRes,
+    unreadMessagesRes,
     projectsRes,
+    publishedPostsRes,
+    draftPostsRes,
     certsRes,
     expsRes,
     eduRes,
     awardsRes,
-    blogRes,
     changelogRes,
-    messagesRes,
     gbRes,
-    settingsRes,
   ] = await Promise.all([
-    supabase.from("projects").select("*").order("display_order", { ascending: true }),
-    supabase.from("certificates").select("*").order("display_order", { ascending: true }),
-    supabase.from("experiences").select("*").order("display_order", { ascending: true }),
-    supabase.from("education").select("*").order("display_order", { ascending: true }),
-    supabase.from("awards").select("*").order("display_order", { ascending: true }),
-    supabase.from("blog_posts").select("*").order("published_at", { ascending: false }),
-    supabase.from("changelog_entries").select("*").order("released_at", { ascending: false }),
-    supabase.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(200),
-    supabase.from("guestbook_entries").select("*").order("created_at", { ascending: false }).limit(200),
-    supabase.from("site_settings").select("value").eq("key", "profile").maybeSingle(),
+    supabase.from("contact_messages").select("id", { count: "exact", head: true }),
+    supabase
+      .from("contact_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "new"),
+    supabase.from("projects").select("id", { count: "exact", head: true }),
+    supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("published", true),
+    supabase.from("blog_posts").select("id", { count: "exact", head: true }).eq("published", false),
+    supabase.from("certificates").select("id", { count: "exact", head: true }),
+    supabase.from("experiences").select("id", { count: "exact", head: true }),
+    supabase.from("education").select("id", { count: "exact", head: true }),
+    supabase.from("awards").select("id", { count: "exact", head: true }),
+    supabase.from("changelog_entries").select("id", { count: "exact", head: true }),
+    supabase.from("guestbook_entries").select("id", { count: "exact", head: true }),
   ]);
 
-  const profileValue =
-    settingsRes.data?.value &&
-    typeof settingsRes.data.value === "object" &&
-    !Array.isArray(settingsRes.data.value)
-      ? { ...DEFAULT_PROFILE, ...(settingsRes.data.value as Partial<SiteProfileSetting>) }
-      : DEFAULT_PROFILE;
+  const stats: AdminStats = {
+    totalMessages: totalMessagesRes.count ?? 0,
+    unreadMessages: unreadMessagesRes.count ?? 0,
+    projects: projectsRes.count ?? 0,
+    publishedPosts: publishedPostsRes.count ?? 0,
+    draftPosts: draftPostsRes.count ?? 0,
+    certificates: certsRes.count ?? 0,
+    experiences: expsRes.count ?? 0,
+    education: eduRes.count ?? 0,
+    awards: awardsRes.count ?? 0,
+    changelog: changelogRes.count ?? 0,
+    guestbook: gbRes.count ?? 0,
+  };
 
-  return (
-    <AdminClient
-      userEmail={verified.email}
-      isAdmin={verified.isAdmin}
-      initialProjects={projectsRes.data ?? []}
-      initialCertificates={certsRes.data ?? []}
-      initialExperiences={expsRes.data ?? []}
-      initialEducation={(eduRes.data ?? []) as EducationItem[]}
-      initialAwards={(awardsRes.data ?? []) as AwardItem[]}
-      initialBlog={(blogRes.data ?? []) as BlogPostItem[]}
-      initialChangelog={(changelogRes.data ?? []) as ChangelogItem[]}
-      initialMessages={(messagesRes.data ?? []) as ContactMessageItem[]}
-      initialGuestbook={(gbRes.data ?? []) as GuestbookEntry[]}
-      initialProfile={profileValue}
-    />
-  );
+  return <AdminOverview stats={stats} />;
 }

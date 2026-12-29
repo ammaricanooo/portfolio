@@ -145,7 +145,7 @@ export default function AccountMenu() {
         aria-haspopup="menu"
         aria-label={viewer.name}
         title={viewer.name}
-        className="flex h-8 w-8 items-center justify-center border border-white/60 font-mono text-[10px] font-semibold uppercase leading-none tracking-wider text-white transition-colors hover:bg-white hover:text-black cursor-pointer"
+        className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center border border-white/60 font-mono text-[10px] font-semibold uppercase leading-none tracking-wider text-white transition-colors hover:bg-white hover:text-black cursor-pointer"
       >
         {initials}
       </button>

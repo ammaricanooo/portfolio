@@ -131,18 +131,21 @@ export default function Header({ activePage = "" }: HeaderProps) {
   return (
     <>
       <header className="header-anim fixed inset-x-0 top-0 z-50 py-5 opacity-0 mix-blend-difference text-white tracking-wide">
-        <div className="mx-auto max-w-[1440px] flex items-center justify-between px-6 md:px-12 lg:px-16">
+        <div className="mx-auto max-w-[1440px] flex items-center justify-between px-4 sm:px-6 md:px-12 lg:px-16">
           <TransitionLink
             href={`/${lang}`}
             onClick={() => setMenuOpen(false)}
-            className="relative inline-block font-mono text-xs sm:text-sm uppercase mr-4 whitespace-nowrap
+            className="relative inline-block font-mono text-xs sm:text-sm uppercase mr-2 sm:mr-4 whitespace-nowrap
               after:content-[''] after:pointer-events-none after:absolute after:bottom-0 after:right-0 after:left-auto
               after:h-px after:w-0 after:bg-current after:transition-[width] after:duration-500 after:ease-in-out
               hover:after:left-0 hover:after:right-auto hover:after:w-full
               focus-visible:after:left-0 focus-visible:after:right-auto focus-visible:after:w-full"
             onMouseEnter={(e) => onHover(e, "Ammar Abdul Malik")}
           >
-            <span ref={nameRef} className="sc inline-block whitespace-nowrap">
+            <span className="sm:hidden inline-block whitespace-nowrap">
+              Ammar Abdul M.
+            </span>
+            <span ref={nameRef} className="sc hidden sm:inline-block whitespace-nowrap">
               Ammar Abdul Malik
             </span>
           </TransitionLink>
@@ -254,7 +257,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
           </nav>
 
           {/* Mobile & Tablet Right Controls */}
-          <div className="lg:hidden flex items-center gap-2.5">
+          <div className="lg:hidden flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -262,7 +265,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
                 openCommandPalette();
               }}
               aria-label={lang === "id" ? "Buka pencarian cepat" : "Open quick search"}
-              className="flex h-8 w-8 items-center justify-center opacity-85 hover:opacity-100 cursor-pointer"
+              className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center opacity-85 hover:opacity-100 cursor-pointer"
             >
               <svg
                 width="15"
@@ -283,17 +286,17 @@ export default function Header({ activePage = "" }: HeaderProps) {
               ref={menuBtnRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="relative flex flex-col justify-center items-end w-9 h-9 gap-2 cursor-pointer select-none"
+              className="relative flex flex-col justify-center items-end w-7 h-7 sm:w-9 sm:h-9 gap-1.5 sm:gap-2 cursor-pointer select-none"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
             >
               <span
-                className={`block h-[1.5px] w-7 bg-white transition-all duration-300 ease-out origin-center ${menuOpen ? "translate-y-[4.75px] rotate-45" : ""
+                className={`block h-[1.5px] w-6 sm:w-7 bg-white transition-all duration-300 ease-out origin-center ${menuOpen ? "translate-y-[3.75px] sm:translate-y-[4.75px] rotate-45" : ""
                   }`}
               />
               <span
-                className={`block h-[1.5px] w-7 bg-white transition-all duration-300 ease-out origin-center ${menuOpen ? "-translate-y-[4.75px] -rotate-45" : ""
+                className={`block h-[1.5px] w-6 sm:w-7 bg-white transition-all duration-300 ease-out origin-center ${menuOpen ? "-translate-y-[3.75px] sm:-translate-y-[4.75px] -rotate-45" : ""
                   }`}
               />
             </button>

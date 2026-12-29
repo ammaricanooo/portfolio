@@ -1,13 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import gsap from "gsap";
 import Header from "./Header";
 import Footer from "./Footer";
 import TransitionLink from "./TransitionLink";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
 import SplitText from "./SplitText";
+import Image from "next/image";
+import { isProxiedAssetUrl, resolveAssetUrl } from "../lib/assets";
+import {
+  GLIDING_SLAB_CLASS,
+  GLIDING_SLAB_STYLE,
+  useGlidingIndicator,
+} from "../lib/useGlidingIndicator";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import type { BlogPostItem } from "../lib/types";
@@ -21,6 +27,8 @@ export default function BlogClient({ posts }: BlogClientProps) {
   const lang = useCurrentLang();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const { containerRef: listRef, indicatorRef, moveTo, hide, handleContainerBlur } =
+    useGlidingIndicator<HTMLDivElement>();
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
@@ -51,43 +59,12 @@ export default function BlogClient({ posts }: BlogClientProps) {
     }
   };
 
-  const revealCurtain = (el: HTMLElement, fromTop: boolean) => {
-    const layer = el.querySelector<HTMLElement>(".blog-layer");
-    if (!layer) return;
-    gsap.killTweensOf(layer);
-    gsap.set(layer, { clipPath: fromTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)" });
-    gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" });
-  };
-
-  const hideCurtain = (el: HTMLElement, goingTop: boolean) => {
-    const layer = el.querySelector<HTMLElement>(".blog-layer");
-    if (!layer) return;
-    gsap.killTweensOf(layer);
-    gsap.to(layer, {
-      clipPath: goingTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)",
-      duration: 0.45,
-      ease: "power3.inOut",
-    });
-  };
-
   const handleBlogEnter = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const fromTop = e.clientY - rect.top < rect.height / 2;
-    revealCurtain(e.currentTarget, fromTop);
-  };
-
-  const handleBlogLeave = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const goingTop = e.clientY - rect.top < rect.height / 2;
-    hideCurtain(e.currentTarget, goingTop);
+    moveTo(e.currentTarget);
   };
 
   const handleBlogFocus = (e: React.FocusEvent<HTMLElement>) => {
-    revealCurtain(e.currentTarget, false);
-  };
-
-  const handleBlogBlur = (e: React.FocusEvent<HTMLElement>) => {
-    hideCurtain(e.currentTarget, true);
+    moveTo(e.currentTarget);
   };
 
   return (
@@ -125,7 +102,10 @@ export default function BlogClient({ posts }: BlogClientProps) {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                hide();
+                setQuery(e.target.value);
+              }}
               placeholder={lang === "id" ? "Cari artikel..." : "Search articles..."}
               className="w-full sm:max-w-sm border border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-black px-4 py-2.5 font-mono text-xs focus:border-black dark:focus:border-white focus:outline-none"
             />
@@ -134,7 +114,10 @@ export default function BlogClient({ posts }: BlogClientProps) {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => {
+                    hide();
+                    setSelectedCategory(cat);
+                  }}
                   className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
                     selectedCategory === cat
                       ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
@@ -155,33 +138,40 @@ export default function BlogClient({ posts }: BlogClientProps) {
               {lang === "id" ? "Belum ada artikel yang cocok." : "No matching articles found."}
             </p>
           ) : (
-            <div data-reveal-group className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+            <div
+              ref={listRef}
+              onMouseLeave={hide}
+              onBlur={handleContainerBlur}
+              data-reveal-group
+              className="relative isolate border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-black"
+            >
+              {/* Single gliding highlight slab (same mechanism as CommandPalette) */}
+              <div
+                ref={indicatorRef}
+                aria-hidden="true"
+                className={GLIDING_SLAB_CLASS}
+                style={GLIDING_SLAB_STYLE}
+              />
+
               {filtered.map((post, idx) => {
                 const indexLabel = `/${String(idx + 1).padStart(2, "0")}`;
                 const title = lang === "id" ? post.title_id : post.title_en;
                 const excerpt = lang === "id" ? post.excerpt_id : post.excerpt_en;
+                const coverSrc = resolveAssetUrl(post.cover_img);
 
                 return (
                   <TransitionLink
                     key={post.id}
+                    data-reveal-item
                     href={`/${lang}/blog/${post.slug}`}
                     onMouseEnter={handleBlogEnter}
-                    onMouseLeave={handleBlogLeave}
                     onFocus={handleBlogFocus}
-                    onBlur={handleBlogBlur}
-                    className="group relative block overflow-hidden px-2 py-8 md:px-4 md:py-10 transition-opacity active:opacity-80"
+                    className={`group relative grid grid-cols-1 gap-4 overflow-hidden px-2 py-8 transition-opacity active:opacity-80 md:items-center md:gap-8 md:px-4 md:py-10 ${
+                      idx !== 0 ? "border-t border-zinc-200 dark:border-zinc-800" : ""
+                    } ${coverSrc ? "md:grid-cols-[minmax(0,1fr)_168px]" : ""}`}
                   >
-                    {/* Solid background — required so mix-blend-difference has a reference color */}
-                    <div className="absolute inset-0 bg-zinc-50 dark:bg-black" />
-
-                    {/* Hover curtain — matches WorkList (black in light mode, white in dark mode) */}
-                    <div
-                      className="blog-layer absolute inset-0 z-10 pointer-events-none bg-black dark:bg-white"
-                      style={{ clipPath: "inset(100% 0% 0% 0%)" }}
-                    />
-
-                    {/* Foreground content inverted cleanly against the curtain */}
-                    <div className="relative z-20 mix-blend-difference text-white grid grid-cols-1 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto] gap-4 md:gap-8 md:items-center">
+                    {/* Text block sits directly in the list stacking context so mix-blend-difference blends with bg/slab */}
+                    <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,200px)_minmax(0,1fr)_auto] md:gap-8 md:items-center mix-blend-difference text-white">
                       {/* Meta row (mobile shows arrow cleanly on the far right) */}
                       <div className="flex items-center justify-between gap-3 md:block">
                         <div className="font-mono text-[11px] uppercase tracking-widest opacity-65 flex flex-wrap gap-2">
@@ -209,11 +199,25 @@ export default function BlogClient({ posts }: BlogClientProps) {
                         </p>
                       </div>
 
-                      {/* Desktop arrow — vertically centered on far right */}
+                      {/* Desktop arrow: vertically centered on far right */}
                       <div className="hidden md:flex items-center justify-end pr-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1">
                         <Arrow size="sm" direction="right" />
                       </div>
                     </div>
+
+                    {/* Thumbnail stays outside mix-blend-difference so photo colors never invert */}
+                    {coverSrc && (
+                      <div className="relative z-10 aspect-[16/10] w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 md:w-[168px]">
+                        <Image
+                          src={coverSrc}
+                          alt={title}
+                          fill
+                          sizes="(min-width: 768px) 168px, 100vw"
+                          unoptimized={isProxiedAssetUrl(coverSrc)}
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
                   </TransitionLink>
                 );
               })}

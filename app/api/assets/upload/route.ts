@@ -41,9 +41,9 @@ export async function POST(request: Request) {
   }
 
   const rawFolder = formData.get("folder");
-  if (rawFolder !== "projects" && rawFolder !== "certificates") {
+  if (rawFolder !== "projects" && rawFolder !== "certificates" && rawFolder !== "blog") {
     return NextResponse.json(
-      { error: "Invalid upload folder. Expected 'projects' or 'certificates'." },
+      { error: "Invalid upload folder. Expected 'projects', 'certificates', or 'blog'." },
       { status: 400 }
     );
   }

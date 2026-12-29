@@ -5,11 +5,13 @@ import Footer from "../../../components/Footer";
 import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import MarkdownContent from "../../../components/MarkdownContent";
+import ImageLightbox from "../../../components/ImageLightbox";
 import PageReveal from "../../../components/PageReveal";
 import ReadingProgress from "../../../components/ReadingProgress";
 import SplitText from "../../../components/SplitText";
 import Arrow from "../../../components/Arrow";
 import { StructuredData } from "../../../components/JsonLd";
+import { resolveAssetUrl } from "../../../lib/assets";
 import { getBlogPostBySlug } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
 
@@ -27,6 +29,12 @@ export async function generateMetadata({
 
   const title = isId ? post.title_id : post.title_en;
   const description = isId ? post.excerpt_id : post.excerpt_en;
+  const rawCover = resolveAssetUrl(post.cover_img);
+  const coverImage = rawCover
+    ? rawCover.startsWith("http")
+      ? rawCover
+      : `${SITE_URL}${rawCover}`
+    : undefined;
 
   return buildPageMetadata({
     lang,
@@ -34,6 +42,8 @@ export async function generateMetadata({
     title,
     description,
     type: "article",
+    image: coverImage,
+    imageAlt: title,
     ogLabel: `${post.category} · ${post.reading_time}`,
     ogSubtitle: post.tags.slice(0, 4).join(" · "),
     publishedTime: post.published_at,
@@ -54,6 +64,7 @@ export default async function BlogPostPage({
   const title = isId ? post.title_id : post.title_en;
   const excerpt = isId ? post.excerpt_id : post.excerpt_en;
   const content = isId ? post.content_id : post.content_en;
+  const coverSrc = resolveAssetUrl(post.cover_img) || null;
   const pageUrl = `${SITE_URL}/${lang}/blog/${post.slug}`;
 
   const articleSchema = {
@@ -67,6 +78,9 @@ export default async function BlogPostPage({
     inLanguage: isId ? "id-ID" : "en-US",
     keywords: post.tags.join(", "),
     articleSection: post.category,
+    ...(coverSrc
+      ? { image: coverSrc.startsWith("http") ? coverSrc : `${SITE_URL}${coverSrc}` }
+      : {}),
     author: { "@id": `${SITE_URL}/#person` },
     publisher: { "@id": `${SITE_URL}/#person` },
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
@@ -133,6 +147,17 @@ export default async function BlogPostPage({
         )}
 
         <div data-reveal="line" className="h-px w-full bg-zinc-200 dark:bg-zinc-800 mb-8" />
+
+        {coverSrc && (
+          <div data-reveal="scale" className="mb-10">
+            <ImageLightbox
+              src={coverSrc}
+              alt={title}
+              expandLabel={isId ? "Perbesar" : "Expand"}
+              closeLabel={isId ? "Tutup" : "Close"}
+            />
+          </div>
+        )}
 
         <div data-reveal="up">
           <MarkdownContent content={content} />

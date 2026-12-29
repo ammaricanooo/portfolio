@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { AssetFolder } from "../lib/assets";
 import MarkdownContent from "./MarkdownContent";
+import { useToast } from "./ToastProvider";
 
 interface RichMarkdownEditorProps {
   value: string;
@@ -9,6 +11,8 @@ interface RichMarkdownEditorProps {
   placeholder?: string;
   required?: boolean;
   rows?: number;
+  uploadFolder?: AssetFolder;
+  onStageImage?: (file: File) => string | null;
 }
 
 export default function RichMarkdownEditor({
@@ -17,9 +21,14 @@ export default function RichMarkdownEditor({
   placeholder = "Write your article using Markdown or the toolbar above...",
   required = false,
   rows = 12,
+  uploadFolder,
+  onStageImage,
 }: RichMarkdownEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"write" | "preview">("write");
+  const [uploading, setUploading] = useState(false);
+  const { toast } = useToast();
 
   const applyEdit = (
     transform: (
@@ -123,6 +132,73 @@ export default function RichMarkdownEditor({
         selectEndOffset: label.length + 3 + url.length,
       };
     });
+  };
+
+  const insertTable = () => {
+    applyEdit((_selected, before) => {
+      const lead = before.length === 0 ? "" : before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+      const firstHeader = "Header 1";
+      const table = `| ${firstHeader} | Header 2 | Header 3 |\n| --- | --- | --- |\n| Cell 1 | Cell 2 | Cell 3 |\n| Cell 4 | Cell 5 | Cell 6 |`;
+      const replacement = `${lead}${table}\n`;
+      return {
+        replacement,
+        selectStartOffset: lead.length + 2,
+        selectEndOffset: lead.length + 2 + firstHeader.length,
+      };
+    });
+  };
+
+  const insertImageMarkdown = (alt: string, url: string) => {
+    const cleanAlt = alt.trim() || "image";
+    applyEdit((_selected, before) => {
+      const lead = before.length === 0 ? "" : before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+      const snippet = `![${cleanAlt}](${url})`;
+      const replacement = `${lead}${snippet}\n\n`;
+      return {
+        replacement,
+        selectStartOffset: lead.length + 2,
+        selectEndOffset: lead.length + 2 + cleanAlt.length,
+      };
+    });
+  };
+
+  const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !uploadFolder) return;
+
+    const alt = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim() || "image";
+
+    // Deferred upload mode: stage locally as blob: preview until user saves/publishes
+    if (onStageImage) {
+      const blobUrl = onStageImage(file);
+      if (!blobUrl) return;
+      insertImageMarkdown(alt, blobUrl);
+      toast("Image staged. Uploads to R2 when you save.", "info");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.set("file", file);
+      formData.set("folder", uploadFolder);
+      const res = await fetch("/api/assets/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const payload = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok || !payload.url) {
+        toast(payload.error || `Image upload failed (HTTP ${res.status}).`, "error");
+        return;
+      }
+      insertImageMarkdown(alt, payload.url);
+      toast("Image uploaded and inserted.", "success");
+    } catch {
+      toast("Image upload failed. Please check your connection.", "error");
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -241,6 +317,35 @@ export default function RichMarkdownEditor({
           >
             Link
           </button>
+          <button
+            type="button"
+            disabled={mode === "preview"}
+            onClick={insertTable}
+            title="Insert table"
+            className={`${toolbarBtnClass} disabled:opacity-40`}
+          >
+            Table
+          </button>
+          {uploadFolder && (
+            <>
+              <button
+                type="button"
+                disabled={mode === "preview" || uploading}
+                onClick={() => fileInputRef.current?.click()}
+                title="Upload image"
+                className={`${toolbarBtnClass} disabled:opacity-40`}
+              >
+                {uploading ? "Uploading..." : "Image"}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
+                className="hidden"
+                onChange={(e) => void handleImageFileChange(e)}
+              />
+            </>
+          )}
         </div>
 
         <div className="inline-flex border border-zinc-300 dark:border-zinc-700 shrink-0" role="group" aria-label="Editor mode">
@@ -287,7 +392,7 @@ export default function RichMarkdownEditor({
       ) : (
         <div className="min-h-[240px] max-h-[520px] overflow-y-auto px-5 py-4 bg-zinc-50 dark:bg-black">
           {value.trim() ? (
-            <MarkdownContent content={value} />
+            <MarkdownContent content={value} allowBlobImages={Boolean(onStageImage)} />
           ) : (
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
               Nothing to preview yet.

@@ -59,6 +59,7 @@ export type Database = {
           category: string
           content_en: string
           content_id: string
+          cover_img: string
           created_at: string
           excerpt_en: string
           excerpt_id: string
@@ -77,6 +78,7 @@ export type Database = {
           category?: string
           content_en?: string
           content_id?: string
+          cover_img?: string
           created_at?: string
           excerpt_en?: string
           excerpt_id?: string
@@ -94,6 +96,7 @@ export type Database = {
           category?: string
           content_en?: string
           content_id?: string
+          cover_img?: string
           created_at?: string
           excerpt_en?: string
           excerpt_id?: string

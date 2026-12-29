@@ -107,6 +107,7 @@ export interface BlogPostItem {
   excerpt_id: string;
   content_en: string;
   content_id: string;
+  cover_img?: string;
   category: string;
   tags: string[];
   reading_time: string;

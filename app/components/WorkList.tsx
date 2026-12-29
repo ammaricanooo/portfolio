@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import { isProxiedAssetUrl, resolveAssetUrl } from "../lib/assets";
 import gsap from "gsap";
@@ -8,6 +8,11 @@ import { scramble } from "../lib/scramble";
 import { useLoader } from "../lib/loaderContext";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
+import {
+  GLIDING_SLAB_CLASS,
+  GLIDING_SLAB_STYLE,
+  useGlidingIndicator,
+} from "../lib/useGlidingIndicator";
 import TransitionLink from "./TransitionLink";
 import type { Project } from "../lib/types";
 
@@ -17,12 +22,13 @@ interface WorkListProps {
 }
 
 export default function WorkList({ projects, skipEntrance = false }: WorkListProps) {
-  const listRef = useRef<HTMLDivElement | null>(null);
+  const { containerRef: listRef, indicatorRef, moveTo, hide, handleContainerBlur } =
+    useGlidingIndicator<HTMLDivElement>();
   const { ready } = useLoader();
   const lang = useCurrentLang();
   const dict = getDictionary(lang);
 
-  // Entrance animation — sequential left to right reveal on scroll
+  // Entrance animation: sequential left to right reveal on scroll
   useEffect(() => {
     if (skipEntrance || !ready || !listRef.current) return;
 
@@ -39,6 +45,7 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
           duration: 0.8,
           ease: "power3.out",
           stagger: 0.1,
+          clearProps: "transform",
           scrollTrigger: {
             trigger: listRef.current,
             start: "top 85%",
@@ -49,31 +56,10 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
     }, listRef);
 
     return () => ctx.revert();
-  }, [ready, skipEntrance]);
-
-  const revealCurtain = (el: HTMLElement, fromTop: boolean) => {
-    const layer = el.querySelector<HTMLElement>(".work-layer");
-    if (!layer) return;
-    gsap.killTweensOf(layer);
-    gsap.set(layer, { clipPath: fromTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)" });
-    gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" });
-  };
-
-  const hideCurtain = (el: HTMLElement, goingTop: boolean) => {
-    const layer = el.querySelector<HTMLElement>(".work-layer");
-    if (!layer) return;
-    gsap.killTweensOf(layer);
-    gsap.to(layer, {
-      clipPath: goingTop ? "inset(0% 0% 100% 0%)" : "inset(100% 0% 0% 0%)",
-      duration: 0.45,
-      ease: "power3.inOut",
-    });
-  };
+  }, [ready, skipEntrance, listRef]);
 
   const handleWorkEnter = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const fromTop = e.clientY - rect.top < rect.height / 2;
-    revealCurtain(e.currentTarget, fromTop);
+    moveTo(e.currentTarget);
 
     e.currentTarget.querySelectorAll<HTMLElement>(".sc-title").forEach((el) =>
       scramble(el, el.dataset.target ?? el.textContent ?? "", 0.45, true)
@@ -86,18 +72,8 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
     );
   };
 
-  const handleWorkLeave = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const goingTop = e.clientY - rect.top < rect.height / 2;
-    hideCurtain(e.currentTarget, goingTop);
-  };
-
   const handleWorkFocus = (e: React.FocusEvent<HTMLElement>) => {
-    revealCurtain(e.currentTarget, false);
-  };
-
-  const handleWorkBlur = (e: React.FocusEvent<HTMLElement>) => {
-    hideCurtain(e.currentTarget, true);
+    moveTo(e.currentTarget);
   };
 
   const rowBaseClass = (i: number) =>
@@ -110,17 +86,10 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
 
     return (
       <>
-        {/* Solid background — required so mix-blend-difference has a reference color */}
-        <div className="absolute inset-0 bg-zinc-50 dark:bg-black" />
-
-        {/* Hover layer — curtain (black in light mode, white in dark mode) + thumbnail on right */}
-        <div
-          className="work-layer absolute inset-0 z-10 pointer-events-none flex items-center justify-end pr-4"
-          style={{ clipPath: "inset(100% 0% 0% 0%)" }}
-        >
-          <div className="absolute inset-0 bg-black dark:bg-white" />
-          {hasImg ? (
-            <div className="relative z-10 hidden md:block md:w-52 lg:w-64 xl:w-72 aspect-[16/10] max-h-[82%] overflow-hidden border border-white/15 dark:border-black/15">
+        {/* Desktop preview image: fades/scales softly outside mix-blend-difference so colors never invert */}
+        {hasImg ? (
+          <div className="pointer-events-none hidden md:block md:absolute md:right-4 md:top-1/2 md:-translate-y-1/2 z-10 md:w-52 lg:w-64 xl:w-72">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/15 dark:border-black/15 opacity-0 scale-[0.97] translate-y-2 transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:scale-100 group-focus-visible:translate-y-0">
               <Image
                 src={resolveAssetUrl(p.img)}
                 alt={p.title}
@@ -130,11 +99,11 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
                 className="object-cover"
               />
             </div>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
 
-        {/* ── MOBILE: text content ────────────────────────────────────── */}
-        <div className="relative z-20 md:hidden mix-blend-difference text-white">
+        {/* MOBILE: text content */}
+        <div className="relative z-10 md:hidden mix-blend-difference text-white">
           <div className="flex items-center justify-between gap-3 mb-2">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest">
               <span className="sc-id tabular-nums" data-target={indexLabel}>
@@ -168,7 +137,7 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
 
         {/* Mobile preview image */}
         {hasImg ? (
-          <div className="md:hidden relative z-20 mt-4 w-full aspect-[16/9] max-h-48 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <div className="md:hidden relative z-10 mt-4 w-full aspect-[16/9] max-h-48 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
               src={resolveAssetUrl(p.img)}
               alt={p.title}
@@ -180,9 +149,9 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
           </div>
         ) : null}
 
-        {/* ── DESKTOP: text content kept clear of right preview image ─── */}
+        {/* DESKTOP: text content kept clear of right preview image */}
         <div
-          className={`hidden relative z-20 md:grid items-center gap-6 mix-blend-difference text-white ${
+          className={`hidden relative z-10 md:grid items-center gap-6 mix-blend-difference text-white ${
             hasImg ? "md:pr-56 lg:pr-72 xl:pr-80" : ""
           } grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)]`}
         >
@@ -236,7 +205,20 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
   }
 
   return (
-    <div ref={listRef} className="work-list flex flex-col">
+    <div
+      ref={listRef}
+      onMouseLeave={hide}
+      onBlur={handleContainerBlur}
+      className="work-list relative isolate flex flex-col bg-zinc-50 dark:bg-black"
+    >
+      {/* Single gliding highlight slab (same mechanism as CommandPalette) */}
+      <div
+        ref={indicatorRef}
+        aria-hidden="true"
+        className={GLIDING_SLAB_CLASS}
+        style={GLIDING_SLAB_STYLE}
+      />
+
       {projects.map((p, i) => {
         const hasUrl = Boolean(p.url && p.url !== "#");
         const detailHref = p.slug ? `/${lang}/work/${p.slug}` : null;
@@ -248,9 +230,7 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
               href={detailHref}
               data-project-id={p.id}
               onMouseEnter={handleWorkEnter}
-              onMouseLeave={handleWorkLeave}
               onFocus={handleWorkFocus}
-              onBlur={handleWorkBlur}
               className={rowBaseClass(i)}
             >
               {rowContent(p, i, hasUrl)}
@@ -268,9 +248,7 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
               rel="noopener noreferrer"
               data-project-id={p.id}
               onMouseEnter={handleWorkEnter}
-              onMouseLeave={handleWorkLeave}
               onFocus={handleWorkFocus}
-              onBlur={handleWorkBlur}
               className={rowBaseClass(i)}
             >
               {rowContent(p, i, true)}
@@ -278,13 +256,12 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
           );
         }
 
-        // Projects without a URL — render as <div> (no broken link)
+        // Projects without a URL: render as <div> (no broken link)
         return (
           <div
             key={p.id}
             data-project-id={p.id}
             onMouseEnter={handleWorkEnter}
-            onMouseLeave={handleWorkLeave}
             className={`${rowBaseClass(i)} cursor-default`}
           >
             {rowContent(p, i, false)}
