@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import { isProxiedAssetUrl, resolveAssetUrl } from "../lib/assets";
 import { ACTIVITIES } from "../lib/data";
 import type { ActivityItem } from "../lib/types";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -122,14 +123,20 @@ export default function ExpandingCards({
 
                 {/* ── Kontainer Foto + Info — Dikembalikan ke tinggi penuh semula (500px) ── */}
                 <div className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] bg-zinc-950 flex flex-col justify-end px-6 py-6 md:px-16 md:py-8 select-none">
-                  <Image
-                    src={`/${item.img}`}
-                    alt={title}
-                    fill
-                    sizes="100vw"
-                    priority={true}
-                    className="object-cover object-center"
-                  />
+                  {(() => {
+                    const imgSrc = resolveAssetUrl(item.img);
+                    return (
+                      <Image
+                        src={imgSrc}
+                        alt={title}
+                        fill
+                        sizes="100vw"
+                        priority={true}
+                        unoptimized={isProxiedAssetUrl(imgSrc)}
+                        className="object-cover object-center"
+                      />
+                    );
+                  })()}
 
                   {/* Gradient Overlay di bawah untuk keterbacaan teks deskripsi */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent pointer-events-none z-10" />

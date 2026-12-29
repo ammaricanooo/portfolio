@@ -4,6 +4,7 @@ import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import RichMarkdownEditor from "./RichMarkdownEditor";
+import { isProxiedAssetUrl } from "../lib/assets";
 import { createClient } from "../lib/supabase/client";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -145,18 +146,38 @@ export default function AdminClient({
   const notify = (msg: string) => setFeedback(msg);
 
   const handleUploadAsset = async (file: File, folder: "projects" | "certificates"): Promise<string | null> => {
-    const supabase = createClient();
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-    const objectPath = `${folder}/${Date.now()}-${safeName}`;
-    const { error } = await supabase.storage
-      .from("portfolio-assets")
-      .upload(objectPath, file, { upsert: true });
-    if (error) {
-      notify(error.message);
+    const formData = new FormData();
+    formData.set("file", file);
+    formData.set("folder", folder);
+
+    try {
+      const res = await fetch("/api/assets/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const payload = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!res.ok || !payload.url) {
+        notify(payload.error || `Upload failed (HTTP ${res.status}).`);
+        return null;
+      }
+      return payload.url;
+    } catch {
+      notify("Upload failed. Please check your connection and try again.");
       return null;
     }
-    const { data } = supabase.storage.from("portfolio-assets").getPublicUrl(objectPath);
-    return data.publicUrl;
+  };
+
+  const deleteStoredAssetIfManaged = async (assetUrl: string | null | undefined): Promise<string | null> => {
+    if (!assetUrl || !isProxiedAssetUrl(assetUrl)) return null;
+    try {
+      const res = await fetch(assetUrl, { method: "DELETE" });
+      if (!res.ok) {
+        return `Record deleted, but storage file cleanup returned HTTP ${res.status}.`;
+      }
+      return null;
+    } catch {
+      return "Record deleted, but storage file cleanup failed.";
+    }
   };
 
   if (!isAdmin) {
@@ -456,7 +477,8 @@ export default function AdminClient({
                         const { error } = await supabase.from("projects").delete().eq("id", p.id);
                         if (error) return notify(error.message);
                         setProjects((prev) => prev.filter((x) => x.id !== p.id));
-                        notify("Project deleted.");
+                        const cleanupNote = await deleteStoredAssetIfManaged(p.img);
+                        notify(cleanupNote || "Project deleted.");
                       }}
                       className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
                     >
@@ -511,7 +533,7 @@ export default function AdminClient({
               <input required placeholder="Issuer" value={cIssuer} onChange={(e) => setCIssuer(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <input required placeholder="Year" value={cYear} onChange={(e) => setCYear(e.target.value)} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
               <div className="md:col-span-2 flex flex-wrap gap-3">
-                <input required placeholder="File path (certificates/...) or file URL" value={cFile} onChange={(e) => setCFile(e.target.value)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs" />
+                <input required placeholder="File path, /api/assets/..., or URL" value={cFile} onChange={(e) => setCFile(e.target.value)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs" />
                 <label className="border border-zinc-300 dark:border-zinc-700 px-3 py-2 font-mono text-[10px] uppercase tracking-widest cursor-pointer hover:border-black dark:hover:border-white">
                   Upload PDF/PNG
                   <input
@@ -548,7 +570,8 @@ export default function AdminClient({
                       const { error } = await supabase.from("certificates").delete().eq("id", c.id);
                       if (error) return notify(error.message);
                       setCertificates((prev) => prev.filter((x) => x.id !== c.id));
-                      notify("Certificate deleted.");
+                      const cleanupNote = await deleteStoredAssetIfManaged(c.file_path);
+                      notify(cleanupNote || "Certificate deleted.");
                     }}
                     className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase cursor-pointer"
                   >

@@ -11,6 +11,7 @@ import ReadingProgress from "../../../components/ReadingProgress";
 import SplitText from "../../../components/SplitText";
 import ScrambleText from "../../../components/ScrambleText";
 import { StructuredData } from "../../../components/JsonLd";
+import { isProxiedAssetUrl, resolveAssetUrl } from "../../../lib/assets";
 import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
 
@@ -27,10 +28,11 @@ export async function generateMetadata({
   if (!project) return {};
 
   const desc = isId ? project.desc_id || project.desc : project.desc_en || project.desc;
-  const image = project.img?.trim()
-    ? project.img.startsWith("http")
-      ? project.img
-      : `${SITE_URL}/${project.img}`
+  const rawImage = resolveAssetUrl(project.img);
+  const image = rawImage
+    ? rawImage.startsWith("http")
+      ? rawImage
+      : `${SITE_URL}${rawImage}`
     : undefined;
 
   return buildPageMetadata({
@@ -70,11 +72,7 @@ export default async function ProjectDetailPage({
     .filter(Boolean);
   const hasExternalUrl = Boolean(project.url && project.url !== "#");
   const hasRepoUrl = Boolean(project.repoUrl && project.repoUrl !== project.url);
-  const imgSrc = project.img?.trim()
-    ? project.img.startsWith("http")
-      ? project.img
-      : `/${project.img}`
-    : null;
+  const imgSrc = resolveAssetUrl(project.img) || null;
 
   const pageUrl = `${SITE_URL}/${lang}/work/${project.slug}`;
   const projectSchema = {
@@ -197,6 +195,7 @@ export default async function ProjectDetailPage({
               fill
               priority
               sizes="(min-width: 1024px) 960px, 100vw"
+              unoptimized={isProxiedAssetUrl(imgSrc)}
               className="object-cover"
             />
           </div>

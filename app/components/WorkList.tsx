@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { isProxiedAssetUrl, resolveAssetUrl } from "../lib/assets";
 import gsap from "gsap";
 import { scramble } from "../lib/scramble";
 import { useLoader } from "../lib/loaderContext";
@@ -121,10 +122,11 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
           {hasImg ? (
             <div className="relative z-10 hidden md:block md:w-52 lg:w-64 xl:w-72 aspect-[16/10] max-h-[82%] overflow-hidden border border-white/15 dark:border-black/15">
               <Image
-                src={p.img.startsWith("http") ? p.img : `/${p.img}`}
+                src={resolveAssetUrl(p.img)}
                 alt={p.title}
                 fill
                 sizes="(min-width: 1280px) 288px, (min-width: 1024px) 256px, 208px"
+                unoptimized={isProxiedAssetUrl(resolveAssetUrl(p.img))}
                 className="object-cover"
               />
             </div>
@@ -168,10 +170,11 @@ export default function WorkList({ projects, skipEntrance = false }: WorkListPro
         {hasImg ? (
           <div className="md:hidden relative z-20 mt-4 w-full aspect-[16/9] max-h-48 overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
             <Image
-              src={p.img.startsWith("http") ? p.img : `/${p.img}`}
+              src={resolveAssetUrl(p.img)}
               alt={p.title}
               fill
               sizes="(max-width: 767px) 100vw, 0px"
+              unoptimized={isProxiedAssetUrl(resolveAssetUrl(p.img))}
               className="object-cover"
             />
           </div>

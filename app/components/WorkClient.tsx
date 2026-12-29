@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { isProxiedAssetUrl, resolveAssetUrl } from "../lib/assets";
 import gsap from "gsap";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -336,7 +337,8 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
               {filteredProjects.map((p, idx) => {
                 const status = getEffectiveStatus(p);
                 const hasUrl = Boolean(p.url && p.url !== "#");
-                const hasImg = Boolean(p.img?.trim());
+                const imgSrc = resolveAssetUrl(p.img);
+                const hasImg = Boolean(imgSrc);
                 const indexLabel = String(idx + 1).padStart(2, "0");
 
                 const cardBody = (
@@ -344,10 +346,11 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
                       {hasImg ? (
                         <Image
-                          src={p.img.startsWith("http") ? p.img : `/${p.img}`}
+                          src={imgSrc}
                           alt={p.title}
                           fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          unoptimized={isProxiedAssetUrl(imgSrc)}
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       ) : (
