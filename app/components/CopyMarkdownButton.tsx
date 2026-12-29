@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openMarkdownViewer } from "./MarkdownViewer";
+import { useToast } from "./ToastProvider";
 
 interface CopyMarkdownButtonProps {
   markdownUrl: string;
@@ -17,6 +19,7 @@ export default function CopyMarkdownButton({
 }: CopyMarkdownButtonProps) {
   const [state, setState] = useState<"idle" | "loading" | "copied" | "err">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     return () => {
@@ -43,10 +46,12 @@ export default function CopyMarkdownButton({
         document.body.removeChild(ta);
       }
       setState("copied");
+      toast(copiedLabel, "success");
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setState("idle"), 2200);
     } catch {
       setState("err");
+      toast("Unable to copy Markdown.", "error");
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setState("idle"), 2200);
     }
@@ -68,14 +73,13 @@ export default function CopyMarkdownButton({
               ? "Retry"
               : label}
       </button>
-      <a
-        href={markdownUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white underline underline-offset-4"
+      <button
+        type="button"
+        onClick={() => openMarkdownViewer(markdownUrl)}
+        className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 hover:text-black dark:hover:text-white underline underline-offset-4 cursor-pointer"
       >
         .md
-      </a>
+      </button>
     </div>
   );
 }

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
+import MarkdownContent from "../../../components/MarkdownContent";
+import ImageLightbox from "../../../components/ImageLightbox";
 import Arrow from "../../../components/Arrow";
 import PageReveal from "../../../components/PageReveal";
 import ReadingProgress from "../../../components/ReadingProgress";
 import SplitText from "../../../components/SplitText";
 import ScrambleText from "../../../components/ScrambleText";
 import { StructuredData } from "../../../components/JsonLd";
-import { isProxiedAssetUrl, resolveAssetUrl } from "../../../lib/assets";
+import { resolveAssetUrl } from "../../../lib/assets";
 import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
 
@@ -66,6 +67,7 @@ export default async function ProjectDetailPage({
   const prevProject = idx > 0 ? projects[idx - 1] : null;
   const nextProject = idx < projects.length - 1 ? projects[idx + 1] : null;
   const desc = isId ? project.desc_id || project.desc : project.desc_en || project.desc;
+  const detail = (isId ? project.detail_id : project.detail_en)?.trim() || "";
   const techList = project.tech
     .split(",")
     .map((t) => t.trim())
@@ -188,15 +190,12 @@ export default async function ProjectDetailPage({
         </header>
 
         {imgSrc && (
-          <div data-reveal="scale" className="my-12 relative aspect-[16/10] w-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
-            <Image
+          <div data-reveal="scale" className="my-12">
+            <ImageLightbox
               src={imgSrc}
               alt={project.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 960px, 100vw"
-              unoptimized={isProxiedAssetUrl(imgSrc)}
-              className="object-cover"
+              expandLabel={isId ? "Perbesar" : "Expand"}
+              closeLabel={isId ? "Tutup" : "Close"}
             />
           </div>
         )}
@@ -226,11 +225,17 @@ export default async function ProjectDetailPage({
             </div>
           </div>
 
-          <div className="md:col-span-8 space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <div className="md:col-span-8 space-y-5">
             <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              {isId ? "Ringkasan Proyek" : "Project Overview"}
+              {isId ? "Penjelasan Lengkap" : "Detailed Overview"}
             </h2>
-            <p>{desc}</p>
+            {detail ? (
+              <MarkdownContent content={detail} />
+            ) : (
+              <p className="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {desc}
+              </p>
+            )}
           </div>
         </section>
 

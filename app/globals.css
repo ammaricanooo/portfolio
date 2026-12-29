@@ -147,6 +147,16 @@ html.is-loading {
   transform-origin: center;
 }
 
+/* ─── Toast countdown bar ───────────────────────────────── */
+@keyframes toastCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 /* ─── Accessibility & Scrollbar Polish ───────────────────── */
 @layer base {
   :focus-visible {

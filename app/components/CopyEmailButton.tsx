@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useToast } from "./ToastProvider";
 
 interface CopyEmailButtonProps {
   email?: string;
@@ -17,6 +18,7 @@ export default function CopyEmailButton({
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     return () => {
@@ -39,10 +41,12 @@ export default function CopyEmailButton({
         document.body.removeChild(textarea);
       }
       setCopied(true);
+      toast(`${copiedLabel}: ${email}`, "success");
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard unavailable; leave email selectable
+      toast("Unable to copy email.", "error");
     }
   };
 

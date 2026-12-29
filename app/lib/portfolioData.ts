@@ -120,6 +120,8 @@ export async function getProjects(): Promise<Project[]> {
       desc: row.desc_en,
       desc_en: row.desc_en,
       desc_id: row.desc_id,
+      detail_en: row.detail_en,
+      detail_id: row.detail_id,
       order: row.display_order,
     }));
   } catch (err) {

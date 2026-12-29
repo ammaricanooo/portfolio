@@ -4,6 +4,12 @@ import PageLoader from "./components/PageLoader";
 import SmoothScroll from "./components/SmoothScroll";
 import CookieConsentBanner from "./components/CookieConsentBanner";
 import AnalyticsLoader from "./components/AnalyticsLoader";
+import ScrollToTopButton from "./components/ScrollToTopButton";
+import ThemeColorSync from "./components/ThemeColorSync";
+import CommandPalette from "./components/CommandPalette";
+import MarkdownViewer from "./components/MarkdownViewer";
+import { ToastProvider } from "./components/ToastProvider";
+import { ConfirmDialogProvider } from "./components/ConfirmDialogProvider";
 import { JsonLd } from "./components/JsonLd";
 import { LoaderProvider } from "./lib/loaderContext";
 import { SITE_NAME, SITE_URL } from "./lib/seo";
@@ -127,11 +133,19 @@ export default function RootLayout({
       >
         <JsonLd />
         <LoaderProvider>
-          <PageLoader />
-          <SmoothScroll />
-          {children}
-          <CookieConsentBanner />
-          <AnalyticsLoader />
+          <ToastProvider>
+            <ConfirmDialogProvider>
+              <ThemeColorSync />
+              <PageLoader />
+              <SmoothScroll />
+              {children}
+              <CommandPalette />
+              <MarkdownViewer />
+              <ScrollToTopButton />
+              <CookieConsentBanner />
+              <AnalyticsLoader />
+            </ConfirmDialogProvider>
+          </ToastProvider>
         </LoaderProvider>
       </body>
     </html>

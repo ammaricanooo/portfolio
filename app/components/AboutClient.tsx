@@ -246,13 +246,17 @@ export default function AboutClient({
     if (!el) return;
     lastActiveRef.current = id;
     setActiveSection(id);
+    // Align section heading text directly at 84px (12px below fixed 72px header), compensating section paddingTop
+    const padTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
+    const offset = -(84 - padTop);
     const win = window as unknown as {
       lenis?: { scrollTo: (target: Element, opts?: { offset?: number }) => void };
     };
     if (win.lenis?.scrollTo) {
-      win.lenis.scrollTo(el, { offset: -96 });
+      win.lenis.scrollTo(el, { offset });
     } else {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const targetY = el.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
     }
   };
 
@@ -360,14 +364,14 @@ export default function AboutClient({
 
           <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-12 xl:gap-20 items-start">
             {/* Open Sticky Left Sidebar — matches monochrome editorial aesthetic */}
-            <aside data-reveal="left" className="hidden lg:block lg:sticky lg:top-28 space-y-8 border-r border-zinc-200 dark:border-zinc-800 pr-8">
-              <div className="space-y-4">
-                <div className="relative h-24 w-24 overflow-hidden bg-zinc-200 dark:bg-zinc-900">
+            <aside data-reveal="left" className="hidden lg:block lg:sticky lg:top-20 space-y-4 border-r border-zinc-200 dark:border-zinc-800 pr-8">
+              <div className="space-y-3">
+                <div className="relative h-16 w-16 overflow-hidden bg-zinc-200 dark:bg-zinc-900">
                   <Image
                     src="/ammar.jpeg"
                     alt={profile.name}
                     fill
-                    sizes="96px"
+                    sizes="64px"
                     priority
                     className="object-cover object-center scale-[2.3] origin-[50%_39%]"
                   />
@@ -381,10 +385,10 @@ export default function AboutClient({
               </div>
 
               <nav aria-label="About sections" className="space-y-1">
-                <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
                   {lang === "id" ? "Daftar Isi" : "On This Page"}
                 </p>
-                <div className="relative space-y-1 border-l border-zinc-200/80 dark:border-zinc-800/80">
+                <div className="relative space-y-0.5 border-l border-zinc-200/80 dark:border-zinc-800/80">
                   <span
                     ref={tocIndicatorRef}
                     aria-hidden="true"
@@ -400,7 +404,7 @@ export default function AboutClient({
                         }}
                         type="button"
                         onClick={() => scrollToSection(s.id)}
-                        className={`w-full flex items-center justify-between py-1.5 pl-3 font-mono text-[11px] uppercase tracking-widest text-left transition-colors duration-300 cursor-pointer ${
+                        className={`w-full flex items-center justify-between py-1 pl-3 font-mono text-[11px] uppercase tracking-widest text-left transition-colors duration-300 cursor-pointer ${
                           isActive
                             ? "text-black dark:text-white font-medium"
                             : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
@@ -420,7 +424,7 @@ export default function AboutClient({
                 </div>
               </nav>
 
-              <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
+              <div className="pt-1 space-y-1.5">
                 <TransitionLink
                   href={`/${lang}/cv`}
                   className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
@@ -450,7 +454,7 @@ export default function AboutClient({
                 </TransitionLink>
               </div>
 
-              <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-3 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                 {SOCIALS.map((s) => (
                   <a
                     key={s.label}
@@ -468,7 +472,7 @@ export default function AboutClient({
             {/* Right Content Column */}
             <div className="min-w-0 divide-y divide-zinc-200 dark:divide-zinc-800">
               {/* 01 · OVERVIEW */}
-              <section id="overview" className="pb-16 scroll-mt-28 space-y-8">
+              <section id="overview" className="pb-16 scroll-mt-20 space-y-8">
                 <div data-reveal="blur" className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
                   <div className="space-y-4 max-w-2xl">
                     <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -511,7 +515,7 @@ export default function AboutClient({
               </section>
 
               {/* 02 · JOURNEY */}
-              <section id="journey" className="py-16 scroll-mt-28 space-y-6">
+              <section id="journey" className="py-16 scroll-mt-6 space-y-6">
                 <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   <ScrambleText text="/00-2" playOnView playOnHover={false} />
                 </p>
@@ -536,7 +540,7 @@ export default function AboutClient({
               </section>
 
               {/* 03 · EXPERIENCE */}
-              <section id="experience" className="py-16 scroll-mt-28 space-y-8">
+              <section id="experience" className="py-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-3" playOnView playOnHover={false} />
@@ -573,7 +577,7 @@ export default function AboutClient({
               </section>
 
               {/* 04 · EDUCATION */}
-              <section id="education" className="py-16 scroll-mt-28 space-y-8">
+              <section id="education" className="py-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-4" playOnView playOnHover={false} />
@@ -606,7 +610,7 @@ export default function AboutClient({
               </section>
 
               {/* 05 · SKILLS */}
-              <section id="skills" className="py-16 scroll-mt-28 space-y-8">
+              <section id="skills" className="py-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-5" playOnView playOnHover={false} />
@@ -629,7 +633,7 @@ export default function AboutClient({
               </section>
 
               {/* 06 · AWARDS */}
-              <section id="awards" className="py-16 scroll-mt-28 space-y-8">
+              <section id="awards" className="py-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-6" playOnView playOnHover={false} />
@@ -668,7 +672,7 @@ export default function AboutClient({
               </section>
 
               {/* 07 · CERTIFICATES CAROUSEL */}
-              <section id="certificates" className="py-16 scroll-mt-28 space-y-8">
+              <section id="certificates" className="py-16 scroll-mt-6 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
                     <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
@@ -701,7 +705,7 @@ export default function AboutClient({
               </section>
 
               {/* 08 · INTERESTS */}
-              <section id="interests" className="py-16 scroll-mt-28 space-y-8">
+              <section id="interests" className="py-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-8" playOnView playOnHover={false} />
@@ -733,7 +737,7 @@ export default function AboutClient({
               </section>
 
               {/* 09 · SUPPORT & CONTACT */}
-              <section id="support" className="pt-16 scroll-mt-28 space-y-8">
+              <section id="support" className="pt-16 scroll-mt-6 space-y-8">
                 <div>
                   <p data-reveal="fade" className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
                     <ScrambleText text="/00-9" playOnView playOnHover={false} />

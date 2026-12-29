@@ -392,6 +392,8 @@ export type Database = {
           created_at: string
           desc_en: string
           desc_id: string
+          detail_en: string
+          detail_id: string
           display_order: number
           featured: boolean
           id: number
@@ -410,6 +412,8 @@ export type Database = {
           created_at?: string
           desc_en?: string
           desc_id?: string
+          detail_en?: string
+          detail_id?: string
           display_order?: number
           featured?: boolean
           id?: never
@@ -427,6 +431,8 @@ export type Database = {
           created_at?: string
           desc_en?: string
           desc_id?: string
+          detail_en?: string
+          detail_id?: string
           display_order?: number
           featured?: boolean
           id?: never

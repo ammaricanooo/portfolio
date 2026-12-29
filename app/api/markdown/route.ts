@@ -29,6 +29,7 @@ export async function GET(request: Request) {
     const project = await getProjectBySlug(slug);
     if (!project) return new Response("Not found", { status: 404 });
     const desc = isId ? project.desc_id || project.desc : project.desc_en || project.desc;
+    const detail = isId ? project.detail_id?.trim() : project.detail_en?.trim();
     return respond(
       [
         `# ${project.title}`,
@@ -42,6 +43,7 @@ export async function GET(request: Request) {
         "## Overview",
         "",
         desc,
+        ...(detail ? ["", detail] : []),
       ].join("\n")
     );
   }

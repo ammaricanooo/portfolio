@@ -15,6 +15,8 @@ export interface Project {
   desc: string;
   desc_id?: string;
   desc_en?: string;
+  detail_id?: string;
+  detail_en?: string;
   order?: number;
 }
 

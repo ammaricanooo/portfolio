@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import RichMarkdownEditor from "./RichMarkdownEditor";
+import { useConfirm } from "./ConfirmDialogProvider";
+import { useToast } from "./ToastProvider";
 import { isProxiedAssetUrl } from "../lib/assets";
 import { createClient } from "../lib/supabase/client";
 import { useClock } from "../lib/useClock";
@@ -79,8 +81,10 @@ export default function AdminClient({
   const [messages, setMessages] = useState<ContactMessageItem[]>(initialMessages);
   const [guestbook, setGuestbook] = useState<GuestbookEntry[]>(initialGuestbook);
   const [profile, setProfile] = useState<SiteProfileSetting>(initialProfile);
+  const [savedProfile, setSavedProfile] = useState<SiteProfileSetting>(initialProfile);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const activeFormRef = useRef<HTMLFormElement>(null);
 
   // Edit IDs
   const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
@@ -116,6 +120,7 @@ export default function AdminClient({
   const [bContentId, setBContentId] = useState("");
 
   // New project form
+  const [projectDetailLang, setProjectDetailLang] = useState<"en" | "id">("en");
   const [pTitle, setPTitle] = useState("");
   const [pTech, setPTech] = useState("");
   const [pUrl, setPUrl] = useState("#");
@@ -124,6 +129,8 @@ export default function AdminClient({
   const [pFeatured, setPFeatured] = useState(false);
   const [pDescEn, setPDescEn] = useState("");
   const [pDescId, setPDescId] = useState("");
+  const [pDetailEn, setPDetailEn] = useState("");
+  const [pDetailId, setPDetailId] = useState("");
   const [pImg, setPImg] = useState("");
 
   // New certificate form
@@ -143,7 +150,199 @@ export default function AdminClient({
   const [eSummaryEn, setESummaryEn] = useState("");
   const [eSummaryId, setESummaryId] = useState("");
 
-  const notify = (msg: string) => setFeedback(msg);
+  const { toast } = useToast();
+  const confirm = useConfirm();
+
+  const notify = (msg: string) => {
+    setFeedback(msg);
+    const isErr = /fail|error|invalid|please enter|please write|missing|denied|not configured|returned http/i.test(msg);
+    toast(msg, isErr ? "error" : "success");
+  };
+
+  const isDirty = useMemo(() => {
+    switch (tab) {
+      case "projects":
+        return Boolean(
+          editingProjectId !== null ||
+            pTitle.trim() ||
+            pTech.trim() ||
+            pDescEn.trim() ||
+            pDescId.trim() ||
+            pDetailEn.trim() ||
+            pDetailId.trim() ||
+            pImg.trim()
+        );
+      case "blog":
+        return Boolean(
+          editingPostId !== null ||
+            bTitleEn.trim() ||
+            bTitleId.trim() ||
+            bExcerptEn.trim() ||
+            bExcerptId.trim() ||
+            bContentEn.trim() ||
+            bContentId.trim()
+        );
+      case "certificates":
+        return Boolean(cTitleEn.trim() || cTitleId.trim() || cIssuer.trim() || cFile.trim());
+      case "experiences":
+        return Boolean(
+          eRoleEn.trim() || eRoleId.trim() || eOrg.trim() || eSummaryEn.trim() || eSummaryId.trim()
+        );
+      case "education":
+        return Boolean(eduSchool.trim() || eduDegEn.trim() || eduNotesEn.trim());
+      case "awards":
+        return Boolean(awTitle.trim() || awIssuer.trim() || awSummary.trim());
+      case "changelog":
+        return Boolean(clVersion.trim() || clTitle.trim() || clChanges.trim());
+      case "settings":
+        return JSON.stringify(profile) !== JSON.stringify(savedProfile);
+      default:
+        return false;
+    }
+  }, [
+    tab,
+    editingProjectId,
+    pTitle,
+    pTech,
+    pDescEn,
+    pDescId,
+    pDetailEn,
+    pDetailId,
+    pImg,
+    editingPostId,
+    bTitleEn,
+    bTitleId,
+    bExcerptEn,
+    bExcerptId,
+    bContentEn,
+    bContentId,
+    cTitleEn,
+    cTitleId,
+    cIssuer,
+    cFile,
+    eRoleEn,
+    eRoleId,
+    eOrg,
+    eSummaryEn,
+    eSummaryId,
+    eduSchool,
+    eduDegEn,
+    eduNotesEn,
+    awTitle,
+    awIssuer,
+    awSummary,
+    clVersion,
+    clTitle,
+    clChanges,
+    profile,
+    savedProfile,
+  ]);
+
+  const resetActiveForm = () => {
+    switch (tab) {
+      case "projects":
+        setEditingProjectId(null);
+        setProjectDetailLang("en");
+        setPTitle("");
+        setPTech("");
+        setPUrl("#");
+        setPDescEn("");
+        setPDescId("");
+        setPDetailEn("");
+        setPDetailId("");
+        setPImg("");
+        setPFeatured(false);
+        break;
+      case "blog":
+        setEditingPostId(null);
+        setBlogLangTab("en");
+        setBTitleEn("");
+        setBTitleId("");
+        setBCat("Engineering");
+        setBExcerptEn("");
+        setBExcerptId("");
+        setBContentEn("");
+        setBContentId("");
+        break;
+      case "certificates":
+        setCTitleEn("");
+        setCTitleId("");
+        setCIssuer("");
+        setCFile("");
+        break;
+      case "experiences":
+        setERoleEn("");
+        setERoleId("");
+        setEOrg("");
+        setESummaryEn("");
+        setESummaryId("");
+        break;
+      case "education":
+        setEduSchool("");
+        setEduDegEn("");
+        setEduPeriod("");
+        setEduNotesEn("");
+        break;
+      case "awards":
+        setAwTitle("");
+        setAwIssuer("");
+        setAwSummary("");
+        break;
+      case "changelog":
+        setClVersion("");
+        setClTitle("");
+        setClChanges("");
+        break;
+      case "settings":
+        setProfile(savedProfile);
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Unsaved changes guard (browser tab close / reload)
+  useEffect(() => {
+    if (!isDirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [isDirty]);
+
+  // Ctrl+S / Cmd+S shortcut to save the active Admin form
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        if (!activeFormRef.current) return;
+        e.preventDefault();
+        if (!busy) {
+          activeFormRef.current.requestSubmit();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [busy]);
+
+  const handleTabChange = async (nextTab: TabKey) => {
+    if (nextTab === tab) return;
+    if (isDirty) {
+      const ok = await confirm({
+        eyebrow: "/Unsaved",
+        title: "Discard unsaved changes?",
+        description: "Switching tabs will discard your current draft in this tab.",
+        confirmLabel: "Discard & Switch",
+        cancelLabel: "Keep Editing",
+      });
+      if (!ok) return;
+      resetActiveForm();
+    }
+    setFeedback(null);
+    setTab(nextTab);
+  };
 
   const handleUploadAsset = async (file: File, folder: "projects" | "certificates"): Promise<string | null> => {
     const formData = new FormData();
@@ -196,7 +395,26 @@ export default function AdminClient({
             {userEmail && (
               <p className="font-mono text-xs text-zinc-500">Signed in: {userEmail}</p>
             )}
-            <form action="/auth/signout" method="post">
+            <form
+              action="/auth/signout"
+              method="post"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const ok = await confirm({
+                  eyebrow: lang === "id" ? "/Konfirmasi" : "/Confirm",
+                  title: lang === "id" ? "Keluar dari akun?" : "Sign out of your account?",
+                  description:
+                    lang === "id"
+                      ? "Sesi login Anda akan diakhiri."
+                      : "Your current session will end.",
+                  confirmLabel: dict.nav.signOut,
+                  cancelLabel: lang === "id" ? "Batal" : "Cancel",
+                  destructive: true,
+                });
+                if (ok) form.submit();
+              }}
+            >
               <button
                 type="submit"
                 className="border border-black dark:border-white px-5 py-2.5 font-mono text-xs uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
@@ -228,7 +446,29 @@ export default function AdminClient({
               {dict.admin.sub}
             </p>
           </div>
-          <form action="/auth/signout" method="post">
+          <form
+            action="/auth/signout"
+            method="post"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const ok = await confirm({
+                eyebrow: lang === "id" ? "/Konfirmasi" : "/Confirm",
+                title: lang === "id" ? "Keluar dari Admin Console?" : "Sign out of Admin Console?",
+                description: isDirty
+                  ? lang === "id"
+                    ? "Anda masih punya perubahan yang belum disimpan."
+                    : "You still have unsaved changes in the active form."
+                  : lang === "id"
+                    ? "Sesi admin Anda akan diakhiri."
+                    : "Your admin session will end.",
+                confirmLabel: dict.nav.signOut,
+                cancelLabel: lang === "id" ? "Batal" : "Cancel",
+                destructive: true,
+              });
+              if (ok) form.submit();
+            }}
+          >
             <button
               type="submit"
               className="border border-zinc-300 dark:border-zinc-700 px-4 py-2 font-mono text-[10px] uppercase tracking-widest hover:border-black dark:hover:border-white cursor-pointer"
@@ -257,10 +497,7 @@ export default function AdminClient({
             <button
               key={t.key}
               type="button"
-              onClick={() => {
-                setFeedback(null);
-                setTab(t.key);
-              }}
+              onClick={() => void handleTabChange(t.key)}
               className={`border px-4 py-2 font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
                 tab === t.key
                   ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
@@ -289,6 +526,7 @@ export default function AdminClient({
         {tab === "projects" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -311,6 +549,8 @@ export default function AdminClient({
                         featured: pFeatured,
                         desc_en: pDescEn.trim(),
                         desc_id: pDescId.trim() || pDescEn.trim(),
+                        detail_en: pDetailEn.trim() || pDetailId.trim(),
+                        detail_id: pDetailId.trim() || pDetailEn.trim(),
                         img: pImg.trim(),
                       })
                       .eq("id", editingProjectId)
@@ -334,6 +574,8 @@ export default function AdminClient({
                         featured: pFeatured,
                         desc_en: pDescEn.trim(),
                         desc_id: pDescId.trim() || pDescEn.trim(),
+                        detail_en: pDetailEn.trim() || pDetailId.trim(),
+                        detail_id: pDetailId.trim() || pDetailEn.trim(),
                         img: pImg.trim(),
                       })
                       .select("*")
@@ -342,11 +584,14 @@ export default function AdminClient({
                     setProjects((prev) => [...prev, data]);
                     notify("Project added.");
                   }
+                  setProjectDetailLang("en");
                   setPTitle("");
                   setPTech("");
                   setPUrl("#");
                   setPDescEn("");
                   setPDescId("");
+                  setPDetailEn("");
+                  setPDetailId("");
                   setPImg("");
                   setPFeatured(false);
                 } finally {
@@ -390,8 +635,53 @@ export default function AdminClient({
                   <option value="archive">Archive</option>
                 </select>
               </div>
-              <textarea placeholder="Description (EN)" value={pDescEn} onChange={(e) => setPDescEn(e.target.value)} rows={2} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
-              <textarea placeholder="Description (ID)" value={pDescId} onChange={(e) => setPDescId(e.target.value)} rows={2} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <textarea placeholder="Short Summary (EN)" value={pDescEn} onChange={(e) => setPDescEn(e.target.value)} rows={2} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <textarea placeholder="Short Summary (ID)" value={pDescId} onChange={(e) => setPDescId(e.target.value)} rows={2} className="border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-sm" />
+              <div className="md:col-span-2 min-w-0 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
+                    Detailed Overview (Markdown)
+                  </span>
+                  <div role="tablist" aria-label="Project detail language" className="inline-flex border border-zinc-300 dark:border-zinc-700">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={projectDetailLang === "en"}
+                      onClick={() => setProjectDetailLang("en")}
+                      className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest cursor-pointer ${
+                        projectDetailLang === "en"
+                          ? "bg-black text-white dark:bg-white dark:text-black"
+                          : "text-zinc-600 dark:text-zinc-400"
+                      }`}
+                    >
+                      EN {pDetailEn.trim() ? "●" : "○"}
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={projectDetailLang === "id"}
+                      onClick={() => setProjectDetailLang("id")}
+                      className={`px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest border-l border-zinc-300 dark:border-zinc-700 cursor-pointer ${
+                        projectDetailLang === "id"
+                          ? "bg-black text-white dark:bg-white dark:text-black"
+                          : "text-zinc-600 dark:text-zinc-400"
+                      }`}
+                    >
+                      ID {pDetailId.trim() ? "●" : "○"}
+                    </button>
+                  </div>
+                </div>
+                <RichMarkdownEditor
+                  value={projectDetailLang === "en" ? pDetailEn : pDetailId}
+                  onChange={projectDetailLang === "en" ? setPDetailEn : setPDetailId}
+                  placeholder={
+                    projectDetailLang === "en"
+                      ? "Write the full project case study (background, features, architecture)..."
+                      : "Tulis penjelasan lengkap proyek (latar belakang, fitur, arsitektur)..."
+                  }
+                  rows={8}
+                />
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <input placeholder="Image path or URL" value={pImg} onChange={(e) => setPImg(e.target.value)} className="flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-black px-3 py-2 text-xs" />
                 <label className="border border-zinc-300 dark:border-zinc-700 px-3 py-2 font-mono text-[10px] uppercase tracking-widest cursor-pointer hover:border-black dark:hover:border-white">
@@ -446,6 +736,9 @@ export default function AdminClient({
                         setPFeatured(p.featured);
                         setPDescEn(p.desc_en);
                         setPDescId(p.desc_id);
+                        setPDetailEn(p.detail_en);
+                        setPDetailId(p.detail_id);
+                        setProjectDetailLang("en");
                         setPImg(p.img);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
@@ -473,6 +766,13 @@ export default function AdminClient({
                     <button
                       type="button"
                       onClick={async () => {
+                        const ok = await confirm({
+                          title: `Delete "${p.title}"?`,
+                          description: "This will permanently remove the project from your portfolio.",
+                          confirmLabel: "Delete",
+                          destructive: true,
+                        });
+                        if (!ok) return;
                         const supabase = createClient();
                         const { error } = await supabase.from("projects").delete().eq("id", p.id);
                         if (error) return notify(error.message);
@@ -495,6 +795,7 @@ export default function AdminClient({
         {tab === "certificates" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -566,6 +867,13 @@ export default function AdminClient({
                   <button
                     type="button"
                     onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete "${c.title_en}"?`,
+                        description: "This certificate entry will be permanently removed.",
+                        confirmLabel: "Delete",
+                        destructive: true,
+                      });
+                      if (!ok) return;
                       const supabase = createClient();
                       const { error } = await supabase.from("certificates").delete().eq("id", c.id);
                       if (error) return notify(error.message);
@@ -587,6 +895,7 @@ export default function AdminClient({
         {tab === "experiences" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -658,6 +967,13 @@ export default function AdminClient({
                   <button
                     type="button"
                     onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete "${exp.role_en}"?`,
+                        description: `Remove ${exp.organization} (${exp.period}) from your timeline.`,
+                        confirmLabel: "Delete",
+                        destructive: true,
+                      });
+                      if (!ok) return;
                       const supabase = createClient();
                       const { error } = await supabase.from("experiences").delete().eq("id", exp.id);
                       if (error) return notify(error.message);
@@ -741,10 +1057,18 @@ export default function AdminClient({
                     <button
                       type="button"
                       onClick={async () => {
+                        const ok = await confirm({
+                          title: "Delete guestbook entry?",
+                          description: `Remove message by ${g.author_name} and any replies attached to it.`,
+                          confirmLabel: "Delete",
+                          destructive: true,
+                        });
+                        if (!ok) return;
                         const supabase = createClient();
                         const { error } = await supabase.from("guestbook_entries").delete().eq("id", g.id);
                         if (error) return notify(error.message);
                         setGuestbook((prev) => prev.filter((x) => x.id !== g.id && x.parent_id !== g.id));
+                        notify("Guestbook entry deleted.");
                       }}
                       className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer"
                     >
@@ -802,10 +1126,18 @@ export default function AdminClient({
                     <button
                       type="button"
                       onClick={async () => {
+                        const ok = await confirm({
+                          title: "Delete contact message?",
+                          description: `Permanently delete message from ${m.name}.`,
+                          confirmLabel: "Delete",
+                          destructive: true,
+                        });
+                        if (!ok) return;
                         const supabase = createClient();
                         const { error } = await supabase.from("contact_messages").delete().eq("id", m.id);
                         if (error) return notify(error.message);
                         setMessages((prev) => prev.filter((x) => x.id !== m.id));
+                        notify("Contact message deleted.");
                       }}
                       className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer"
                     >
@@ -845,6 +1177,7 @@ export default function AdminClient({
           return (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 const rawTitleEn = bTitleEn.trim();
@@ -1060,10 +1393,18 @@ export default function AdminClient({
                     <button
                       type="button"
                       onClick={async () => {
+                        const ok = await confirm({
+                          title: `Delete "${post.title_en}"?`,
+                          description: "This blog post will be permanently deleted.",
+                          confirmLabel: "Delete",
+                          destructive: true,
+                        });
+                        if (!ok) return;
                         const supabase = createClient();
                         const { error } = await supabase.from("blog_posts").delete().eq("id", post.id);
                         if (error) return notify(error.message);
                         setBlog((prev) => prev.filter((x) => x.id !== post.id));
+                        notify("Blog post deleted.");
                       }}
                       className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 cursor-pointer"
                     >
@@ -1082,6 +1423,7 @@ export default function AdminClient({
         {tab === "education" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -1133,10 +1475,18 @@ export default function AdminClient({
                   <button
                     type="button"
                     onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete "${edu.school}"?`,
+                        description: "This education record will be permanently removed.",
+                        confirmLabel: "Delete",
+                        destructive: true,
+                      });
+                      if (!ok) return;
                       const supabase = createClient();
                       const { error } = await supabase.from("education").delete().eq("id", edu.id);
                       if (error) return notify(error.message);
                       setEducation((prev) => prev.filter((x) => x.id !== edu.id));
+                      notify("Education entry deleted.");
                     }}
                     className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase cursor-pointer"
                   >
@@ -1152,6 +1502,7 @@ export default function AdminClient({
         {tab === "awards" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -1206,10 +1557,18 @@ export default function AdminClient({
                   <button
                     type="button"
                     onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete "${aw.title_en}"?`,
+                        description: "This award record will be permanently removed.",
+                        confirmLabel: "Delete",
+                        destructive: true,
+                      });
+                      if (!ok) return;
                       const supabase = createClient();
                       const { error } = await supabase.from("awards").delete().eq("id", aw.id);
                       if (error) return notify(error.message);
                       setAwards((prev) => prev.filter((x) => x.id !== aw.id));
+                      notify("Award deleted.");
                     }}
                     className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase cursor-pointer"
                   >
@@ -1225,6 +1584,7 @@ export default function AdminClient({
         {tab === "changelog" && (
           <div className="space-y-10">
             <form
+              ref={activeFormRef}
               onSubmit={async (e) => {
                 e.preventDefault();
                 setBusy(true);
@@ -1283,10 +1643,18 @@ export default function AdminClient({
                   <button
                     type="button"
                     onClick={async () => {
+                      const ok = await confirm({
+                        title: `Delete release ${entry.version}?`,
+                        description: "This patch note entry will be permanently removed.",
+                        confirmLabel: "Delete",
+                        destructive: true,
+                      });
+                      if (!ok) return;
                       const supabase = createClient();
                       const { error } = await supabase.from("changelog_entries").delete().eq("id", entry.id);
                       if (error) return notify(error.message);
                       setChangelog((prev) => prev.filter((x) => x.id !== entry.id));
+                      notify("Release entry deleted.");
                     }}
                     className="border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 font-mono text-[10px] uppercase cursor-pointer"
                   >
@@ -1301,6 +1669,7 @@ export default function AdminClient({
         {/* ── PROFILE SETTINGS TAB ─────────────────────────────────────────── */}
         {tab === "settings" && (
           <form
+            ref={activeFormRef}
             onSubmit={async (e) => {
               e.preventDefault();
               setBusy(true);
@@ -1313,6 +1682,7 @@ export default function AdminClient({
                     value: JSON.parse(JSON.stringify(profile)),
                   });
                 if (error) return notify(error.message);
+                setSavedProfile(profile);
                 notify("Profile settings updated.");
               } finally {
                 setBusy(false);
@@ -1336,6 +1706,34 @@ export default function AdminClient({
               </button>
             </div>
           </form>
+        )}
+
+        {isDirty && (
+          <div className="sticky bottom-4 z-30 mt-10 flex flex-wrap items-center justify-between gap-3 border border-black bg-black px-5 py-3 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-black">
+            <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-widest">
+              <span className="inline-block h-1.5 w-1.5 bg-current" aria-hidden="true" />
+              <span>Unsaved changes</span>
+              <span className="hidden opacity-60 sm:inline">· Ctrl+S</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={resetActiveForm}
+                disabled={busy}
+                className="border border-current/40 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-opacity hover:opacity-75 cursor-pointer disabled:opacity-40"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onClick={() => activeFormRef.current?.requestSubmit()}
+                disabled={busy}
+                className="bg-white px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-black transition-opacity hover:opacity-85 dark:bg-black dark:text-white cursor-pointer disabled:opacity-40"
+              >
+                {busy ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          </div>
         )}
       </main>
 

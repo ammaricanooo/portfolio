@@ -96,10 +96,22 @@ export default async function OpenHirePage({
         <div data-reveal="scale" className="mt-12 border border-black dark:border-white bg-zinc-50 dark:bg-black p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-              {isId ? profile.availability_id : profile.availability_en}
+              {profile.available
+                ? isId
+                  ? profile.availability_id
+                  : profile.availability_en
+                : isId
+                  ? "Saat ini belum membuka peran baru"
+                  : "Currently not open to new roles"}
             </p>
             <h2 className="mt-2 font-serif text-2xl md:text-3xl uppercase">
-              {isId ? "Mari Diskusikan Peran atau Proyek" : "Let's Discuss a Role or Project"}
+              {profile.available
+                ? isId
+                  ? "Mari Diskusikan Peran atau Proyek"
+                  : "Let's Discuss a Role or Project"
+                : isId
+                  ? "Tetap Terhubung untuk Kolaborasi Mendatang"
+                  : "Stay in Touch for Future Opportunities"}
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">

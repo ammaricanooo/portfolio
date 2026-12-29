@@ -275,6 +275,7 @@ export default function RichMarkdownEditor({
       {mode === "write" ? (
         <textarea
           ref={textareaRef}
+          data-rich-editor="true"
           required={required}
           value={value}
           onChange={(e) => onChange(e.target.value)}

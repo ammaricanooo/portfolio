@@ -7,6 +7,8 @@ import PageReveal from "./PageReveal";
 import SplitText from "./SplitText";
 import ScrambleText from "./ScrambleText";
 import CountUp from "./CountUp";
+import { useConfirm } from "./ConfirmDialogProvider";
+import { useToast } from "./ToastProvider";
 import { createClient, isSupabaseConfigured } from "../lib/supabase/client";
 import { useClock } from "../lib/useClock";
 import { useCurrentLang } from "../lib/useCurrentLang";
@@ -88,13 +90,24 @@ function AvatarBox({
   name: string;
   small?: boolean;
 }) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const sizeClass = small ? "h-6 w-6 text-[11px]" : "h-9 w-9 text-[11px]";
-  if (avatar) {
+  const cleanedUrl = avatar?.trim() || "";
+  const isValidUrl =
+    Boolean(cleanedUrl) &&
+    failedUrl !== cleanedUrl &&
+    (cleanedUrl.startsWith("https://") ||
+      cleanedUrl.startsWith("http://") ||
+      cleanedUrl.startsWith("/"));
+
+  if (isValidUrl) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
-        src={avatar}
+        src={cleanedUrl}
         alt={name}
+        referrerPolicy="no-referrer"
+        onError={() => setFailedUrl(cleanedUrl)}
         className={`${sizeClass} shrink-0 object-cover border border-zinc-200 dark:border-zinc-800 grayscale`}
       />
     );
@@ -103,7 +116,7 @@ function AvatarBox({
     <div
       className={`${sizeClass} shrink-0 border border-zinc-300 dark:border-zinc-700 flex items-center justify-center font-mono uppercase`}
     >
-      {name.slice(0, 1).toUpperCase()}
+      {name.trim().slice(0, 1).toUpperCase() || "?"}
     </div>
   );
 }
@@ -116,6 +129,8 @@ export default function GuestbookClient({
   const time = useClock();
   const lang = useCurrentLang();
   const dict = getDictionary(lang);
+  const { toast } = useToast();
+  const confirm = useConfirm();
 
   const [entries, setEntries] = useState<GuestbookEntry[]>(initialEntries);
   const [likedSet, setLikedSet] = useState<Set<string>>(() => new Set(initialLikedIds));
@@ -280,7 +295,9 @@ export default function GuestbookClient({
         .single();
 
       if (error || !data) {
-        setErrorMsg(error?.message || "Failed to post message.");
+        const msg = error?.message || "Failed to post message.";
+        setErrorMsg(msg);
+        toast(msg, "error");
         return;
       }
 
@@ -289,8 +306,10 @@ export default function GuestbookClient({
       if (parentId) {
         setReplyText("");
         setReplyTargetId(null);
+        toast(lang === "id" ? "Balasan terkirim." : "Reply posted.", "success");
       } else {
         setMessage("");
+        toast(lang === "id" ? "Pesan berhasil dikirim." : "Message posted.", "success");
       }
     } finally {
       setSubmitting(false);
@@ -314,13 +333,16 @@ export default function GuestbookClient({
         .single();
 
       if (error || !data) {
-        setErrorMsg(error?.message || "Failed to update message.");
+        const msg = error?.message || "Failed to update message.";
+        setErrorMsg(msg);
+        toast(msg, "error");
         return;
       }
 
       setEntries((prev) => prev.map((e) => (e.id === entryId ? (data as GuestbookEntry) : e)));
       setEditingId(null);
       setEditText("");
+      toast(lang === "id" ? "Pesan diperbarui." : "Message updated.", "success");
     } finally {
       setSubmitting(false);
     }
@@ -383,14 +405,28 @@ export default function GuestbookClient({
 
   const handleDelete = async (id: string) => {
     if (!isSupabaseConfigured()) return;
+    const ok = await confirm({
+      eyebrow: lang === "id" ? "/Konfirmasi" : "/Confirm",
+      title: lang === "id" ? "Hapus pesan ini?" : "Delete this message?",
+      description:
+        lang === "id"
+          ? "Pesan dan balasan yang terhubung akan dihapus permanen."
+          : "This message and any replies attached to it will be permanently removed.",
+      confirmLabel: dict.guestbook.delete,
+      cancelLabel: dict.guestbook.cancel,
+      destructive: true,
+    });
+    if (!ok) return;
     setErrorMsg(null);
     const supabase = createClient();
     const { error } = await supabase.from("guestbook_entries").delete().eq("id", id);
     if (error) {
       setErrorMsg(error.message);
+      toast(error.message, "error");
       return;
     }
     setEntries((prev) => prev.filter((e) => e.id !== id && e.parent_id !== id));
+    toast(lang === "id" ? "Pesan dihapus." : "Message deleted.", "success");
   };
 
   const handleTogglePin = async (entry: GuestbookEntry) => {
@@ -404,10 +440,22 @@ export default function GuestbookClient({
       .select("*")
       .single();
     if (error || !data) {
-      setErrorMsg(error?.message || "Pin update failed.");
+      const msg = error?.message || "Pin update failed.";
+      setErrorMsg(msg);
+      toast(msg, "error");
       return;
     }
     setEntries((prev) => prev.map((e) => (e.id === entry.id ? (data as GuestbookEntry) : e)));
+    toast(
+      !entry.is_pinned
+        ? lang === "id"
+          ? "Pesan disematkan."
+          : "Message pinned."
+        : lang === "id"
+          ? "Sematan dilepas."
+          : "Message unpinned.",
+      "success"
+    );
   };
 
   const handleToggleHidden = async (entry: GuestbookEntry) => {
@@ -421,9 +469,21 @@ export default function GuestbookClient({
       .select("*")
       .single();
     if (error || !data) {
-      setErrorMsg(error?.message || "Moderation failed.");
+      const msg = error?.message || "Moderation failed.";
+      setErrorMsg(msg);
+      toast(msg, "error");
       return;
     }
+    toast(
+      !entry.is_hidden
+        ? lang === "id"
+          ? "Pesan disembunyikan."
+          : "Message hidden."
+        : lang === "id"
+          ? "Pesan ditampilkan kembali."
+          : "Message restored.",
+      "success"
+    );
     setEntries((prev) => prev.map((e) => (e.id === entry.id ? (data as GuestbookEntry) : e)));
   };
 
@@ -571,6 +631,18 @@ export default function GuestbookClient({
                       <button
                         type="button"
                         onClick={async () => {
+                          const ok = await confirm({
+                            eyebrow: lang === "id" ? "/Konfirmasi" : "/Confirm",
+                            title: lang === "id" ? "Keluar dari akun?" : "Sign out of your account?",
+                            description:
+                              lang === "id"
+                                ? "Anda perlu masuk kembali untuk menulis pesan atau menyukai komentar."
+                                : "You will need to sign in again to post messages or like entries.",
+                            confirmLabel: dict.nav.signOut,
+                            cancelLabel: dict.guestbook.cancel,
+                            destructive: true,
+                          });
+                          if (!ok) return;
                           const supabase = createClient();
                           await supabase.auth.signOut();
                           window.location.reload();

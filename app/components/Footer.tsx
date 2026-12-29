@@ -4,6 +4,7 @@ import { SOCIALS } from "../lib/data";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
 import TransitionLink from "./TransitionLink";
+import { openMarkdownViewer } from "./MarkdownViewer";
 import { openCookieSettings } from "../lib/cookieConsent";
 
 interface FooterProps {
@@ -137,24 +138,22 @@ export default function Footer({ time }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a
-                  href="/llms.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-black dark:hover:text-white transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openMarkdownViewer("/llms.txt")}
+                  className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
                   llms.txt
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="/llms-full.txt"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-black dark:hover:text-white transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openMarkdownViewer("/llms-full.txt")}
+                  className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
                   llms-full.txt
-                </a>
+                </button>
               </li>
               <li>
                 <a
