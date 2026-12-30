@@ -15,10 +15,13 @@ function isSafeImageSrc(raw: string, allowBlobImages: boolean): boolean {
   return allowBlobImages && raw.startsWith("blob:");
 }
 
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
+function renderInline(text: string, keyPrefix: string, depth = 0): ReactNode[] {
+  if (depth > 4) return [text];
+
   const nodes: ReactNode[] = [];
-  // Matches `code`, **bold**, *italic*, or [label](url)
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)]+\))/g;
+  // Matches `code`, [label](url), ***bold italic***, **bold (with nested inline)**, or *italic*
+  const pattern =
+    /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*\*[^*\n]+?\*\*\*|\*\*([^\n]+?\*?)\*\*(?!\*)|\*[^*\n]+\*)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let partIdx = 0;
@@ -40,16 +43,22 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           {token.slice(1, -1)}
         </code>
       );
-    } else if (token.startsWith("**") && token.endsWith("**")) {
+    } else if (token.startsWith("***") && token.endsWith("***") && token.length > 6) {
       nodes.push(
         <strong key={key} className="font-semibold text-black dark:text-white">
-          {token.slice(2, -2)}
+          <em className="italic">{renderInline(token.slice(3, -3), key, depth + 1)}</em>
         </strong>
       );
-    } else if (token.startsWith("*") && token.endsWith("*")) {
+    } else if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+      nodes.push(
+        <strong key={key} className="font-semibold text-black dark:text-white">
+          {renderInline(token.slice(2, -2), key, depth + 1)}
+        </strong>
+      );
+    } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
       nodes.push(
         <em key={key} className="italic">
-          {token.slice(1, -1)}
+          {renderInline(token.slice(1, -1), key, depth + 1)}
         </em>
       );
     } else if (token.startsWith("[")) {
@@ -65,7 +74,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
             {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="text-black dark:text-white underline underline-offset-4 hover:opacity-70 transition-opacity"
           >
-            {label}
+            {renderInline(label, key, depth + 1)}
           </a>
         );
       } else {
