@@ -18,6 +18,12 @@ export default function SmoothScroll() {
             wheelMultiplier: 1,
             touchMultiplier: 1.5,
             easing: (t) => 1 - Math.pow(1 - t, 2),
+            prevent: (node) => {
+                if (!(node instanceof HTMLElement)) return false
+                if (node.closest('[data-lenis-prevent]')) return true
+                const ta = node.closest('textarea')
+                return Boolean(ta && ta.scrollHeight > ta.clientHeight)
+            },
         })
 
         lenis.on('scroll', ScrollTrigger.update)

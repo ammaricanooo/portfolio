@@ -7,6 +7,8 @@ import { lockScroll, unlockScroll } from "../lib/scrollLock";
 
 const LOADING_WORDS = [
   "Loading",      // English
+  "Memuat",       // Indonesian
+  "加载中",        // Mandarin
   "로딩 중",       // Korean
   "Laden",        // German
   "Chargement",   // French

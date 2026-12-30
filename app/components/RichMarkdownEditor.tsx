@@ -381,16 +381,22 @@ export default function RichMarkdownEditor({
         <textarea
           ref={textareaRef}
           data-rich-editor="true"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
           required={required}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           rows={rows}
-          className="w-full min-w-0 resize-y bg-transparent px-4 py-3 font-mono text-xs md:text-sm leading-relaxed text-black dark:text-white placeholder:text-zinc-400 focus:outline-none"
+          className="w-full min-w-0 resize-y overflow-y-auto overscroll-contain bg-transparent px-4 py-3 font-mono text-xs md:text-sm leading-relaxed text-black dark:text-white placeholder:text-zinc-400 focus:outline-none"
         />
       ) : (
-        <div className="min-h-[240px] max-h-[520px] overflow-y-auto px-5 py-4 bg-zinc-50 dark:bg-black">
+        <div
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          className="min-h-[240px] max-h-[520px] overflow-y-auto overscroll-contain px-5 py-4 bg-zinc-50 dark:bg-black"
+        >
           {value.trim() ? (
             <MarkdownContent content={value} allowBlobImages={Boolean(onStageImage)} />
           ) : (
