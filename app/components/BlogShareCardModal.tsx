@@ -267,11 +267,16 @@ function renderShareCard(
 
     cursorY += 40;
 
-    // Excerpt
+    // Excerpt (up to 6 lines with cover, clamped safely above the tags row)
     ctx.fillStyle = palette.muted;
     ctx.font = `400 32px ${sansFont}`;
     const excerptLineH = 48;
-    const excerptLines = wrapLines(ctx, data.excerpt, innerW, coverImg ? 4 : 6);
+    const excerptLimitY = data.tags.length > 0 ? height - 340 : height - 250;
+    const maxExcerptLines = Math.max(
+      1,
+      Math.min(coverImg ? 6 : 8, Math.floor((excerptLimitY - cursorY) / excerptLineH))
+    );
+    const excerptLines = wrapLines(ctx, data.excerpt, innerW, maxExcerptLines);
     excerptLines.forEach((line) => {
       ctx.fillText(line, innerX, cursorY);
       cursorY += excerptLineH;

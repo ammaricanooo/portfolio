@@ -27,6 +27,8 @@ export default function AdminBlog({
   const [bPublished, setBPublished] = useState(true);
   const [bTitleEn, setBTitleEn] = useState("");
   const [bTitleId, setBTitleId] = useState("");
+  const [bSlug, setBSlug] = useState("");
+  const [originalSlug, setOriginalSlug] = useState("");
   const [bCat, setBCat] = useState("Engineering");
   const [bCoverImg, setBCoverImg] = useState("");
   const [bExcerptEn, setBExcerptEn] = useState("");
@@ -39,6 +41,7 @@ export default function AdminBlog({
     editingPostId !== null ||
       bTitleEn.trim() ||
       bTitleId.trim() ||
+      bSlug.trim() ||
       bCoverImg.trim() ||
       bExcerptEn.trim() ||
       bExcerptId.trim() ||
@@ -46,6 +49,12 @@ export default function AdminBlog({
       bContentId.trim()
   );
   useAdminFormShortcuts({ formRef, isDirty, busy });
+
+  const normalizeSlug = (raw: string) =>
+    raw
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
 
   const resetForm = () => {
     pending.clear();
@@ -55,6 +64,8 @@ export default function AdminBlog({
     submitModeRef.current = null;
     setBTitleEn("");
     setBTitleId("");
+    setBSlug("");
+    setOriginalSlug("");
     setBCat("Engineering");
     setBCoverImg("");
     setBExcerptEn("");
@@ -144,16 +155,18 @@ export default function AdminBlog({
             const finalContentId = applyUploadedUrls(contentId, replacements);
 
             const supabase = createClient();
-            const slug =
-              titleEn
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-|-$/g, "") || `post-${Date.now()}`;
+            const generatedSlug = normalizeSlug(titleEn) || `post-${Date.now()}`;
+            const manualSlug = normalizeSlug(bSlug);
+            const finalSlug =
+              editingPostId !== null
+                ? manualSlug || originalSlug || generatedSlug
+                : manualSlug || generatedSlug;
 
             if (editingPostId !== null) {
               const { data, error } = await supabase
                 .from("blog_posts")
                 .update({
+                  slug: finalSlug,
                   title_en: titleEn,
                   title_id: titleId,
                   category: bCat.trim() || "Engineering",
@@ -168,7 +181,11 @@ export default function AdminBlog({
                 .select("*")
                 .single();
               if (error || !data) {
-                toast(error?.message || "Update failed.", "error");
+                const msg =
+                  error?.code === "23505"
+                    ? "That slug is already used by another post."
+                    : error?.message || "Update failed.";
+                toast(msg, "error");
                 return;
               }
               setBlog((prev) => prev.map((x) => (x.id === editingPostId ? (data as BlogPostItem) : x)));
@@ -178,7 +195,7 @@ export default function AdminBlog({
               const { data, error } = await supabase
                 .from("blog_posts")
                 .insert({
-                  slug,
+                  slug: finalSlug,
                   title_en: titleEn,
                   title_id: titleId,
                   category: bCat.trim() || "Engineering",
@@ -192,7 +209,11 @@ export default function AdminBlog({
                 .select("*")
                 .single();
               if (error || !data) {
-                toast(error?.message || "Insert failed.", "error");
+                const msg =
+                  error?.code === "23505"
+                    ? "That slug is already used by another post."
+                    : error?.message || "Insert failed.";
+                toast(msg, "error");
                 return;
               }
               setBlog((prev) => [data as BlogPostItem, ...prev]);
@@ -242,6 +263,41 @@ export default function AdminBlog({
 
         <input placeholder={isEnTab ? "Post Title (English)" : "Judul Artikel (Bahasa Indonesia)"} value={activeTitle} onChange={(e) => setActiveTitle(e.target.value)} className="w-full min-w-0 border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-black" />
         <input placeholder="Category" value={bCat} onChange={(e) => setBCat(e.target.value)} className="w-full min-w-0 border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-black" />
+        <div className="md:col-span-2 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              placeholder="URL slug (optional, auto-generated from EN title if empty)"
+              value={bSlug}
+              onChange={(e) => setBSlug(e.target.value)}
+              onBlur={() => {
+                if (bSlug.trim()) setBSlug(normalizeSlug(bSlug));
+              }}
+              className="flex-1 min-w-0 border border-zinc-300 bg-zinc-50 px-3 py-2 font-mono text-xs dark:border-zinc-700 dark:bg-black"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                const source = bTitleEn.trim() || bTitleId.trim();
+                if (!source) {
+                  toast("Enter a post title first.", "error");
+                  return;
+                }
+                setBSlug(normalizeSlug(source));
+              }}
+              className="shrink-0 border border-zinc-300 px-3 py-2 font-mono text-[10px] uppercase tracking-widest hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
+            >
+              Generate
+            </button>
+          </div>
+          {editingPostId !== null &&
+            bPublished &&
+            Boolean(normalizeSlug(bSlug)) &&
+            normalizeSlug(bSlug) !== originalSlug && (
+              <p className="font-mono text-[10px] text-amber-600 dark:text-amber-400">
+                Changing the slug of a published post updates its URL and may break existing shared or indexed links.
+              </p>
+            )}
+        </div>
         <input placeholder={isEnTab ? "Short excerpt (English)" : "Ringkasan singkat (Bahasa Indonesia)"} value={activeExcerpt} onChange={(e) => setActiveExcerpt(e.target.value)} className="md:col-span-2 w-full min-w-0 border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-black" />
 
         <div className="md:col-span-2 flex flex-wrap items-center gap-3">
@@ -385,6 +441,8 @@ export default function AdminBlog({
                         setBPublished(post.published);
                         setBTitleEn(post.title_en);
                         setBTitleId(post.title_id);
+                        setBSlug(post.slug);
+                        setOriginalSlug(post.slug);
                         setBCat(post.category);
                         setBCoverImg(post.cover_img || "");
                         setBExcerptEn(post.excerpt_en);
