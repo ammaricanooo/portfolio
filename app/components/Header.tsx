@@ -182,7 +182,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
                   className="flex items-center whitespace-nowrap shrink-0"
                 >
                   <a
-                    href="https://api.ammaricano.my.id"
+                    href="https://api.ammaricano.id"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative flex h-8 items-center justify-center overflow-hidden bg-white px-4 font-mono text-xs font-bold uppercase leading-none text-black transition-transform duration-300 hover:scale-95"
@@ -380,7 +380,7 @@ export default function Header({ activePage = "" }: HeaderProps) {
 
         <div className="pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
           <a
-            href="https://api.ammaricano.my.id"
+            href="https://api.ammaricano.id"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "../../lib/supabase/client";
 import { useConfirm } from "../ConfirmDialogProvider";
 import { useToast } from "../ToastProvider";
@@ -12,6 +13,7 @@ export default function AdminMessages({
 }: {
   initialMessages: ContactMessageItem[];
 }) {
+  const router = useRouter();
   const { toast } = useToast();
   const confirm = useConfirm();
   const [messages, setMessages] = useState<ContactMessageItem[]>(initialMessages);
@@ -65,6 +67,7 @@ export default function AdminMessages({
                     setMessages((prev) =>
                       prev.map((x) => (x.id === m.id ? (data as ContactMessageItem) : x))
                     );
+                    router.refresh();
                     toast(`Marked as ${nextStatus}.`, "success");
                   }}
                   className="border border-zinc-300 px-3 py-1.5 cursor-pointer dark:border-zinc-700"
@@ -88,6 +91,7 @@ export default function AdminMessages({
                       return;
                     }
                     setMessages((prev) => prev.filter((x) => x.id !== m.id));
+                    router.refresh();
                     toast("Contact message deleted.", "success");
                   }}
                   className="border border-zinc-300 px-3 py-1.5 cursor-pointer dark:border-zinc-700"

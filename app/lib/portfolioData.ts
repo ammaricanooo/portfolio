@@ -20,7 +20,7 @@ export const DEFAULT_PROFILE: SiteProfileSetting = {
   location: "Bogor, Indonesia",
   email: DEFAULT_CONTACT_EMAIL,
   github_username: process.env.NEXT_PUBLIC_GITHUB_USERNAME || DEFAULT_GITHUB_USERNAME,
-  api_url: "https://api.ammaricano.my.id",
+  api_url: "https://api.ammaricano.id",
   available: true,
   availability_en: "Open to work & collaboration",
   availability_id: "Terbuka untuk proyek & kolaborasi",

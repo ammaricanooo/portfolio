@@ -96,7 +96,7 @@ export default function Footer({ time }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://api.ammaricano.my.id"
+                  href="https://api.ammaricano.id"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-black dark:hover:text-white transition-colors"
