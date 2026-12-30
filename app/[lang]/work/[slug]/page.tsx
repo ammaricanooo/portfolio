@@ -11,6 +11,11 @@ import PageReveal from "../../../components/PageReveal";
 import ReadingProgress from "../../../components/ReadingProgress";
 import SplitText from "../../../components/SplitText";
 import ScrambleText from "../../../components/ScrambleText";
+import {
+  PRIMARY_CTA_CLASS,
+  PRIMARY_CTA_TEXT_CLASS,
+  PrimaryCtaSweep,
+} from "../../../components/PrimaryCta";
 import { StructuredData } from "../../../components/JsonLd";
 import { resolveAssetUrl } from "../../../lib/assets";
 import { getProjectBySlug, getProjects } from "../../../lib/portfolioData";
@@ -161,18 +166,21 @@ export default async function ProjectDetailPage({
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-black dark:bg-white text-white dark:text-black px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-85 transition-opacity"
+                className={`${PRIMARY_CTA_CLASS} px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest`}
               >
-                <span>
-                  {/github\.com/i.test(project.url)
-                    ? isId
-                      ? "Lihat Repository"
-                      : "View Repository"
-                    : isId
-                      ? "Kunjungi Live Site"
-                      : "Visit Live Site"}
+                <PrimaryCtaSweep />
+                <span className={PRIMARY_CTA_TEXT_CLASS}>
+                  <span>
+                    {/github\.com/i.test(project.url)
+                      ? isId
+                        ? "Lihat Repository"
+                        : "View Repository"
+                      : isId
+                        ? "Kunjungi Live Site"
+                        : "Visit Live Site"}
+                  </span>
+                  <Arrow size="xs" direction="right" />
                 </span>
-                <Arrow size="xs" direction="right" />
               </a>
             )}
             {hasRepoUrl && project.repoUrl && (

@@ -5,6 +5,8 @@ import Footer from "../../../components/Footer";
 import TransitionLink from "../../../components/TransitionLink";
 import CopyMarkdownButton from "../../../components/CopyMarkdownButton";
 import MarkdownContent from "../../../components/MarkdownContent";
+import BlogShareBar from "../../../components/BlogShareBar";
+import BlogComments, { type CommentUser } from "../../../components/BlogComments";
 import ImageLightbox from "../../../components/ImageLightbox";
 import PageReveal from "../../../components/PageReveal";
 import ReadingProgress from "../../../components/ReadingProgress";
@@ -14,6 +16,8 @@ import { StructuredData } from "../../../components/JsonLd";
 import { resolveAssetUrl } from "../../../lib/assets";
 import { getBlogPostBySlug } from "../../../lib/portfolioData";
 import { SITE_URL, buildPageMetadata } from "../../../lib/seo";
+import { createClient, getVerifiedClaims, isSupabaseConfigured } from "../../../lib/supabase/server";
+import type { BlogComment } from "../../../lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +70,49 @@ export default async function BlogPostPage({
   const content = isId ? post.content_id : post.content_en;
   const coverSrc = resolveAssetUrl(post.cover_img) || null;
   const pageUrl = `${SITE_URL}/${lang}/blog/${post.slug}`;
+
+  let initialComments: BlogComment[] = [];
+  let currentUser: CommentUser | null = null;
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const [commentsRes, verified] = await Promise.all([
+      supabase
+        .from("blog_comments")
+        .select("*")
+        .eq("post_id", post.id)
+        .order("created_at", { ascending: true })
+        .limit(200),
+      getVerifiedClaims(),
+    ]);
+
+    if (commentsRes.data) {
+      initialComments = commentsRes.data as BlogComment[];
+    }
+
+    if (verified) {
+      const { data: userData } = await supabase.auth.getUser();
+      const meta = (userData.user?.user_metadata ?? {}) as Record<string, unknown>;
+      currentUser = {
+        id: verified.id,
+        name:
+          (typeof meta.full_name === "string" && meta.full_name) ||
+          (typeof meta.name === "string" && meta.name) ||
+          (typeof meta.user_name === "string" && meta.user_name) ||
+          verified.email?.split("@")[0] ||
+          "Visitor",
+        handle: typeof meta.user_name === "string" ? meta.user_name : null,
+        avatar:
+          (typeof meta.avatar_url === "string" && meta.avatar_url) ||
+          (typeof meta.picture === "string" && meta.picture) ||
+          null,
+        provider: verified.appMetadata?.provider
+          ? String(verified.appMetadata.provider)
+          : "oauth",
+        isAdmin: verified.isAdmin,
+      };
+    }
+  }
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -161,6 +208,33 @@ export default async function BlogPostPage({
 
         <div data-reveal="up">
           <MarkdownContent content={content} />
+        </div>
+
+        <div data-reveal="fade">
+          <BlogShareBar
+            data={{
+              title,
+              excerpt,
+              category: post.category,
+              readingTime: post.reading_time,
+              publishedDate: post.published_at.slice(0, 10),
+              tags: post.tags,
+              coverSrc,
+              pageUrl,
+              slug: post.slug,
+              lang: isId ? "id" : "en",
+            }}
+          />
+        </div>
+
+        <div data-reveal="fade">
+          <BlogComments
+            postId={post.id}
+            lang={isId ? "id" : "en"}
+            signInNextPath={`/${lang}/blog/${post.slug}`}
+            initialComments={initialComments}
+            currentUser={currentUser}
+          />
         </div>
         </PageReveal>
       </main>

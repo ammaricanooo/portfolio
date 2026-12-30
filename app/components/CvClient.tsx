@@ -6,6 +6,11 @@ import CopyMarkdownButton from "./CopyMarkdownButton";
 import Arrow from "./Arrow";
 import PageReveal from "./PageReveal";
 import SplitText from "./SplitText";
+import {
+  PRIMARY_CTA_CLASS,
+  PRIMARY_CTA_TEXT_CLASS,
+  PrimaryCtaSweep,
+} from "./PrimaryCta";
 import { SOCIALS, type CertificateItem } from "../lib/data";
 import { useCurrentLang } from "../lib/useCurrentLang";
 import { getDictionary } from "../lib/dictionary";
@@ -48,17 +53,17 @@ export default function CvClient({
 
       <main className="mx-auto max-w-4xl px-6 pt-28 pb-20 md:pt-[clamp(7.5rem,17vh,11.5rem)]">
         <PageReveal>
-        {/* Toolbar — native ATS PDF download/open + Markdown export */}
-        <div data-reveal="fade" className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+        {/* Toolbar: native ATS PDF download/open + Markdown export */}
+        <div data-reveal="fade" className="mb-8 flex flex-col gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
           <TransitionLink
             href={`/${lang}/about`}
-            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+            className="group inline-flex w-fit items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
           >
             <Arrow size="xs" direction="left" />
             <span>{dict.cv.backToAbout}</span>
           </TransitionLink>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-3 sm:ml-auto">
             <CopyMarkdownButton
               markdownUrl={`/api/markdown?path=cv&lang=${lang}`}
               label={isId ? "Salin .md" : "Copy .md"}
@@ -75,9 +80,12 @@ export default function CvClient({
             <a
               href={pdfDownloadUrl}
               download={`CV-Ammar-Abdul-Malik-${lang.toUpperCase()}.pdf`}
-              className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest hover:opacity-80 transition-opacity"
+              className={`${PRIMARY_CTA_CLASS} px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest`}
             >
-              <span>{isId ? "Unduh PDF ATS" : "Download ATS PDF"}</span>
+              <PrimaryCtaSweep />
+              <span className={PRIMARY_CTA_TEXT_CLASS}>
+                {isId ? "Unduh PDF ATS" : "Download ATS PDF"}
+              </span>
             </a>
           </div>
         </div>

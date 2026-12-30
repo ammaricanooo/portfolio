@@ -10,6 +10,11 @@ import TransitionLink from "./TransitionLink";
 import CopyEmailButton from "./CopyEmailButton";
 import Arrow from "./Arrow";
 import ScrambleText from "./ScrambleText";
+import {
+  PRIMARY_CTA_CLASS,
+  PRIMARY_CTA_TEXT_CLASS,
+  PrimaryCtaSweep,
+} from "./PrimaryCta";
 import { scramble } from "../lib/scramble";
 import { useLoader } from "../lib/loaderContext";
 import { useClock } from "../lib/useClock";
@@ -255,10 +260,13 @@ export default function HomeClient({
               <div className="hero-bottom opacity-0 flex flex-wrap items-center gap-4">
                 <TransitionLink
                   href={`/${lang}/work`}
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest transition-opacity hover:opacity-80"
+                  className={`${PRIMARY_CTA_CLASS} px-6 py-2.5 font-mono text-[11px] uppercase tracking-widest`}
                 >
-                  <span>{dict.home.viewAllWork}</span>
-                  <Arrow size="xs" direction="right" />
+                  <PrimaryCtaSweep />
+                  <span className={PRIMARY_CTA_TEXT_CLASS}>
+                    <span>{dict.home.viewAllWork}</span>
+                    <Arrow size="xs" direction="right" />
+                  </span>
                 </TransitionLink>
                 <TransitionLink
                   href={`/${lang}/cv`}
@@ -408,11 +416,10 @@ export default function HomeClient({
           <div className="contact-button opacity-0 flex flex-wrap items-center gap-6">
             <a
               href={`mailto:${profile.email}`}
-              className="group relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border border-black px-8 py-3 font-mono text-xs uppercase tracking-widest transition-all duration-700 dark:border-white"
+              className={`${PRIMARY_CTA_CLASS} rounded-full px-8 py-3 font-mono text-xs uppercase tracking-widest`}
             >
-              <span className="absolute inset-0 -z-10 bg-zinc-50 dark:bg-black" />
-              <span className="absolute inset-0 translate-y-full bg-black dark:bg-white transition-transform duration-500 group-hover:translate-y-0" />
-              <span className="relative z-10 text-white mix-blend-difference inline-flex items-center gap-2.5">
+              <PrimaryCtaSweep />
+              <span className={PRIMARY_CTA_TEXT_CLASS}>
                 <ScrambleText text={dict.home.contactBtn} />
                 <Arrow size="sm" direction="right" />
               </span>

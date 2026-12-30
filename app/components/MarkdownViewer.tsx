@@ -134,12 +134,14 @@ export default function MarkdownViewer() {
   const [text, setText] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [tries, setTries] = useState(0);
+  const [via, setVia] = useState<"url" | "accept">("url");
   const bodyRef = useRef<HTMLDivElement>(null);
 
   const openFile = useCallback((nextUrl: string) => {
     setFile(nextUrl);
     setText(null);
     setFailed(false);
+    setVia("url");
   }, []);
 
   const closeViewer = useCallback(() => {
@@ -202,7 +204,22 @@ export default function MarkdownViewer() {
   const isLlmsFull = file === "/llms-full.txt";
   const origin = window.location.origin;
   const fullUrl = file.startsWith("http") ? file : `${origin}${file}`;
-  const curlCmd = `curl ${fullUrl}`;
+
+  let pageUrl: string | null = null;
+  if (!isLlmsIndex && !isLlmsFull && file.startsWith("/api/markdown")) {
+    const parsed = new URL(fullUrl);
+    const mdPath = (parsed.searchParams.get("path") || "about").replace(/^\/+|\/+$/g, "");
+    const mdLang = parsed.searchParams.get("lang") === "id" ? "id" : "en";
+    pageUrl =
+      mdPath === "home" || mdPath === ""
+        ? `${origin}/${mdLang}`
+        : `${origin}/${mdLang}/${mdPath}`;
+  }
+
+  const curlCmd =
+    via === "accept" && pageUrl
+      ? `curl -H "Accept: text/markdown" ${pageUrl}`
+      : `curl "${fullUrl}"`;
   const sizeKb = text ? (new Blob([text]).size / 1024).toFixed(1) : null;
   const approxTokens = text ? Math.round(text.length / 4).toLocaleString("en-US") : null;
 
@@ -241,25 +258,27 @@ export default function MarkdownViewer() {
         className="flex h-[84vh] w-full max-w-4xl flex-col overflow-hidden border border-zinc-300 bg-zinc-50 text-black dark:border-zinc-700 dark:bg-black dark:text-white"
       >
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
-          <div className="min-w-0">
+        <div className="flex flex-col gap-3 border-b border-zinc-200 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+          <div className="min-w-0 flex-1">
             <p className="truncate font-serif text-lg uppercase leading-tight">{heading}</p>
-            <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
-              {file}
-              {sizeKb && approxTokens
-                ? ` · ${sizeKb} KB · ~${approxTokens} tokens`
-                : ""}
-            </p>
+            <div className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[11px] text-zinc-500 sm:flex-nowrap dark:text-zinc-400 tabular-nums">
+              <span className="min-w-0 max-w-full truncate">{file}</span>
+              {sizeKb && approxTokens && (
+                <span className="shrink-0 whitespace-nowrap">
+                  · {sizeKb} KB · ~{approxTokens} tokens
+                </span>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 sm:ml-auto font-mono text-[10px] uppercase tracking-widest">
             {text && (
               <button
                 type="button"
                 onClick={() =>
                   copyText(text, isId ? "Teks berhasil disalin." : "Copied to clipboard.")
                 }
-                className="border border-zinc-300 px-3 py-1.5 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
+                className="inline-flex h-7 items-center border border-zinc-300 px-3 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
               >
                 {isId ? "Salin" : "Copy"}
               </button>
@@ -268,7 +287,7 @@ export default function MarkdownViewer() {
               <button
                 type="button"
                 onClick={() => openFile("/llms.txt")}
-                className="border border-zinc-300 px-3 py-1.5 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
+                className="inline-flex h-7 items-center border border-zinc-300 px-3 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
               >
                 llms.txt
               </button>
@@ -277,7 +296,7 @@ export default function MarkdownViewer() {
               <button
                 type="button"
                 onClick={() => openFile("/llms-full.txt")}
-                className="border border-zinc-300 px-3 py-1.5 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
+                className="inline-flex h-7 items-center border border-zinc-300 px-3 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white cursor-pointer"
               >
                 llms-full.txt
               </button>
@@ -286,7 +305,7 @@ export default function MarkdownViewer() {
               href={file}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-zinc-300 px-3 py-1.5 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white"
+              className="inline-flex h-7 items-center border border-zinc-300 px-3 transition-colors hover:border-black dark:border-zinc-700 dark:hover:border-white"
             >
               Raw
             </a>
@@ -294,18 +313,55 @@ export default function MarkdownViewer() {
               type="button"
               onClick={closeViewer}
               aria-label={isId ? "Tutup viewer" : "Close viewer"}
-              className="flex h-7 w-7 items-center justify-center border border-zinc-300 text-sm leading-none transition-colors hover:bg-black hover:text-white dark:border-zinc-700 dark:hover:bg-white dark:hover:text-black cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center border border-zinc-300 text-sm leading-none transition-colors hover:bg-black hover:text-white dark:border-zinc-700 dark:hover:bg-white dark:hover:text-black cursor-pointer"
             >
               ×
             </button>
           </div>
         </div>
 
-        {/* Curl bar */}
-        <div className="flex items-center justify-between gap-3 border-b border-zinc-200 bg-zinc-100/70 px-5 py-2 dark:border-zinc-800 dark:bg-zinc-950">
-          <code className="min-w-0 truncate font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-            {curlCmd}
-          </code>
+        {/* Curl bar with By URL / By header switch */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-zinc-100/70 px-5 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+            {pageUrl && (
+              <div
+                role="tablist"
+                aria-label={isId ? "Cara request Markdown" : "Request mode"}
+                className="relative isolate inline-grid shrink-0 grid-cols-2 overflow-hidden border border-zinc-300 bg-zinc-100 font-mono text-[10px] uppercase tracking-widest dark:border-zinc-700 dark:bg-zinc-950"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/2 bg-black will-change-transform dark:bg-white"
+                  style={{
+                    transform:
+                      via === "accept" ? "translate3d(100%, 0, 0)" : "translate3d(0%, 0, 0)",
+                    transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                />
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={via === "url"}
+                  onClick={() => setVia("url")}
+                  className="relative z-10 whitespace-nowrap px-3 py-1 mix-blend-difference text-white cursor-pointer focus:outline-none"
+                >
+                  By URL
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={via === "accept"}
+                  onClick={() => setVia("accept")}
+                  className="relative z-10 whitespace-nowrap px-3 py-1 mix-blend-difference text-white cursor-pointer focus:outline-none"
+                >
+                  By header
+                </button>
+              </div>
+            )}
+            <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+              {curlCmd}
+            </code>
+          </div>
           <button
             type="button"
             onClick={() =>

@@ -50,6 +50,22 @@ export interface GuestbookEntry {
   created_at: string;
 }
 
+export interface BlogComment {
+  id: string;
+  post_id: number;
+  user_id: string;
+  parent_id: string | null;
+  author_name: string;
+  author_handle: string | null;
+  author_avatar: string | null;
+  author_provider: string;
+  body: string;
+  is_hidden: boolean;
+  is_author: boolean;
+  edited_at: string | null;
+  created_at: string;
+}
+
 export interface SiteProfileSetting {
   name: string;
   handle: string;

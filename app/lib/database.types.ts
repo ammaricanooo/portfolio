@@ -54,6 +54,70 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_comments: {
+        Row: {
+          author_avatar: string | null
+          author_handle: string | null
+          author_name: string
+          author_provider: string
+          body: string
+          created_at: string
+          edited_at: string | null
+          id: string
+          is_author: boolean
+          is_hidden: boolean
+          parent_id: string | null
+          post_id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_avatar?: string | null
+          author_handle?: string | null
+          author_name: string
+          author_provider?: string
+          body: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          is_author?: boolean
+          is_hidden?: boolean
+          parent_id?: string | null
+          post_id: number
+          user_id?: string
+        }
+        Update: {
+          author_avatar?: string | null
+          author_handle?: string | null
+          author_name?: string
+          author_provider?: string
+          body?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          is_author?: boolean
+          is_hidden?: boolean
+          parent_id?: string | null
+          post_id?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "blog_comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "blog_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blog_posts: {
         Row: {
           category: string

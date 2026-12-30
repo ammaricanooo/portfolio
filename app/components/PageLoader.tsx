@@ -27,6 +27,8 @@ export default function PageLoader() {
   const tlRef = useRef<gsap.core.Tween | null>(null);
   const doneRef = useRef(false);
   const isFirstLoadRef = useRef(true);
+  const prevPathnameRef = useRef<string | null>(null);
+  const firstLoadCleanupRef = useRef<(() => void) | null>(null);
   const scrollLockedRef = useRef(false);
 
   const lockLoaderScroll = useCallback(() => {
@@ -147,43 +149,48 @@ export default function PageLoader() {
     if (wordRef.current) gsap.set(wordRef.current, { yPercent: 0, opacity: 1 });
 
     if (document.readyState === "complete") {
-      animateTo(100, 0.35, finish);
-    } else {
-      const checkProgress = () => {
-        const images = Array.from(document.images);
-        const totalImages = images.length;
-        const loadedImages = images.filter((img) => img.complete).length;
-        let calcProgress = 30;
-        if (totalImages > 0) {
-          calcProgress += Math.round((loadedImages / totalImages) * 60);
-        } else {
-          calcProgress = 80;
-        }
-        return Math.min(calcProgress, 95);
-      };
-
-      animateTo(checkProgress(), 0.3);
-
-      let finished = false;
-      const completeLoading = () => {
-        if (finished) return;
-        finished = true;
-        animateTo(100, 0.3, finish);
-      };
-
-      window.addEventListener("load", completeLoading, { once: true });
-      if (document.fonts) {
-        document.fonts.ready.then(() => {
-          if (!finished) animateTo(checkProgress(), 0.2);
-        });
-      }
-
-      const fallbackTimer = setTimeout(() => {
-        completeLoading();
-      }, 1500);
-
-      window.addEventListener("load", () => clearTimeout(fallbackTimer), { once: true });
+      animateTo(100, 0.95, finish);
+      return;
     }
+
+    const checkProgress = () => {
+      const images = Array.from(document.images);
+      const totalImages = images.length;
+      const loadedImages = images.filter((img) => img.complete).length;
+      let calcProgress = 35;
+      if (totalImages > 0) {
+        calcProgress += Math.round((loadedImages / totalImages) * 55);
+      } else {
+        calcProgress = 82;
+      }
+      return Math.min(calcProgress, 95);
+    };
+
+    animateTo(checkProgress(), 0.7);
+
+    let finished = false;
+    const onFontsReady = () => {
+      if (!finished) animateTo(Math.max(animValRef.current, checkProgress()), 0.35);
+    };
+
+    const completeLoading = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(fallbackTimer);
+      animateTo(100, 0.45, finish);
+    };
+
+    const fallbackTimer = setTimeout(completeLoading, 1800);
+    window.addEventListener("load", completeLoading, { once: true });
+    if (document.fonts) {
+      document.fonts.ready.then(onFontsReady);
+    }
+
+    firstLoadCleanupRef.current = () => {
+      finished = true;
+      clearTimeout(fallbackTimer);
+      window.removeEventListener("load", completeLoading);
+    };
   }, [animateTo, finish, lockLoaderScroll]);
 
   // ── Transition loader: muncul setelah halaman fade out & saat proses compiling ──
@@ -212,9 +219,11 @@ export default function PageLoader() {
     animateTo(85, 2.5);
   }, [animateTo, lockLoaderScroll]);
 
-  // Release lock if unmounted while active
+  // Release lock & timers if unmounted while active
   useEffect(() => {
     return () => {
+      firstLoadCleanupRef.current?.();
+      firstLoadCleanupRef.current = null;
       unlockLoaderScroll();
       document.documentElement.classList.remove("is-loading");
     };
@@ -233,9 +242,16 @@ export default function PageLoader() {
   useEffect(() => {
     if (isFirstLoadRef.current) {
       isFirstLoadRef.current = false;
+      prevPathnameRef.current = pathname;
       runFirstLoad();
       return;
     }
+
+    // Guard against React StrictMode double-invoking this effect on the same initial pathname
+    if (prevPathnameRef.current === pathname) {
+      return;
+    }
+    prevPathnameRef.current = pathname;
 
     // Reset scroll ke atas di balik tirai loader sebelum tirai meluncur ke atas
     const win = window as unknown as {

@@ -258,10 +258,19 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                 </select>
 
                 <div
-                  className="inline-flex border border-zinc-300 dark:border-zinc-800"
+                  className="relative isolate inline-grid grid-cols-2 overflow-hidden border border-zinc-300 bg-zinc-50 font-mono text-[11px] uppercase tracking-widest dark:border-zinc-800 dark:bg-black"
                   role="group"
                   aria-label="View mode"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/2 bg-black will-change-transform dark:bg-white"
+                    style={{
+                      transform:
+                        viewMode === "grid" ? "translate3d(100%, 0, 0)" : "translate3d(0%, 0, 0)",
+                      transition: "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)",
+                    }}
+                  />
                   {(["list", "grid"] as const).map((mode) => (
                     <button
                       key={mode}
@@ -271,11 +280,7 @@ export default function WorkClient({ projects, contactEmail }: WorkClientProps) 
                         setHasInteracted(true);
                         setViewMode(mode);
                       }}
-                      className={`px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-widest transition-colors cursor-pointer ${
-                        viewMode === mode
-                          ? "bg-black text-white dark:bg-white dark:text-black"
-                          : "bg-transparent text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
-                      }`}
+                      className="relative z-10 whitespace-nowrap px-3.5 py-2.5 mix-blend-difference text-white cursor-pointer focus:outline-none"
                     >
                       {mode === "list" ? dict.work.viewList : dict.work.viewGrid}
                     </button>
